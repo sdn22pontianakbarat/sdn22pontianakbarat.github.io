@@ -30,8 +30,8 @@ const SITE_CONFIG = {
     editor: "[DIHAPUS], S.Kom — TU & Operator Sekolah",
     tahunPelajaran: "2026/2027",
     logo: "https://lh3.googleusercontent.com/d/1qIecAxdkPr3Aswl0EKl4QcpUTXXmB_S0=w512",
-    fotoKepsek: "https://lh3.googleusercontent.com/d/1YVoHog2kG9OpDnzcEwGal63nplIoQcbP=w600",
-    hero: U("photo-1577896851231-70ef18881754", 1800),
+    fotoKepsek: "assets/img/kepsek-amalia-lamuri.jpg",
+    hero: "assets/img/lapangan-sekolah.jpeg",
     visi:
       "Terwujudnya peserta didik yang beriman, cerdas, berkarakter, mandiri, dan berbudaya, serta peduli terhadap lingkungan.",
     misi: [
@@ -169,7 +169,7 @@ const SITE_CONFIG = {
 };
 
 const STAFF_FOTO = {
-  "[DIHAPUS], S.Pd": "1YVoHog2kG9OpDnzcEwGal63nplIoQcbP",
+  "[DIHAPUS], S.Pd": "assets/img/kepsek-amalia-lamuri.jpg",
   "[DIHAPUS], S.Pd": "[DIHAPUS]",
   "[DIHAPUS], S.Pd": "[DIHAPUS]",
   "[DIHAPUS], S.Pd": "[DIHAPUS]",
