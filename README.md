@@ -85,6 +85,8 @@ Semua konten ada di `assets/js/data.js`.
 
 ### Menambah berita
 
+Pilih foto dari [folder Google Drive dokumentasi sekolah](https://drive-internal?usp=sharing), lalu salin link file foto tersebut ke `gambar`. Pastikan file dapat dilihat oleh siapa saja yang memiliki link. Contoh link file Drive:
+
 ```js
 {
   slug: "judul-artikel-unik",
@@ -92,12 +94,23 @@ Semua konten ada di `assets/js/data.js`.
   kategori: "Berita Sekolah",       // atau "Pengumuman", "Akademik", dll.
   tanggal: "2026-11-24",
   penulis: "Nama Penulis",
-  gambar: "https://...",
+  gambar: "https://drive.google.com/file/d/ID_FILE/view",
+  gambarUtuh: true,                // opsional: tampilkan foto utuh tanpa dipotong
   ringkas: "Ringkasan satu paragraf.",
   isi: ["Paragraf pertama.", "Paragraf kedua."],
   tags: ["Kegiatan", "Sekolah"],
 }
 ```
+
+Link foto Drive akan dikonversi agar dapat ditampilkan sebagai gambar pada kartu berita,
+beranda, dan halaman artikel. Folder Drive tidak dibaca otomatis: untuk memilih atau
+mengganti foto, salin link file foto yang diinginkan ke properti `gambar` artikel di
+`assets/js/data.js`, lalu publikasikan perubahan situs.
+
+Untuk menambahkan informasi pada berita yang sudah ada, cari objek berita berdasarkan
+`slug` di `assets/js/data.js`, lalu tambahkan atau ubah paragraf dalam `isi`. Setiap
+teks dalam array `isi` akan ditampilkan sebagai satu paragraf pada halaman detail.
+Properti `ringkas` menjadi ringkasan pembuka.
 
 Berita berkategori **Pengumuman** otomatis muncul di beranda (ticker) dan halaman
 `informasi.html`.

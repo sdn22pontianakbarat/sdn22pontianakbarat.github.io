@@ -599,6 +599,8 @@ tfoot td:first-child { color: var(--merah-tua); }
 .article__meta svg { color: var(--merah); }
 .article__figure { margin: 0 0 28px; border-radius: var(--radius-l); overflow: hidden; box-shadow: var(--shadow); }
 .article__figure img { width: 100%; max-height: 480px; object-fit: cover; }
+.news-card__media img[data-fit-image], .news-mini img[data-fit-image], .spot__img img[data-fit-image], .lead-card > img[data-fit-image], .article__figure img[data-fit-image] { object-fit: contain; background: var(--abu); }
+.news-card:hover .news-card__media img[data-fit-image], .spot__card:hover .spot__img img[data-fit-image], .lead-card:hover > img[data-fit-image] { transform: none; }
 .article__body { font-size: 1.02rem; line-height: 1.85; }
 .article__body p { margin-bottom: 1.15rem; }
 .article__lead { font-size: 1.14rem; font-weight: 600; color: var(--ink); border-left: 4px solid var(--merah); padding-left: 18px; }
