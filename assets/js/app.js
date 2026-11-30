@@ -58,6 +58,13 @@ function driveId(url) {
   const m = String(url).match(/(?:\/file\/d\/|\/d\/|id=)([\w-]{20,})/);
   return m ? m[1] : "";
 }
+function newsImage(src) {
+  const id = driveId(src);
+  return id ? `https://lh3.googleusercontent.com/d/${id}=w1200` : src;
+}
+function newsImageFitAttr(item) {
+  return item.gambarUtuh ? " data-fit-image" : "";
+}
 function mediaThumb(item) {
   const yt = youtubeId(item.src);
   if (item.jenis === "video" && yt) return `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`;
@@ -401,7 +408,7 @@ function newsCard(item) {
   const url = `berita.html?slug=${encodeURIComponent(item.slug)}`;
   return `<article class="news-card">
     <a class="news-card__media" href="${url}">
-      <img src="${esc(item.gambar)}" alt="${esc(item.judul)}" loading="lazy" />
+      <img src="${esc(newsImage(item.gambar))}" alt="${esc(item.judul)}" loading="lazy"${newsImageFitAttr(item)} />
       <span class="chip chip--solid">${esc(item.kategori)}</span>
     </a>
     <div class="news-card__body">
@@ -415,7 +422,7 @@ function newsCard(item) {
 
 function newsCompact(item) {
   return `<a class="news-mini" href="berita.html?slug=${encodeURIComponent(item.slug)}">
-    <img src="${esc(item.gambar)}" alt="" loading="lazy" />
+    <img src="${esc(newsImage(item.gambar))}" alt="" loading="lazy"${newsImageFitAttr(item)} />
     <span class="news-mini__body">
       <span class="chip chip--soft">${esc(item.kategori)}</span>
       <strong>${esc(item.judul)}</strong>
@@ -457,7 +464,7 @@ function renderSpotlight() {
     host.innerHTML = `<div class="spot__slide" data-direction="${direction < 0 ? "prev" : "next"}">
       <a class="spot__card" href="berita.html?slug=${encodeURIComponent(item.slug)}">
         <div class="spot__img">
-          <img src="${esc(item.gambar)}" alt="${esc(item.judul)}" />
+          <img src="${esc(newsImage(item.gambar))}" alt="${esc(item.judul)}"${newsImageFitAttr(item)} />
           <span class="chip chip--solid">Sorotan</span>
         </div>
         <div class="spot__body">
@@ -560,7 +567,7 @@ function renderNewsLead() {
   const lead = BERITA[0];
   const rest = BERITA.slice(1, 4);
   host.innerHTML = `<a class="lead-card" href="berita.html?slug=${encodeURIComponent(lead.slug)}">
-      <img src="${esc(lead.gambar)}" alt="${esc(lead.judul)}" />
+      <img src="${esc(newsImage(lead.gambar))}" alt="${esc(lead.judul)}"${newsImageFitAttr(lead)} />
       <div class="lead-card__overlay">
         <span class="chip chip--light">${esc(lead.kategori)}</span>
         <h2>${esc(lead.judul)}</h2>
@@ -594,7 +601,7 @@ function personCard(s, compact = false) {
     </div>
     <h3 class="person__name">${esc(s.nama)}</h3>
     <div class="person__role">${esc(s.tugas || "Guru")}</div>
-    ${compact ? "" : `<div class="person__meta">${esc(s.pend || "")}</div><div class="person__meta">${esc(s.status || "")}${s.nip ? ` · NIP ${esc(s.nip)}` : ""}</div>`}
+    ${compact ? "" : `<div class="person__meta">${esc(s.pend || "")}</div><div class="person__meta">${esc(s.status || "")}</div>`}
   </article>`;
 }
 
@@ -860,6 +867,8 @@ function renderNewsPage() {
   const slug = params.get("slug");
 
   if (slug && detailHost) {
+    detailHost.hidden = false;
+    if (listHost) listHost.hidden = true;
     const item = BERITA.find((b) => b.slug === slug);
     if (!item) {
       detailHost.innerHTML = `<div class="empty">${icon("search", 28)}<h3>Berita tidak ditemukan</h3><p>Artikel yang Anda cari mungkin sudah dipindahkan.</p><a class="btn btn--primary btn--sm" href="berita.html">Lihat semua berita</a></div>`;
@@ -877,7 +886,7 @@ function renderNewsPage() {
           <span>${icon("clock", 15)} ${readingTime(item)} menit baca</span>
         </div>
       </div>
-      <figure class="article__figure"><img src="${esc(item.gambar)}" alt="${esc(item.judul)}" /></figure>
+      <figure class="article__figure"><img src="${esc(newsImage(item.gambar))}" alt="${esc(item.judul)}"${newsImageFitAttr(item)} /></figure>
       <div class="article__body">
         <p class="article__lead">${esc(item.ringkas)}</p>
         ${item.isi.map((p) => `<p>${esc(p)}</p>`).join("")}
@@ -894,7 +903,6 @@ function renderNewsPage() {
       <div class="section-head section-head--sm"><span class="eyebrow">Baca juga</span><h2>Berita lainnya</h2></div>
       <div class="grid grid--3">${related.map(newsCard).join("")}</div>
     </div>`;
-    if (listHost) listHost.hidden = true;
     const crumb = $("[data-article-crumb]");
     if (crumb) crumb.textContent = item.judul;
     return;
