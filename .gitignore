@@ -1,0 +1,36 @@
+# Data & dokumen internal — JANGAN di-commit
+*.xlsx
+*.xls
+*.csv
+*.zip
+*.rar
+*.7z
+database-*
+data-siswa*
+data-personil*
+rekap-*
+absensi-*
+*.sql
+*.bak
+
+# Rahasia
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.p12
+secrets/
+_private/
+internal/
+portal/
+
+# Folder kerja / OS / editor
+node_modules/
+.wrangler/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/launch.json
