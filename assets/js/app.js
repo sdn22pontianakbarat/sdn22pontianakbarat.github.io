@@ -681,14 +681,44 @@ function renderProgram() {
 function renderEkskul() {
   const host = $("[data-ekskul]");
   if (!host) return;
-  host.innerHTML = EKSKUL.map((e) => `<article class="ekskul-card">
-    <div class="ekskul-card__media"><img src="${esc(e.gambar)}" alt="${esc(e.nama)}" loading="lazy" /><span class="chip chip--solid">${esc(e.kategori)}</span></div>
+  host.innerHTML = EKSKUL.map((e) => `<article class="ekskul-card ${e.video ? "ekskul-card--video-popup" : "ekskul-card--image-popup"}">
+    <div class="ekskul-card__visual" tabindex="0" aria-label="Pratinjau gambar ${esc(e.nama)}">
+      <div class="ekskul-card__media"><img src="${esc(e.gambar)}" alt="${esc(e.nama)}" loading="lazy" /><span class="chip chip--solid">${esc(e.kategori)}</span></div>
+      <div class="ekskul-card__image-popup"><img src="${esc(e.gambar)}" alt="${esc(e.nama)}" loading="eager" /></div>
+      ${e.video ? `<div class="ekskul-card__video-popup"><video src="${esc(e.video)}" poster="${esc(e.gambar)}" data-duration="${esc(e.videoDuration)}" muted playsinline preload="none" aria-label="Video ${esc(e.nama)}"></video></div>` : ""}
+    </div>
     <div class="ekskul-card__body">
       <h3>${esc(e.nama)}</h3>
       <p>${esc(e.ket)}</p>
       <div class="ekskul-card__meta"><span>${icon("user", 14)} ${esc(e.pembina.split(",")[0])}</span><span>${icon("clock", 14)} ${esc(e.jadwal)}</span></div>
     </div>
   </article>`).join("");
+  host.querySelectorAll(".ekskul-card--video-popup").forEach((card) => {
+    const video = card.querySelector("video");
+    const play = () => {
+      if (!video) return;
+      video.currentTime = 0;
+      video.play().catch((error) => console.warn("Video ekstrakurikuler gagal diputar:", error));
+    };
+    const pause = () => {
+      if (!video || card.matches(":hover") || card.matches(":focus-within")) return;
+      video.pause();
+      video.currentTime = 0;
+    };
+    video.addEventListener("timeupdate", () => {
+      if (video.currentTime >= Number(video.dataset.duration)) {
+        video.pause();
+        video.currentTime = 0;
+      }
+    });
+    video.addEventListener("error", () => card.classList.add("ekskul-card--video-error"));
+    card.addEventListener("pointerenter", play);
+    card.addEventListener("pointerleave", pause);
+    card.addEventListener("focusin", play);
+    card.addEventListener("focusout", (event) => {
+      if (!card.contains(event.relatedTarget)) pause();
+    });
+  });
 }
 
 function renderSarana() {

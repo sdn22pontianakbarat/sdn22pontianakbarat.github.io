@@ -24,7 +24,7 @@ const SITE_CONFIG = {
     email: "sdn22pontianakbarat@gmail.com",
     npsn: "30105373",
     nss: "101136004022",
-    akreditasi: "A",
+    akreditasi: "B",
     jamLayanan: "Senin – Jumat, 07.00 – 15.30 WIB",
     kepalaSekolah: "[DIHAPUS], S.Pd.",
     editor: "[DIHAPUS], S.Kom — TU & Operator Sekolah",
@@ -33,21 +33,33 @@ const SITE_CONFIG = {
     fotoKepsek: "assets/img/kepsek-amalia-lamuri.jpg",
     hero: "assets/img/lapangan-sekolah.jpeg",
     visi:
-      "Terwujudnya peserta didik yang beriman, cerdas, berkarakter, mandiri, dan berbudaya, serta peduli terhadap lingkungan.",
+      "Terwujudnya murid yang beriman dan bertakwa kepada Tuhan Yang Maha Esa, Cerdas, Berprestasi, Berkarakter, Berwawasan Lingkungan, serta berperilaku hidup sehat dan bebas narkoba sebagai wujud dimensi profil lulusan.",
     misi: [
-      "Menanamkan keimanan dan ketakwaan melalui pembiasaan keagamaan.",
-      "Meningkatkan mutu pembelajaran yang aktif, kreatif, dan menyenangkan.",
-      "Mengembangkan budaya literasi dan numerasi di seluruh kelas.",
-      "Membina karakter disiplin, jujur, santun, dan bertanggung jawab.",
-      "Mengembangkan bakat dan minat melalui kegiatan ekstrakurikuler.",
-      "Mewujudkan lingkungan sekolah yang bersih, sehat, dan ramah anak.",
-      "Membangun kemitraan yang harmonis dengan orang tua dan masyarakat.",
+      "Menanamkan nilai-nilai keimanan dan ketaqwaan kepada Tuhan Yang Esa.",
+      "Meningkatkan kualitas pembelajaran.",
+      "Mendorong dan memfasilitasi murid untuk berprestasi.",
+      "Membangun karakter murid.",
+      "Menumbuhkan kesadaran dan kepedulian lingkungan.",
+      "Mengembangkan perilaku hidup sehat dan bebas narkoba.",
+      "Mewujudkan budaya sekolah yang mencerminkan Dimensi Profil Lulusan.",
     ],
     tujuan: [
-      "Peserta didik lulus dengan kompetensi literasi dan numerasi yang baik.",
-      "Terbentuknya profil pelajar Pancasila pada setiap peserta didik.",
-      "Meningkatnya kompetensi guru melalui komunitas belajar sekolah.",
-      "Terlaksananya layanan administrasi dan presensi yang tertib dan digital.",
+      "Pada akhir semester ganjil 2026/2027, 100% murid terbiasa berdoa sebelum dan sesudah pembelajaran, serta melaksanakan ibadah sesuai agama masing-masing.",
+      "Pada akhir semester ganjil 2026/2027, 80% murid mencapai nilai minimal Kriteria Ketercapaian pada setiap mata pelajaran.",
+      "Pada akhir semester ganjil 2026/2027, terbentuk minimal 3 ekstrakurikuler aktif (olahraga, seni, pramuka) dengan keikutsertaan 70% murid.",
+      "Pada akhir semester ganjil 2026/2027, 80% murid membiasakan perilaku 5S (senyum, salam, sapa, sopan, santun) di lingkungan sekolah.",
+      "Pada akhir semester ganjil 2026/2027, program \"Jumat Bersih\" terlaksana secara rutin setiap minggu dengan partisipasi 100% murid.",
+      "Pada akhir semester ganjil 2026/2027, 100% guru menyusun rencana pembelajaran sesuai prinsip pembelajaran mendalam.",
+      "Dalam waktu 1 tahun (akhir tahun ajaran 2026/2027), terlaksananya kegiatan keagamaan rutin minimal 4 kali dalam setahun (pesantren kilat, doa bersama, peringatan hari besar keagamaan).",
+      "Dalam waktu 1 tahun (akhir tahun ajaran 2026/2027), sekurang-kurangnya 50% murid mengikuti lomba akademik tingkat sekolah/kecamatan.",
+      "Dalam waktu 1 tahun (akhir tahun ajaran 2026/2027), 30% murid berpartisipasi dalam lomba non-akademik tingkat kecamatan/kota.",
+      "Dalam waktu 1 tahun (akhir tahun ajaran 2026/2027), 70% murid aktif dalam kegiatan kepemimpinan seperti pramuka dan kegiatan kelas.",
+      "Dalam waktu 1 tahun (akhir tahun ajaran 2026/2027), terwujud sekolah hijau dengan minimal 50% halaman sekolah ditanami tanaman hijau.",
+      "Dalam waktu 1 tahun (akhir tahun ajaran 2026/2027), seluruh kegiatan kokurikuler terlaksana dengan lancar dan berkelanjutan.",
+      "Dalam 2–3 tahun ke depan, 90% lulusan menunjukkan sikap religius (jujur, disiplin, toleran) berdasarkan observasi guru dan rapor pendidikan.",
+      "Dalam 2–3 tahun ke depan, sekolah meraih minimal 2 prestasi akademik tingkat kecamatan/kota setiap tahun.",
+      "Dalam 2–3 tahun ke depan, 90% lulusan menunjukkan sikap tanggung jawab, kepedulian, dan kerja sama berdasarkan penilaian sikap di rapor pendidikan.",
+      "Dalam 2–3 tahun ke depan, 90% lulusan menunjukkan ketercapaian 8 dimensi Profil Pelajar Pancasila sesuai asesmen guru dan rapor pendidikan.",
     ],
     sambutan: [
       "Assalamu’alaikum warahmatullahi wabarakatuh. Selamat datang di website resmi SD Negeri 22 Pontianak Barat.",
@@ -305,7 +317,7 @@ const BERITA = [
     ringkas:
       "Kegiatan keagamaan sekolah menghadirkan tausiyah, pembacaan selawat, dan penampilan siswa dalam suasana khidmat.",
     isi: [
-      "Peringatan Isra Mi'raj dilaksanakan di musala sekolah. Kegiatan diawali dengan pembacaan ayat suci Al-Qur'an, selawat bersama, dan tausiyah yang disampaikan oleh narasumber.",
+      "Peringatan Isra Mi'raj dilaksanakan di tempat ibadah sekolah. Kegiatan diawali dengan pembacaan ayat suci Al-Qur'an, selawat bersama, dan tausiyah yang disampaikan oleh narasumber.",
       "Siswa menampilkan hafalan surat pendek, puisi islami, dan lagu religi. Penampilan ini menjadi bagian dari pembinaan keberanian dan kecintaan terhadap kegiatan keagamaan.",
       "Sekolah mengucapkan terima kasih kepada orang tua dan komite yang mendukung jalannya kegiatan. Semoga pembiasaan keagamaan terus tumbuh dalam keseharian siswa.",
     ],
@@ -381,7 +393,7 @@ const BERITA = [
    PRESTASI
    ========================================================= */
 const PRESTASI = [
-  { kategori: "sekolah", judul: "Akreditasi Sekolah Predikat A", tingkat: "Nasional", tahun: "2026", nama: "SD Negeri 22 Pontianak Barat", ket: "Pengakuan mutu penyelenggaraan pendidikan berdasarkan penilaian akreditasi.", gambar: U("photo-1541339907198-e08756dedf3f") },
+  { kategori: "sekolah", judul: "Akreditasi Sekolah Predikat B", tingkat: "Nasional", tahun: "2026", nama: "SD Negeri 22 Pontianak Barat", ket: "Pengakuan mutu penyelenggaraan pendidikan berdasarkan penilaian akreditasi.", gambar: U("photo-1541339907198-e08756dedf3f") },
   { kategori: "sekolah", judul: "Sekolah Adiwiyata Tingkat Kota", tingkat: "Kota", tahun: "2026", nama: "Tim Adiwiyata Sekolah", ket: "Penghargaan atas komitmen sekolah dalam budaya lingkungan dan kebersihan.", gambar: U("photo-1497486751825-1233686d5d80") },
   { kategori: "sekolah", judul: "Juara Lomba Sekolah Sehat", tingkat: "Kecamatan", tahun: "2026", nama: "Tim UKS Sekolah", ket: "Capaian pembinaan kesehatan dan kebersihan lingkungan sekolah.", gambar: U("photo-1584515933487-779824d29309") },
   { kategori: "siswa", judul: "Juara 1 Karate O2SN", tingkat: "Kota", tahun: "2026", nama: "Peserta Didik Kelas VI", ket: "Prestasi non-akademik bidang olahraga karate pada Olimpiade Olahraga Siswa Nasional.", gambar: U("photo-1517649763962-0c623066013b") },
@@ -396,12 +408,12 @@ const PRESTASI = [
    EKSTRAKURIKULER
    ========================================================= */
 const EKSKUL = [
-  { nama: "Pramuka", kategori: "Kepramukaan", gambar: U("photo-1503454537195-1dcabb73ffb9"), ket: "Membentuk kemandirian, kedisiplinan, dan kerja sama melalui kegiatan penggalang.", pembina: "[DIHAPUS], S.Pd", jadwal: "Sabtu, 08.00–10.00" },
-  { nama: "Futsal", kategori: "Olahraga", gambar: U("photo-1574629810360-7efbbe195018"), ket: "Melatih kebugaran, strategi permainan, sportivitas, dan kerja sama tim.", pembina: "[DIHAPUS], A.Ma", jadwal: "Rabu, 15.00–16.30" },
-  { nama: "Pencak Silat", kategori: "Bela Diri", gambar: U("photo-1547347298-4074fc3086f0"), ket: "Latihan rutin Pencak Silat Wekasan22 untuk ketangkasan dan percaya diri.", pembina: "[DIHAPUS], S.Pd", jadwal: "Jumat, 15.00–16.30" },
-  { nama: "Menyanyi Solo", kategori: "Seni", gambar: U("photo-1516280440614-37939bbacd81"), ket: "Pembinaan olah vokal dan penampilan pada kegiatan sekolah.", pembina: "[DIHAPUS], S.Pd", jadwal: "Selasa, 14.30–16.00" },
-  { nama: "Seni Tari", kategori: "Seni", gambar: U("photo-1508700115892-45ecd05ae2ad"), ket: "Latihan tari tradisional dan tampil pada acara sekolah.", pembina: "[DIHAPUS], S.Pd", jadwal: "Kamis, 14.30–16.00" },
-  { nama: "Karate", kategori: "Olahraga", gambar: U("photo-1518611012118-696072aa579a"), ket: "Pembinaan bela diri karate dan persiapan kejuaraan siswa.", pembina: "[DIHAPUS], S.Pd", jadwal: "Sabtu, 09.00–11.00" },
+  { nama: "Pramuka", kategori: "Kepramukaan", gambar: "https://drive.google.com/thumbnail?id=1oxiFN-vuWsKsFpFlrBRbUnSh8n9UtTm1&sz=w1200", video: "https://drive.google.com/uc?export=download&id=1oxiFN-vuWsKsFpFlrBRbUnSh8n9UtTm1", videoDuration: 5, ket: "Membentuk kemandirian, kedisiplinan, dan kerja sama melalui kegiatan penggalang.", pembina: "[DIHAPUS]", jadwal: "Jumat, 15.30–17.00" },
+  { nama: "Futsal", kategori: "Olahraga", gambar: "https://lh3.googleusercontent.com/d/1i8B06J8sKiupXUygtsUKLpP8XqJ7U20X=w1200", ket: "Latihan rutin Senin, Selasa, dan Kamis dari jam 13.00 sampai 16.00.", pembina: "[DIHAPUS], A.Ma", jadwal: "Senin, Selasa, dan Kamis, 13.00–16.00" },
+  { nama: "Pencak Silat", kategori: "Bela Diri", gambar: "https://lh3.googleusercontent.com/d/1dHmad6xpqawJ9zFwUASJX8RuOsWgVJ0b=w1200", ket: "Latihan rutin Pencak Silat Wekasan22 untuk ketangkasan dan percaya diri.", pembina: "[DIHAPUS], S.Pd", jadwal: "Sabtu, 08.00–09.00" },
+  { nama: "Menyanyi Solo", kategori: "Seni", gambar: "https://lh3.googleusercontent.com/d/1yICz2qq_ahRtdP3bbKSlAa6TqPIqRSrx=w1200", ket: "Pembinaan olah vokal dan penampilan pada kegiatan sekolah.", pembina: "[DIHAPUS]", jadwal: "Jumat, 15.00–16.00" },
+  { nama: "Seni Tari", kategori: "Seni", gambar: "https://drive.google.com/thumbnail?id=1T6cB0GtZoTcPOUKi_EYLahpr8VZoolfE&sz=w1200", ket: "Latihan tari tradisional dan tampil pada acara sekolah.", pembina: "[DIHAPUS]", jadwal: "Sabtu, 09.00–10.00" },
+  { nama: "Karate", kategori: "Olahraga", gambar: "https://lh3.googleusercontent.com/d/13mouaze0oFtjJSTLB9jua27M8-d_Pc2t=w1200", ket: "Pembinaan bela diri karate dan persiapan kejuaraan siswa.", pembina: "", jadwal: "" },
 ];
 
 /* =========================================================
@@ -420,7 +432,7 @@ const PROGRAM = [
 const SARANA = [
   { nama: "Ruang Kelas", jumlah: "14", satuan: "Ruang", ket: "Gedung A dan B", ikon: "classroom" },
   { nama: "Perpustakaan", jumlah: "1", satuan: "Ruang", ket: "Pojok baca & referensi", ikon: "library" },
-  { nama: "Musala", jumlah: "1", satuan: "Ruang", ket: "Kegiatan keagamaan", ikon: "mosque" },
+  { nama: "Tempat Ibadah", jumlah: "1", satuan: "Ruang", ket: "Kegiatan keagamaan", ikon: "mosque" },
   { nama: "UKS", jumlah: "1", satuan: "Ruang", ket: "Layanan kesehatan dasar", ikon: "health" },
   { nama: "Kantin Sehat", jumlah: "1", satuan: "Ruang", ket: "Makanan higienis", ikon: "canteen" },
   { nama: "Lapangan", jumlah: "2", satuan: "Area", ket: "Upacara & olahraga", ikon: "field" },
