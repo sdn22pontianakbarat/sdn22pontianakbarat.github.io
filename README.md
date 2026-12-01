@@ -197,3 +197,20 @@ Repositori: `sdn22pontianakbarat/sdn22pontianakbarat.github.io` — branch `main
 - Foto stok: [Unsplash](https://unsplash.com) (lisensi Unsplash).
 - Ilustrasi bawaan: SVG internal proyek.
 - Dibangun tanpa framework, hanya HTML, CSS, dan JavaScript vanilla.
+- Hak cipta penuh diatur di [`LICENSE`](LICENSE) — tidak boleh disalin/dipakai
+  tanpa izin tertulis.
+
+---
+
+## 8. Keamanan
+
+Repo ini **publik**. Jangan pernah mengunggah data siswa, rekap pegawai,
+file Excel/CSV, atau password ke sini. Panduan lengkap ada di
+[`SECURITY.md`](SECURITY.md).
+
+- Portal tautan pegawai tidak lagi ada di repo ini; dipindahkan ke proyek
+  terpisah yang dilindungi password.
+- `database-sekolah.xlsx` dan file data lain diblokir oleh `.gitignore`.
+- Folder Google Drive/Sheets internal harus diatur ke **Restricted**.
+- Halaman `absensi.html` diberi `noindex` (hanya rekap agregat).
+
