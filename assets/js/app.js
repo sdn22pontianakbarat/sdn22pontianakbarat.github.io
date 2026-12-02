@@ -38,16 +38,6 @@ function readingTime(item) {
   const words = (item.isi || []).join(" ").split(/\s+/).length + String(item.ringkas || "").split(/\s+/).length;
   return Math.max(2, Math.round(words / 180));
 }
-function initials(name) {
-  const clean = String(name).split(",")[0].trim().replace(/[^A-Za-z\s]/g, " ");
-  const parts = clean.split(/\s+/).filter(Boolean);
-  return ((parts[0] || "?")[0] + (parts[1] ? parts[1][0] : "")).toUpperCase();
-}
-function staffPhoto(nama) {
-  const id = STAFF_FOTO[nama];
-  if (!id) return "";
-  return id.startsWith("assets/") ? id : `https://lh3.googleusercontent.com/d/${id}=w600`;
-}
 function youtubeId(src) {
   if (!src) return "";
   if (/^[\w-]{11}$/.test(src)) return src;
@@ -162,7 +152,7 @@ const NAV = [
   {
     label: "Warga Sekolah", page: "guru", href: "guru-pegawai.html",
     children: [
-      { label: "Guru & Pegawai", href: "guru-pegawai.html", desc: "Direktori pendidik" },
+      { label: "Guru & Pegawai", href: "guru-pegawai.html", desc: "Jumlah personil sekolah" },
       { label: "Data Siswa", href: "profil.html#siswa", desc: "Rekap peserta didik" },
       { label: "Rekap Absensi", href: "absensi.html", desc: "Kehadiran pegawai" },
     ],
@@ -584,57 +574,6 @@ function renderNewsCarousel() {
   host.innerHTML = BERITA.slice(0, 8).map((n) => `<div class="carousel__cell">${newsCard(n)}</div>`).join("");
 }
 
-function renderHomeStaff() {
-  const host = $("[data-staff-home]");
-  if (!host) return;
-  const list = [SITE_CONFIG.staff[0], ...SITE_CONFIG.staff.filter((s) => s.kategori === "guru").slice(0, 5)];
-  host.innerHTML = list.map((s) => personCard(s, true)).join("");
-}
-
-/* ---------- Orang ---------- */
-function personCard(s, compact = false) {
-  const foto = staffPhoto(s.nama);
-  const ini = initials(s.nama);
-  return `<article class="person${compact ? " person--compact" : ""}">
-    <div class="person__avatar">
-      ${foto ? `<img src="${esc(foto)}" alt="Foto ${esc(s.nama)}" loading="lazy" data-fallback="initials" /><span class="person__initials">${ini}</span>` : `<span class="person__initials is-visible">${ini}</span>`}
-    </div>
-    <h3 class="person__name">${esc(s.nama)}</h3>
-    <div class="person__role">${esc(s.tugas || "Guru")}</div>
-    ${compact ? "" : `<div class="person__meta">${esc(s.pend || "")}</div><div class="person__meta">${esc(s.status || "")}</div>`}
-  </article>`;
-}
-
-function renderStaffDirectory() {
-  const host = $("[data-staff-grid]");
-  if (!host) return;
-  const search = $("[data-staff-search]");
-  const chips = $$("[data-staff-filter]");
-  const count = $("[data-staff-count-label]");
-  let active = "semua";
-  let q = "";
-
-  const draw = () => {
-    const list = SITE_CONFIG.staff.filter((s) => {
-      const okCat = active === "semua" || s.kategori === active;
-      const okQ = !q || `${s.nama} ${s.tugas} ${s.status} ${s.pend}`.toLowerCase().includes(q);
-      return okCat && okQ;
-    });
-    host.innerHTML = list.length
-      ? list.map((s) => personCard(s)).join("")
-      : `<div class="empty" style="grid-column:1/-1">${icon("search", 26)}<h3>Tidak ada data</h3><p>Coba ubah kata kunci atau filter.</p></div>`;
-    if (count) count.textContent = `${list.length} personil ditampilkan`;
-  };
-
-  chips.forEach((chip) => chip.addEventListener("click", () => {
-    chips.forEach((c) => c.classList.toggle("is-active", c === chip));
-    active = chip.getAttribute("data-staff-filter");
-    draw();
-  }));
-  if (search) search.addEventListener("input", () => { q = search.value.trim().toLowerCase(); draw(); });
-  draw();
-}
-
 /* ---------- Prestasi ---------- */
 function achievementCard(a) {
   return `<article class="ach-card">
@@ -690,7 +629,7 @@ function renderEkskul() {
     <div class="ekskul-card__body">
       <h3>${esc(e.nama)}</h3>
       <p>${esc(e.ket)}</p>
-      <div class="ekskul-card__meta"><span>${icon("user", 14)} ${esc(e.pembina.split(",")[0])}</span><span>${icon("clock", 14)} ${esc(e.jadwal)}</span></div>
+      <div class="ekskul-card__meta"><span>${icon("user", 14)} Guru Pembina</span><span>${icon("clock", 14)} ${esc(e.jadwal)}</span></div>
     </div>
   </article>`).join("");
   host.querySelectorAll(".ekskul-card--video-popup").forEach((card) => {
@@ -1382,12 +1321,6 @@ function initImageFallback() {
     const img = e.target;
     if (!img || img.tagName !== "IMG" || img.dataset.fallbackDone) return;
     img.dataset.fallbackDone = "1";
-    if (img.dataset.fallback === "initials") {
-      img.style.display = "none";
-      const ini = img.parentElement && img.parentElement.querySelector(".person__initials");
-      if (ini) ini.classList.add("is-visible");
-      return;
-    }
     img.src = "assets/img/gedung.svg";
   }, true);
 }
@@ -1399,9 +1332,7 @@ renderTicker();
 renderSpotlight();
 renderNewsLead();
 renderNewsCarousel();
-renderHomeStaff();
 renderNewsPage();
-renderStaffDirectory();
 renderAchievements();
 renderProgram();
 renderEkskul();

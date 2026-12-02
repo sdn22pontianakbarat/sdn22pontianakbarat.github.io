@@ -26,11 +26,8 @@ const SITE_CONFIG = {
     nss: "101136004022",
     akreditasi: "B",
     jamLayanan: "Senin – Jumat, 07.00 – 15.30 WIB",
-    kepalaSekolah: "[DIHAPUS], S.Pd.",
-    editor: "[DIHAPUS], S.Kom — TU & Operator Sekolah",
     tahunPelajaran: "2026/2027",
     logo: "https://lh3.googleusercontent.com/d/1qIecAxdkPr3Aswl0EKl4QcpUTXXmB_S0=w512",
-    fotoKepsek: "assets/img/kepsek-amalia-lamuri.jpg",
     hero: "assets/img/lapangan-sekolah.jpeg",
     visi:
       "Terwujudnya murid yang beriman dan bertakwa kepada Tuhan Yang Maha Esa, Cerdas, Berprestasi, Berkarakter, Berwawasan Lingkungan, serta berperilaku hidup sehat dan bebas narkoba sebagai wujud dimensi profil lulusan.",
@@ -77,11 +74,10 @@ const SITE_CONFIG = {
     laki: 206,
     perempuan: 186,
     rombel: 14,
-    personil: 23,
+    kepalaSekolah: 1,
+    guru: 17,
+    pegawai: 5,
     tingkat: 6,
-    pns: 8,
-    pppk: 11,
-    honor: 4,
   },
 
   rekap: {
@@ -153,57 +149,6 @@ const SITE_CONFIG = {
     { jenis: "foto", src: "assets/img/kantin.svg", judul: "Kantin Sehat", ket: "Layanan sekolah" },
   ],
 
-  staff: [
-    { nama: "[DIHAPUS], S.Pd", jk: "P", pend: "S.1 PGSD", status: "PNS", tugas: "Kepala Sekolah", kategori: "kepsek" },
-    { nama: "[DIHAPUS], S.Pd", jk: "P", pend: "S.1 PGSD", status: "PNS", tugas: "Guru Kelas", kategori: "guru" },
-    { nama: "[DIHAPUS], S.Pd", jk: "P", pend: "S.1 PGSD", status: "PNS", tugas: "Guru Kelas", kategori: "guru" },
-    { nama: "[DIHAPUS], S.Pd", jk: "P", pend: "S.1 PGSD", status: "PNS", tugas: "Guru Kelas · GPK", kategori: "guru" },
-    { nama: "[DIHAPUS], S.Pd", jk: "P", pend: "S.1 PJOK", status: "PNS", tugas: "Guru Mapel · Wali Kelas", kategori: "guru" },
-    { nama: "[DIHAPUS], S.Pd", jk: "P", pend: "S.1 PGSD", status: "PNS", tugas: "Guru Kelas", kategori: "guru" },
-    { nama: "[DIHAPUS], M.Pd", jk: "P", pend: "S.2 PGSD", status: "PNS", tugas: "Wali Kelas", kategori: "guru" },
-    { nama: "[DIHAPUS], S.Pd", jk: "L", pend: "S.1 PGSD", status: "PNS", tugas: "Wali Kelas · Bendahara BOSP", kategori: "guru" },
-    { nama: "[DIHAPUS], S.Pd", jk: "P", pend: "S.1 PGSD", status: "PPPK", tugas: "Guru Kelas", kategori: "guru" },
-    { nama: "[DIHAPUS], S.Pd", jk: "P", pend: "S.1 PJOK", status: "PPPK", tugas: "Guru Mapel PJOK", kategori: "guru" },
-    { nama: "[DIHAPUS], S.Pd", jk: "P", pend: "S.1 PGSD", status: "PPPK", tugas: "Wali Kelas", kategori: "guru" },
-    { nama: "[DIHAPUS], S.Pd", jk: "P", pend: "S.1 PGSD", status: "PPPK", tugas: "Guru Kelas", kategori: "guru" },
-    { nama: "[DIHAPUS], S.Pd", jk: "P", pend: "S.1 Bahasa Indonesia", status: "PPPK", tugas: "Guru Mapel", kategori: "guru" },
-    { nama: "[DIHAPUS], S.Pd", jk: "P", pend: "S.1 PGSD", status: "PPPK", tugas: "Wali Kelas", kategori: "guru" },
-    { nama: "[DIHAPUS], S.Pd", jk: "L", pend: "S.1 PAI", status: "PPPK", tugas: "Guru PAI & BP · Koordinator Keagamaan", kategori: "guru" },
-    { nama: "[DIHAPUS], S.Pd", jk: "P", pend: "S.1 PGSD", status: "PPPK", tugas: "Guru Kelas", kategori: "guru" },
-    { nama: "[DIHAPUS], S.Pd., Gr", jk: "P", pend: "S.1 Pendidikan Kimia", status: "PPPK", tugas: "Wali Kelas", kategori: "guru" },
-    { nama: "[DIHAPUS]", jk: "P", pend: "SMA IPS", status: "PPPK", tugas: "Tenaga Kependidikan", kategori: "pegawai" },
-    { nama: "[DIHAPUS]", jk: "P", pend: "SMK Akuntansi", status: "PPPK", tugas: "Tenaga Kependidikan", kategori: "pegawai" },
-    { nama: "[DIHAPUS], S.Kom", jk: "L", pend: "S.1 Sistem Informasi", status: "Honor", tugas: "Tata Usaha & Operator Sekolah", kategori: "pegawai" },
-    { nama: "[DIHAPUS], A.Ma", jk: "L", pend: "D.2 PJOK", status: "Honor", tugas: "Guru PJOK", kategori: "guru" },
-    { nama: "[DIHAPUS]", jk: "L", pend: "SMA", status: "Honor", tugas: "Tenaga Kependidikan", kategori: "pegawai" },
-    { nama: "[DIHAPUS]", jk: "L", pend: "SMA", status: "Honor", tugas: "Tenaga Kependidikan", kategori: "pegawai" },
-  ],
-};
-
-const STAFF_FOTO = {
-  "[DIHAPUS], S.Pd": "assets/img/kepsek-amalia-lamuri.jpg",
-  "[DIHAPUS], S.Pd": "[DIHAPUS]",
-  "[DIHAPUS], S.Pd": "[DIHAPUS]",
-  "[DIHAPUS], S.Pd": "[DIHAPUS]",
-  "[DIHAPUS], S.Pd": "[DIHAPUS]",
-  "[DIHAPUS], S.Pd": "[DIHAPUS]",
-  "[DIHAPUS], M.Pd": "[DIHAPUS]",
-  "[DIHAPUS], S.Pd": "[DIHAPUS]",
-  "[DIHAPUS], S.Pd": "[DIHAPUS]",
-  "[DIHAPUS], S.Pd": "[DIHAPUS]",
-  "[DIHAPUS], S.Pd": "[DIHAPUS]",
-  "[DIHAPUS], S.Pd": "[DIHAPUS]",
-  "[DIHAPUS], S.Pd": "[DIHAPUS]",
-  "[DIHAPUS], S.Pd": "[DIHAPUS]",
-  "[DIHAPUS], S.Pd": "[DIHAPUS]",
-  "[DIHAPUS], S.Pd": "[DIHAPUS]",
-  "[DIHAPUS], S.Pd., Gr": "[DIHAPUS]",
-  "[DIHAPUS]": "[DIHAPUS]",
-  "[DIHAPUS]": "[DIHAPUS]",
-  "[DIHAPUS], S.Kom": "[DIHAPUS]",
-  "[DIHAPUS], A.Ma": "[DIHAPUS]",
-  "[DIHAPUS]": "[DIHAPUS]",
-  "[DIHAPUS]": "[DIHAPUS]",
 };
 
 /* =========================================================
@@ -399,21 +344,21 @@ const PRESTASI = [
   { kategori: "siswa", judul: "Juara 1 Karate O2SN", tingkat: "Kota", tahun: "2026", nama: "Peserta Didik Kelas VI", ket: "Prestasi non-akademik bidang olahraga karate pada Olimpiade Olahraga Siswa Nasional.", gambar: U("photo-1517649763962-0c623066013b") },
   { kategori: "siswa", judul: "Juara 2 Lomba Menyanyi Solo", tingkat: "Kecamatan", tahun: "2026", nama: "Peserta Didik Kelas V", ket: "Penampilan olah vokal pada kegiatan festival seni pelajar.", gambar: U("photo-1516280440614-37939bbacd81") },
   { kategori: "siswa", judul: "Finalis Olimpiade Matematika", tingkat: "Kota", tahun: "2026", nama: "Peserta Didik Kelas VI", ket: "Peserta didik lolos babak final olimpiade matematika tingkat kota.", gambar: U("photo-1503676260728-1c00da094a0b") },
-  { kategori: "guru", judul: "Guru Inovatif Pembelajaran Digital", tingkat: "Kota", tahun: "2026", nama: "[DIHAPUS], S.Kom", ket: "Pengembangan media pembelajaran digital dan layanan informasi sekolah.", gambar: U("photo-1516321318423-f06f85e504b3") },
-  { kategori: "guru", judul: "Karya Praktik Baik Pembelajaran", tingkat: "Provinsi", tahun: "2026", nama: "[DIHAPUS], M.Pd", ket: "Praktik baik pembelajaran berdiferensiasi di kelas tinggi.", gambar: U("photo-1524178232363-1fb2b075b655") },
-  { kategori: "guru", judul: "Pembimbing Olimpiade Berprestasi", tingkat: "Kota", tahun: "2026", nama: "[DIHAPUS], S.Pd., Gr", ket: "Pendampingan siswa pada olimpiade matematika tingkat kota.", gambar: U("photo-1577896851231-70ef18881754") },
+  { kategori: "guru", judul: "Guru Inovatif Pembelajaran Digital", tingkat: "Kota", tahun: "2026", nama: "Tim Guru Sekolah", ket: "Pengembangan media pembelajaran digital dan layanan informasi sekolah.", gambar: U("photo-1516321318423-f06f85e504b3") },
+  { kategori: "guru", judul: "Karya Praktik Baik Pembelajaran", tingkat: "Provinsi", tahun: "2026", nama: "Tim Guru Sekolah", ket: "Praktik baik pembelajaran berdiferensiasi di kelas tinggi.", gambar: U("photo-1524178232363-1fb2b075b655") },
+  { kategori: "guru", judul: "Pembimbing Olimpiade Berprestasi", tingkat: "Kota", tahun: "2026", nama: "Tim Guru Sekolah", ket: "Pendampingan siswa pada olimpiade matematika tingkat kota.", gambar: U("photo-1577896851231-70ef18881754") },
 ];
 
 /* =========================================================
    EKSTRAKURIKULER
    ========================================================= */
 const EKSKUL = [
-  { nama: "Pramuka", kategori: "Kepramukaan", gambar: "https://drive.google.com/thumbnail?id=1oxiFN-vuWsKsFpFlrBRbUnSh8n9UtTm1&sz=w1200", video: "https://drive.google.com/uc?export=download&id=1oxiFN-vuWsKsFpFlrBRbUnSh8n9UtTm1", videoDuration: 5, ket: "Membentuk kemandirian, kedisiplinan, dan kerja sama melalui kegiatan penggalang.", pembina: "[DIHAPUS]", jadwal: "Jumat, 15.30–17.00" },
-  { nama: "Futsal", kategori: "Olahraga", gambar: "https://lh3.googleusercontent.com/d/1i8B06J8sKiupXUygtsUKLpP8XqJ7U20X=w1200", ket: "Latihan rutin Senin, Selasa, dan Kamis dari jam 13.00 sampai 16.00.", pembina: "[DIHAPUS], A.Ma", jadwal: "Senin, Selasa, dan Kamis, 13.00–16.00" },
-  { nama: "Pencak Silat", kategori: "Bela Diri", gambar: "https://lh3.googleusercontent.com/d/1dHmad6xpqawJ9zFwUASJX8RuOsWgVJ0b=w1200", ket: "Latihan rutin Pencak Silat Wekasan22 untuk ketangkasan dan percaya diri.", pembina: "[DIHAPUS], S.Pd", jadwal: "Sabtu, 08.00–09.00" },
-  { nama: "Menyanyi Solo", kategori: "Seni", gambar: "https://lh3.googleusercontent.com/d/1yICz2qq_ahRtdP3bbKSlAa6TqPIqRSrx=w1200", ket: "Pembinaan olah vokal dan penampilan pada kegiatan sekolah.", pembina: "[DIHAPUS]", jadwal: "Jumat, 15.00–16.00" },
-  { nama: "Seni Tari", kategori: "Seni", gambar: "https://drive.google.com/thumbnail?id=1T6cB0GtZoTcPOUKi_EYLahpr8VZoolfE&sz=w1200", ket: "Latihan tari tradisional dan tampil pada acara sekolah.", pembina: "[DIHAPUS]", jadwal: "Sabtu, 09.00–10.00" },
-  { nama: "Karate", kategori: "Olahraga", gambar: "https://lh3.googleusercontent.com/d/13mouaze0oFtjJSTLB9jua27M8-d_Pc2t=w1200", ket: "Pembinaan bela diri karate dan persiapan kejuaraan siswa.", pembina: "", jadwal: "" },
+  { nama: "Pramuka", kategori: "Kepramukaan", gambar: "https://drive.google.com/thumbnail?id=1oxiFN-vuWsKsFpFlrBRbUnSh8n9UtTm1&sz=w1200", video: "https://drive.google.com/uc?export=download&id=1oxiFN-vuWsKsFpFlrBRbUnSh8n9UtTm1", videoDuration: 5, ket: "Membentuk kemandirian, kedisiplinan, dan kerja sama melalui kegiatan penggalang.", jadwal: "Jumat, 15.30–17.00" },
+  { nama: "Futsal", kategori: "Olahraga", gambar: "https://lh3.googleusercontent.com/d/1i8B06J8sKiupXUygtsUKLpP8XqJ7U20X=w1200", ket: "Latihan rutin Senin, Selasa, dan Kamis dari jam 13.00 sampai 16.00.", jadwal: "Senin, Selasa, dan Kamis, 13.00–16.00" },
+  { nama: "Pencak Silat", kategori: "Bela Diri", gambar: "https://lh3.googleusercontent.com/d/1dHmad6xpqawJ9zFwUASJX8RuOsWgVJ0b=w1200", ket: "Latihan rutin Pencak Silat Wekasan22 untuk ketangkasan dan percaya diri.", jadwal: "Sabtu, 08.00–09.00" },
+  { nama: "Menyanyi Solo", kategori: "Seni", gambar: "https://lh3.googleusercontent.com/d/1yICz2qq_ahRtdP3bbKSlAa6TqPIqRSrx=w1200", ket: "Pembinaan olah vokal dan penampilan pada kegiatan sekolah.", jadwal: "Jumat, 15.00–16.00" },
+  { nama: "Seni Tari", kategori: "Seni", gambar: "https://drive.google.com/thumbnail?id=1T6cB0GtZoTcPOUKi_EYLahpr8VZoolfE&sz=w1200", ket: "Latihan tari tradisional dan tampil pada acara sekolah.", jadwal: "Sabtu, 09.00–10.00" },
+  { nama: "Karate", kategori: "Olahraga", gambar: "https://lh3.googleusercontent.com/d/13mouaze0oFtjJSTLB9jua27M8-d_Pc2t=w1200", ket: "Pembinaan bela diri karate dan persiapan kejuaraan siswa.", jadwal: "" },
 ];
 
 /* =========================================================

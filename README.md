@@ -2,7 +2,7 @@
 
 Website resmi **SD Negeri 22 Pontianak Barat**, Kecamatan Pontianak Barat, Kota Pontianak.
 Tampilan modern bertema putih–merah dengan struktur konten yang tertata: berita,
-profil sekolah, direktori guru, akademik, galeri, absensi, informasi, dan kontak.
+profil sekolah, jumlah personil, akademik, galeri, absensi, informasi, dan kontak.
 
 Seluruh isi website diatur dari **satu file data**: `assets/js/data.js`.
 Tidak perlu build tool, framework, atau database. Cukup unggah ke GitHub Pages.
@@ -16,7 +16,7 @@ Tidak perlu build tool, framework, atau database. Cukup unggah ke GitHub Pages.
 | `index.html` | Beranda: hero, statistik, sorotan berita, berita terbaru, layanan cepat, sarana, warga sekolah, sambutan, program, ekstrakurikuler, prestasi, mitra, galeri foto/video, unduhan, komite, statistik kunjungan, mading |
 | `berita.html` | Daftar berita dengan filter kategori & pencarian. Detail artikel: `berita.html?slug=...` |
 | `profil.html` | Identitas sekolah, visi & misi, tujuan, struktur organisasi, data siswa, sarana, komite |
-| `guru-pegawai.html` | Direktori 23 pendidik & tenaga kependidikan dengan pencarian dan filter |
+| `guru-pegawai.html` | Jumlah kepala sekolah, guru, dan pegawai |
 | `akademik.html` | Program unggulan, agenda + kalender pendidikan, prestasi, ekstrakurikuler |
 | `galeri.html` | Tab galeri foto & video, dokumentasi Telegram, kanal resmi |
 | `absensi.html` | Rekap kehadiran pegawai per bulan (tahun berjalan & sebelumnya) |
@@ -72,13 +72,12 @@ Semua konten ada di `assets/js/data.js`.
 
 | Variabel | Isi |
 |---|---|
-| `SITE_CONFIG.sekolah` | Nama, motto, alamat, telepon, WhatsApp, email, NPSN, NSS, akreditasi, jam layanan, kepala sekolah, editor, tahun pelajaran, logo, foto kepala sekolah, hero, visi, misi, tujuan, sambutan, sejarah |
-| `SITE_CONFIG.statistik` | Jumlah siswa (L/P), rombel, personil, tingkat, PNS, PPPK, honor |
+| `SITE_CONFIG.sekolah` | Nama, motto, alamat, telepon, WhatsApp, email, NPSN, NSS, akreditasi, jam layanan, tahun pelajaran, logo, hero, visi, misi, tujuan, sambutan, sejarah |
+| `SITE_CONFIG.statistik` | Jumlah siswa (L/P), rombel, kepala sekolah, guru, pegawai, tingkat |
 | `SITE_CONFIG.rekap` | Rekap absensi per bulan, dikelompokkan per tahun |
 | `SITE_CONFIG.embeds` | Peta lokasi dan kalender pendidikan/sekolah |
 | `SITE_CONFIG.links` | SPMB, Dapodik, E-Rapor, PMM, BOS, KIP, media sosial, dan tautan resmi lain |
 | `SITE_CONFIG.media` | Daftar foto & video galeri |
-| `SITE_CONFIG.staff` | 23 data pendidik & tenaga kependidikan |
 | `BERITA` | Artikel berita & pengumuman |
 | `PRESTASI`, `EKSKUL`, `PROGRAM`, `SARANA`, `MITRA`, `KOMITE`, `AGENDA` | Konten halaman akademik & profil |
 | `FAQ`, `UNDUHAN`, `TAUTAN`, `MADING`, `TICKER` | Konten halaman informasi & ticker beranda |
@@ -144,16 +143,11 @@ rekap: {
 `hari` = jumlah hari efektif, `pegawai` = jumlah pegawai tercatat,
 `hadir` = total kehadiran dalam bulan tersebut.
 
-### Mengganti foto personil
+### Mengubah jumlah personil
 
-Foto diatur pada `STAFF_FOTO` di `assets/js/data.js`. Kunci harus **sama persis**
-dengan `nama` pada `SITE_CONFIG.staff`, misalnya:
-
-```js
-"[DIHAPUS], S.Pd": "https://lh3.googleusercontent.com/d/ID_FILE=w600",
-```
-
-Bila foto gagal dimuat, kartu otomatis menampilkan inisial nama.
+Jumlah kepala sekolah, guru, dan pegawai diatur pada `SITE_CONFIG.statistik`
+di `assets/js/data.js`. Situs hanya menampilkan jumlah per kategori, tanpa
+foto atau data pribadi personil.
 
 ---
 
@@ -169,7 +163,7 @@ Bila foto gagal dimuat, kartu otomatis menampilkan inisial nama.
 - **Embed dimuat saat dibutuhkan** (tombol “Muat” atau saat mendekati viewport) agar
   halaman tetap ringan.
 - **Gambar cadangan**: jika gambar eksternal gagal dimuat, situs memakai
-  `assets/img/gedung.svg`; foto personil memakai inisial.
+  `assets/img/gedung.svg`.
 
 ---
 
