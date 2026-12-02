@@ -106,8 +106,8 @@ Catatan:
   jumlah pegawai, total hadir) — bukan data per orang. Halaman ini diberi
   `noindex` agar tidak muncul di mesin pencari. Jika nanti diisi data
   per-pegawai, pindahkan ke portal internal.
-- Halaman `guru-pegawai.html` berisi nama & jabatan pegawai. Ini lazim untuk
-  profil sekolah; jika tidak diinginkan, hapus datanya dari `data.js`.
+- Halaman `guru-pegawai.html` hanya menampilkan jumlah kepala sekolah, guru,
+  dan pegawai; data nama/foto personil tidak disimpan sebagai direktori publik.
 - `live-tv.html` memanggil endpoint Apps Script publik. Endpoint itu hanya
   boleh mengembalikan data yang memang untuk publik. Untuk data internal,
   tambahkan token/allowlist atau pindahkan ke backend ber-login.
