@@ -61,8 +61,12 @@ Catatan:
 
 - Force-push menulis ulang riwayat. Koordinasikan dengan kolaborator.
 - Fork atau cache GitHub mungkin masih menyimpan salinan lama.
+- Commit lama yang sudah tidak dirujuk **masih bisa dibuka lewat URL
+  `github.com/<owner>/<repo>/commit/<sha>`** sampai GitHub menjalankan
+  pembersihan. Minta penghapusan cache secara tertulis melalui
+  <https://support.github.com> (menu *Private information removal*).
 - Setelah dibersihkan, **anggap data itu sudah bocor**: beri tahu pihak
-  terkait dan perkuat akses akun.
+  terkait, dan perkuat akses akun Google serta GitHub sekolah.
 
 ---
 
