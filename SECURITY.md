@@ -134,4 +134,5 @@ Ketentuan:
 - [ ] Branch `main` dilindungi
 - [ ] Dependabot aktif (`.github/dependabot.yml`)
 - [ ] Tidak ada API key/password di `data.js`, `app.js`, atau HTML
+- [ ] Tidak ada tautan pemendek (s.id, bit.ly, tinyurl) ke dokumen internal
 - [ ] `robots.txt` memblokir halaman internal dan `sitemap.xml` sudah benar
