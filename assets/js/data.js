@@ -5,8 +5,8 @@
    Ubah teks/angka di sini, seluruh halaman ikut berubah.
    ========================================================= */
 
-const U = (id, w = 1200) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+/* Semua gambar disimpan lokal di assets/img agar tidak ada permintaan ke
+   layanan pihak ketiga saat halaman dibuka. */
 
 const SITE_CONFIG = {
   sekolah: {
@@ -22,13 +22,11 @@ const SITE_CONFIG = {
     telepon: "0812-5414-9295",
     whatsapp: "6281254149295",
     email: "sdn22pontianakbarat@gmail.com",
-    npsn: "30105373",
-    nss: "101136004022",
     akreditasi: "B",
     jamLayanan: "Senin – Jumat, 07.00 – 15.30 WIB",
     tahunPelajaran: "2026/2027",
-    logo: "https://lh3.googleusercontent.com/d/1qIecAxdkPr3Aswl0EKl4QcpUTXXmB_S0=w512",
-    hero: "assets/img/lapangan-sekolah.jpeg",
+    logo: "assets/img/logo.webp",
+    hero: "assets/img/foto/hero-sekolah.webp",
     visi:
       "Terwujudnya murid yang beriman dan bertakwa kepada Tuhan Yang Maha Esa, Cerdas, Berprestasi, Berkarakter, Berwawasan Lingkungan, serta berperilaku hidup sehat dan bebas narkoba sebagai wujud dimensi profil lulusan.",
     misi: [
@@ -111,15 +109,12 @@ const SITE_CONFIG = {
       "https://script.google.com/macros/s/AKfycbyWmZ3a3KKgdbVXB1X582k3jYhOC5c0mElSMKKn_9oRzSossNw8DM-8_mQLLtd82vQs/exec",
   },
 
-  telegram: { channel: "sdn22pontianakbarat", judul: "SDN 22 Pontianak Barat" },
-
   links: {
     spmb: "https://spmb.pontianak.go.id/",
     spmbToken: "https://siswa.spmb.id/pontianak/login",
     erapor: "https://ditsd.kemendikdasmen.go.id/s/erapor2025",
     pmm: "https://guru.kemendikdasmen.go.id/",
     dapodik: "https://dapo.kemendikdasmen.go.id/",
-    canvaStruktur: "https://canva.link/0srchjtd0mdni95",
     kalenderPendidikan:
       "https://script.google.com/macros/s/AKfycbw6eN0bod7b-YxijMDdnsUDeDPeT_GZJxMUirdANQUEfKbd_uP_eeFpDL7o_UZJnK8o/exec",
     youtube: "https://www.youtube.com/@sdn22pontianakbarat",
@@ -127,7 +122,6 @@ const SITE_CONFIG = {
     facebook: "https://www.facebook.com/sdn22ponbar/",
     facebookPage: "https://www.facebook.com/sdn22pontianakbarat/",
     tiktok: "https://www.tiktok.com/@esdeenduaduaponba",
-    telegram: "https://t.me/sdn22pontianakbarat",
     kemdikdasmen: "https://www.kemendikdasmen.go.id/",
     pontianak: "https://pontianak.go.id/",
     raporPendidikan: "https://raporpendidikan.kemendikdasmen.go.id/",
@@ -136,17 +130,20 @@ const SITE_CONFIG = {
   },
 
   media: [
-    { jenis: "video", src: "evGm9PC0E18", judul: "Menyambut Isra Mi'raj", ket: "Kegiatan keagamaan" },
-    { jenis: "video", src: "u_TewnKguAw", judul: "Persari Pramuka", ket: "Ekstrakurikuler" },
-    { jenis: "video", src: "R0fTYYP_yR0", judul: "Pembukaan Kegiatan P5", ket: "Projek Penguatan Profil Pelajar" },
-    { jenis: "video", src: "6FO_z-O9LhM", judul: "Prestasi Karate Siswa", ket: "Prestasi non-akademik" },
-    { jenis: "video", src: "Y0VJrWeMxaM", judul: "Latihan Pencak Silat Wekasan22", ket: "Ekstrakurikuler" },
-    { jenis: "foto", src: "assets/img/gedung.svg", judul: "Gedung & Halaman Sekolah", ket: "Sarana" },
-    { jenis: "foto", src: "assets/img/upacara.svg", judul: "Upacara Bendera", ket: "Kegiatan rutin" },
-    { jenis: "foto", src: "assets/img/belajar.svg", judul: "Pembelajaran di Kelas", ket: "Akademik" },
-    { jenis: "foto", src: "assets/img/prestasi.svg", judul: "Prestasi Siswa", ket: "Capaian" },
-    { jenis: "foto", src: "assets/img/ekskul.svg", judul: "Ekstrakurikuler", ket: "Minat & bakat" },
-    { jenis: "foto", src: "assets/img/kantin.svg", judul: "Kantin Sehat", ket: "Layanan sekolah" },
+    { jenis: "video", src: "evGm9PC0E18", poster: "assets/img/foto/literasi.webp", judul: "Menyambut Isra Mi'raj", ket: "Kegiatan keagamaan" },
+    { jenis: "video", src: "u_TewnKguAw", poster: "assets/img/foto/pramuka.webp", judul: "Persari Pramuka", ket: "Ekstrakurikuler" },
+    { jenis: "video", src: "R0fTYYP_yR0", poster: "assets/img/foto/projek.webp", judul: "Pembukaan Kegiatan P5", ket: "Projek Penguatan Profil Pelajar" },
+    { jenis: "video", src: "6FO_z-O9LhM", poster: "assets/img/foto/karate.webp", judul: "Prestasi Karate Siswa", ket: "Prestasi non-akademik" },
+    { jenis: "video", src: "Y0VJrWeMxaM", poster: "assets/img/foto/pencak-silat.webp", judul: "Latihan Pencak Silat Wekasan22", ket: "Ekstrakurikuler" },
+    { jenis: "foto", src: "assets/img/foto/hero-sekolah.webp", judul: "Gedung & Halaman Sekolah", ket: "Sarana" },
+    { jenis: "foto", src: "assets/img/foto/pramuka.webp", judul: "Kegiatan Pramuka", ket: "Ekstrakurikuler" },
+    { jenis: "foto", src: "assets/img/foto/karate.webp", judul: "Latihan Karate", ket: "Ekstrakurikuler" },
+    { jenis: "foto", src: "assets/img/foto/seni-tari.webp", judul: "Latihan Seni Tari", ket: "Ekstrakurikuler" },
+    { jenis: "foto", src: "assets/img/foto/futsal.webp", judul: "Latihan Futsal", ket: "Ekstrakurikuler" },
+    { jenis: "foto", src: "assets/img/foto/menyanyi-solo.webp", judul: "Pembinaan Menyanyi Solo", ket: "Ekstrakurikuler" },
+    { jenis: "foto", src: "assets/img/foto/literasi.webp", judul: "Gerakan Literasi Pagi", ket: "Akademik" },
+    { jenis: "foto", src: "assets/img/foto/projek.webp", judul: "Pameran Karya Projek", ket: "Akademik" },
+    { jenis: "foto", src: "assets/img/foto/pencak-silat.webp", judul: "Latihan Pencak Silat", ket: "Ekstrakurikuler" },
   ],
 
 };
@@ -161,7 +158,7 @@ const BERITA = [
     kategori: "Kegiatan Siswa",
     tanggal: "2026-11-20",
     penulis: "Tim Literasi Sekolah",
-    gambar: "https://drive.google.com/file/d/1w2BNDqCK9y6frPBEcQjT674saeDUOg9T/view?usp=drive_link",
+    gambar: "assets/img/foto/literasi.webp",
     ringkas:
       "Pembiasaan membaca 15 menit sebelum pembelajaran diisi dengan diskusi singkat dan pencatatan karya bacaan siswa.",
     isi: [
@@ -177,7 +174,7 @@ const BERITA = [
     kategori: "Akademik",
     tanggal: "2026-11-18",
     penulis: "Koordinator Kurikulum",
-    gambar: "https://drive.google.com/file/d/1cWy0aU4RYNNSy-L7NaA4bmOvH_5ZCzBd/view?usp=drive_link",
+    gambar: "assets/img/foto/projek.webp",
     gambarUtuh: true,
     ringkas:
       "Siswa kelas tinggi belajar melalui projek lintas mata pelajaran, mulai dari meneliti, berdiskusi, hingga mempresentasikan hasil karya.",
@@ -194,7 +191,7 @@ const BERITA = [
     kategori: "Kegiatan Siswa",
     tanggal: "2026-11-16",
     penulis: "Tim Publikasi",
-    gambar: U("photo-1523580846011-d3a5bc25702b"),
+    gambar: "assets/img/foto/projek.webp",
     ringkas:
       "Karya tulis, poster, dan produk daur ulang siswa dipamerkan di aula sekolah sebagai bentuk apresiasi proses belajar.",
     isi: [
@@ -210,7 +207,7 @@ const BERITA = [
     kategori: "Layanan Sekolah",
     tanggal: "2026-11-14",
     penulis: "Pengelola Perpustakaan",
-    gambar: U("photo-1524995997946-a1c2e315a42f"),
+    gambar: "assets/img/foto/literasi.webp",
     ringkas:
       "Penataan ulang perpustakaan menghadirkan area baca yang nyaman, koleksi buku baru, dan pojok referensi untuk tugas siswa.",
     isi: [
@@ -226,7 +223,7 @@ const BERITA = [
     kategori: "Berita Sekolah",
     tanggal: "2026-11-12",
     penulis: "Komunitas Belajar Sekolah",
-    gambar: U("photo-1513258496099-48168024aec0"),
+    gambar: "assets/img/foto/hero-sekolah.webp",
     ringkas:
       "Guru menguatkan pemahaman tentang asesmen formatif, umpan balik, dan pemanfaatan hasil belajar untuk perbaikan pembelajaran.",
     isi: [
@@ -242,7 +239,7 @@ const BERITA = [
     kategori: "Ekstrakurikuler",
     tanggal: "2026-11-08",
     penulis: "Pembina Pramuka",
-    gambar: U("photo-1503454537195-1dcabb73ffb9"),
+    gambar: "assets/img/foto/pramuka.webp",
     ringkas:
       "Kegiatan Persari diikuti siswa penggalang dengan permainan kepramukaan, jelajah, dan aktivitas kerja sama kelompok.",
     isi: [
@@ -258,7 +255,7 @@ const BERITA = [
     kategori: "Keagamaan",
     tanggal: "2026-11-05",
     penulis: "Koordinator Keagamaan",
-    gambar: U("photo-1519817650390-64a93db51149"),
+    gambar: "assets/img/foto/seni-tari.webp",
     ringkas:
       "Kegiatan keagamaan sekolah menghadirkan tausiyah, pembacaan selawat, dan penampilan siswa dalam suasana khidmat.",
     isi: [
@@ -274,7 +271,7 @@ const BERITA = [
     kategori: "Layanan Sekolah",
     tanggal: "2026-10-30",
     penulis: "Tim Usaha Kesehatan Sekolah",
-    gambar: U("photo-1504674900247-0877df9cc836"),
+    gambar: "assets/img/foto/hero-sekolah.webp",
     ringkas:
       "Program kantin sehat dan kerja bakti Jumat pagi melibatkan siswa, guru, dan pengelola kantin untuk lingkungan yang lebih bersih.",
     isi: [
@@ -290,7 +287,7 @@ const BERITA = [
     kategori: "Pengumuman",
     tanggal: "2026-11-22",
     penulis: "Wakil Kepala Sekolah",
-    gambar: U("photo-1427504494785-3a9ca7044f45"),
+    gambar: "assets/img/foto/literasi.webp",
     ringkas:
       "Penilaian sumatif akhir semester ganjil dilaksanakan 1–5 Desember 2026. Siswa diimbau menyiapkan diri dan membawa perlengkapan belajar.",
     isi: [
@@ -306,7 +303,7 @@ const BERITA = [
     kategori: "Pengumuman",
     tanggal: "2026-11-21",
     penulis: "Tata Usaha",
-    gambar: U("photo-1544717297-fa95b6ee9643"),
+    gambar: "assets/img/foto/projek.webp",
     ringkas:
       "Pembagian rapor semester ganjil dijadwalkan pada 19 Desember 2026 dan dihadiri orang tua/wali peserta didik.",
     isi: [
@@ -322,7 +319,7 @@ const BERITA = [
     kategori: "Pengumuman",
     tanggal: "2026-11-19",
     penulis: "Panitia SPMB Sekolah",
-    gambar: U("photo-1523240795612-9a054b0db644"),
+    gambar: "assets/img/foto/hero-sekolah.webp",
     ringkas:
       "Calon peserta didik baru dapat menyiapkan dokumen sejak dini. Pendaftaran dilakukan melalui portal resmi SPMB Kota Pontianak.",
     isi: [
@@ -338,37 +335,37 @@ const BERITA = [
    PRESTASI
    ========================================================= */
 const PRESTASI = [
-  { kategori: "sekolah", judul: "Akreditasi Sekolah Predikat B", tingkat: "Nasional", tahun: "2026", nama: "SD Negeri 22 Pontianak Barat", ket: "Pengakuan mutu penyelenggaraan pendidikan berdasarkan penilaian akreditasi.", gambar: U("photo-1541339907198-e08756dedf3f") },
-  { kategori: "sekolah", judul: "Sekolah Adiwiyata Tingkat Kota", tingkat: "Kota", tahun: "2026", nama: "Tim Adiwiyata Sekolah", ket: "Penghargaan atas komitmen sekolah dalam budaya lingkungan dan kebersihan.", gambar: U("photo-1497486751825-1233686d5d80") },
-  { kategori: "sekolah", judul: "Juara Lomba Sekolah Sehat", tingkat: "Kecamatan", tahun: "2026", nama: "Tim UKS Sekolah", ket: "Capaian pembinaan kesehatan dan kebersihan lingkungan sekolah.", gambar: U("photo-1584515933487-779824d29309") },
-  { kategori: "siswa", judul: "Juara 1 Karate O2SN", tingkat: "Kota", tahun: "2026", nama: "Peserta Didik Kelas VI", ket: "Prestasi non-akademik bidang olahraga karate pada Olimpiade Olahraga Siswa Nasional.", gambar: U("photo-1517649763962-0c623066013b") },
-  { kategori: "siswa", judul: "Juara 2 Lomba Menyanyi Solo", tingkat: "Kecamatan", tahun: "2026", nama: "Peserta Didik Kelas V", ket: "Penampilan olah vokal pada kegiatan festival seni pelajar.", gambar: U("photo-1516280440614-37939bbacd81") },
-  { kategori: "siswa", judul: "Finalis Olimpiade Matematika", tingkat: "Kota", tahun: "2026", nama: "Peserta Didik Kelas VI", ket: "Peserta didik lolos babak final olimpiade matematika tingkat kota.", gambar: U("photo-1503676260728-1c00da094a0b") },
-  { kategori: "guru", judul: "Guru Inovatif Pembelajaran Digital", tingkat: "Kota", tahun: "2026", nama: "Tim Guru Sekolah", ket: "Pengembangan media pembelajaran digital dan layanan informasi sekolah.", gambar: U("photo-1516321318423-f06f85e504b3") },
-  { kategori: "guru", judul: "Karya Praktik Baik Pembelajaran", tingkat: "Provinsi", tahun: "2026", nama: "Tim Guru Sekolah", ket: "Praktik baik pembelajaran berdiferensiasi di kelas tinggi.", gambar: U("photo-1524178232363-1fb2b075b655") },
-  { kategori: "guru", judul: "Pembimbing Olimpiade Berprestasi", tingkat: "Kota", tahun: "2026", nama: "Tim Guru Sekolah", ket: "Pendampingan siswa pada olimpiade matematika tingkat kota.", gambar: U("photo-1577896851231-70ef18881754") },
+  { kategori: "sekolah", judul: "Akreditasi Sekolah Predikat B", tingkat: "Nasional", tahun: "2026", nama: "SD Negeri 22 Pontianak Barat", ket: "Pengakuan mutu penyelenggaraan pendidikan berdasarkan penilaian akreditasi.", gambar: "assets/img/foto/hero-sekolah.webp" },
+  { kategori: "sekolah", judul: "Sekolah Adiwiyata Tingkat Kota", tingkat: "Kota", tahun: "2026", nama: "Tim Adiwiyata Sekolah", ket: "Penghargaan atas komitmen sekolah dalam budaya lingkungan dan kebersihan.", gambar: "assets/img/foto/literasi.webp" },
+  { kategori: "sekolah", judul: "Juara Lomba Sekolah Sehat", tingkat: "Kecamatan", tahun: "2026", nama: "Tim UKS Sekolah", ket: "Capaian pembinaan kesehatan dan kebersihan lingkungan sekolah.", gambar: "assets/img/foto/hero-sekolah.webp" },
+  { kategori: "siswa", judul: "Juara 1 Karate O2SN", tingkat: "Kota", tahun: "2026", nama: "Peserta Didik Kelas VI", ket: "Prestasi non-akademik bidang olahraga karate pada Olimpiade Olahraga Siswa Nasional.", gambar: "assets/img/foto/karate.webp" },
+  { kategori: "siswa", judul: "Juara 2 Lomba Menyanyi Solo", tingkat: "Kecamatan", tahun: "2026", nama: "Peserta Didik Kelas V", ket: "Penampilan olah vokal pada kegiatan festival seni pelajar.", gambar: "assets/img/foto/menyanyi-solo.webp" },
+  { kategori: "siswa", judul: "Finalis Olimpiade Matematika", tingkat: "Kota", tahun: "2026", nama: "Peserta Didik Kelas VI", ket: "Peserta didik lolos babak final olimpiade matematika tingkat kota.", gambar: "assets/img/foto/literasi.webp" },
+  { kategori: "guru", judul: "Guru Inovatif Pembelajaran Digital", tingkat: "Kota", tahun: "2026", nama: "Tim Guru Sekolah", ket: "Pengembangan media pembelajaran digital dan layanan informasi sekolah.", gambar: "assets/img/foto/projek.webp" },
+  { kategori: "guru", judul: "Karya Praktik Baik Pembelajaran", tingkat: "Provinsi", tahun: "2026", nama: "Tim Guru Sekolah", ket: "Praktik baik pembelajaran berdiferensiasi di kelas tinggi.", gambar: "assets/img/foto/literasi.webp" },
+  { kategori: "guru", judul: "Pembimbing Olimpiade Berprestasi", tingkat: "Kota", tahun: "2026", nama: "Tim Guru Sekolah", ket: "Pendampingan siswa pada olimpiade matematika tingkat kota.", gambar: "assets/img/foto/projek.webp" },
 ];
 
 /* =========================================================
    EKSTRAKURIKULER
    ========================================================= */
 const EKSKUL = [
-  { nama: "Pramuka", kategori: "Kepramukaan", gambar: "https://drive.google.com/thumbnail?id=1oxiFN-vuWsKsFpFlrBRbUnSh8n9UtTm1&sz=w1200", video: "https://drive.google.com/uc?export=download&id=1oxiFN-vuWsKsFpFlrBRbUnSh8n9UtTm1", videoDuration: 5, ket: "Membentuk kemandirian, kedisiplinan, dan kerja sama melalui kegiatan penggalang.", jadwal: "Jumat, 15.30–17.00" },
-  { nama: "Futsal", kategori: "Olahraga", gambar: "https://lh3.googleusercontent.com/d/1i8B06J8sKiupXUygtsUKLpP8XqJ7U20X=w1200", ket: "Latihan rutin Senin, Selasa, dan Kamis dari jam 13.00 sampai 16.00.", jadwal: "Senin, Selasa, dan Kamis, 13.00–16.00" },
-  { nama: "Pencak Silat", kategori: "Bela Diri", gambar: "https://lh3.googleusercontent.com/d/1dHmad6xpqawJ9zFwUASJX8RuOsWgVJ0b=w1200", ket: "Latihan rutin Pencak Silat Wekasan22 untuk ketangkasan dan percaya diri.", jadwal: "Sabtu, 08.00–09.00" },
-  { nama: "Menyanyi Solo", kategori: "Seni", gambar: "https://lh3.googleusercontent.com/d/1yICz2qq_ahRtdP3bbKSlAa6TqPIqRSrx=w1200", ket: "Pembinaan olah vokal dan penampilan pada kegiatan sekolah.", jadwal: "Jumat, 15.00–16.00" },
-  { nama: "Seni Tari", kategori: "Seni", gambar: "https://drive.google.com/thumbnail?id=1T6cB0GtZoTcPOUKi_EYLahpr8VZoolfE&sz=w1200", ket: "Latihan tari tradisional dan tampil pada acara sekolah.", jadwal: "Sabtu, 09.00–10.00" },
-  { nama: "Karate", kategori: "Olahraga", gambar: "https://lh3.googleusercontent.com/d/13mouaze0oFtjJSTLB9jua27M8-d_Pc2t=w1200", ket: "Pembinaan bela diri karate dan persiapan kejuaraan siswa.", jadwal: "" },
+  { nama: "Pramuka", kategori: "Kepramukaan", gambar: "assets/img/foto/pramuka.webp", video: "", ket: "Membentuk kemandirian, kedisiplinan, dan kerja sama melalui kegiatan penggalang.", jadwal: "Jumat, 15.30–17.00" },
+  { nama: "Futsal", kategori: "Olahraga", gambar: "assets/img/foto/futsal.webp", ket: "Latihan rutin Senin, Selasa, dan Kamis dari jam 13.00 sampai 16.00.", jadwal: "Senin, Selasa, dan Kamis, 13.00–16.00" },
+  { nama: "Pencak Silat", kategori: "Bela Diri", gambar: "assets/img/foto/pencak-silat.webp", ket: "Latihan rutin Pencak Silat Wekasan22 untuk ketangkasan dan percaya diri.", jadwal: "Sabtu, 08.00–09.00" },
+  { nama: "Menyanyi Solo", kategori: "Seni", gambar: "assets/img/foto/menyanyi-solo.webp", ket: "Pembinaan olah vokal dan penampilan pada kegiatan sekolah.", jadwal: "Jumat, 15.00–16.00" },
+  { nama: "Seni Tari", kategori: "Seni", gambar: "assets/img/foto/seni-tari.webp", ket: "Latihan tari tradisional dan tampil pada acara sekolah.", jadwal: "Sabtu, 09.00–10.00" },
+  { nama: "Karate", kategori: "Olahraga", gambar: "assets/img/foto/karate.webp", ket: "Pembinaan bela diri karate dan persiapan kejuaraan siswa.", jadwal: "" },
 ];
 
 /* =========================================================
    PROGRAM UNGGULAN
    ========================================================= */
 const PROGRAM = [
-  { judul: "Literasi & Numerasi", tag: "Akademik", gambar: U("photo-1497486751825-1233686d5d80"), ket: "Pembiasaan membaca, menulis, dan berhitung melalui kegiatan yang dekat dengan kehidupan siswa.", label: "Budaya belajar" },
-  { judul: "Projek Penguatan Profil Pelajar Pancasila", tag: "Karakter", gambar: U("photo-1522202176988-66273c2fd55f"), ket: "Siswa belajar melalui projek lintas mata pelajaran, berkolaborasi, dan mempresentasikan karya.", label: "Projek kolaboratif" },
-  { judul: "Digital & Teknologi", tag: "Teknologi", gambar: U("photo-1516321318423-f06f85e504b3"), ket: "Pemanfaatan perangkat digital secara aman untuk belajar, berkarya, dan mencari informasi.", label: "Literasi digital" },
-  { judul: "Pembinaan Karakter & Keagamaan", tag: "Karakter", gambar: U("photo-1542816417-0983c9c9ad53"), ket: "Pembiasaan ibadah, kesantunan, kedisiplinan, dan kepedulian terhadap lingkungan.", label: "Pembiasaan harian" },
+  { judul: "Literasi & Numerasi", tag: "Akademik", gambar: "assets/img/foto/literasi.webp", ket: "Pembiasaan membaca, menulis, dan berhitung melalui kegiatan yang dekat dengan kehidupan siswa.", label: "Budaya belajar" },
+  { judul: "Projek Penguatan Profil Pelajar Pancasila", tag: "Karakter", gambar: "assets/img/foto/projek.webp", ket: "Siswa belajar melalui projek lintas mata pelajaran, berkolaborasi, dan mempresentasikan karya.", label: "Projek kolaboratif" },
+  { judul: "Digital & Teknologi", tag: "Teknologi", gambar: "assets/img/foto/projek.webp", ket: "Pemanfaatan perangkat digital secara aman untuk belajar, berkarya, dan mencari informasi.", label: "Literasi digital" },
+  { judul: "Pembinaan Karakter & Keagamaan", tag: "Karakter", gambar: "assets/img/foto/pramuka.webp", ket: "Pembiasaan ibadah, kesantunan, kedisiplinan, dan kepedulian terhadap lingkungan.", label: "Pembiasaan harian" },
 ];
 
 /* =========================================================
@@ -438,7 +435,6 @@ const UNDUHAN = [
   { judul: "Platform Merdeka Mengajar", jenis: "Aplikasi", ket: "Pengembangan kompetensi dan perangkat ajar guru.", ukuran: "Situs resmi", link: "pmm", ikon: "graduation" },
   { judul: "Dapodik", jenis: "Aplikasi", ket: "Data Pokok Pendidikan Kemendikdasmen.", ukuran: "Situs resmi", link: "dapodik", ikon: "database" },
   { judul: "Kalender Pendidikan", jenis: "Dokumen", ket: "Kalender pendidikan dan agenda sekolah.", ukuran: "Tautan", link: "kalenderPendidikan", ikon: "calendar" },
-  { judul: "Struktur Organisasi Sekolah", jenis: "Dokumen", ket: "Bagan struktur organisasi resmi sekolah.", ukuran: "Canva", link: "canvaStruktur", ikon: "users" },
   { judul: "Portal SPMB Kota Pontianak", jenis: "Layanan", ket: "Pendaftaran peserta didik baru.", ukuran: "Situs resmi", link: "spmb", ikon: "link" },
 ];
 

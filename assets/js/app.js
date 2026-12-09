@@ -110,7 +110,7 @@ const ICONS = {
   facebook: '<path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1Z"/>',
   youtube: '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5 3-5 3Z"/>',
   tiktok: '<path d="M16 3c.4 2.3 1.9 3.9 4 4.3v3c-1.6 0-3-.5-4-1.3V15a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.5 2.5 0 1 0 1.7 2.4V3H16Z"/>',
-  telegram: '<path d="m21 4-3 16-6-4-3 3-1-6 9-6-11 5-5-2 20-6Z"/>',
+  youtube: '<path d="M22.5 6.4a2.8 2.8 0 0 0-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4a2.8 2.8 0 0 0-2 2A29.4 29.4 0 0 0 1.1 12a29.4 29.4 0 0 0 .4 5.6 2.8 2.8 0 0 0 2 2C5.3 20 12 20 12 20s6.7 0 8.5-.4a2.8 2.8 0 0 0 2-2A29.4 29.4 0 0 0 22.9 12a29.4 29.4 0 0 0-.4-5.6ZM9.8 15.1V8.9l5.4 3.1-5.4 3.1Z"/>',
   wallet: '<path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16V7H5"/><path d="M16 13h.01"/>',
   card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
   quote: '<path d="M10 11H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4"/><path d="M20 11h-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4"/>',
@@ -154,7 +154,6 @@ const NAV = [
     children: [
       { label: "Guru & Pegawai", href: "guru-pegawai.html", desc: "Jumlah personil sekolah" },
       { label: "Data Siswa", href: "profil.html#siswa", desc: "Rekap peserta didik" },
-      { label: "Rekap Absensi", href: "absensi.html", desc: "Kehadiran pegawai" },
     ],
   },
   { label: "Berita", page: "berita", href: "berita.html" },
@@ -185,8 +184,6 @@ function topbarHtml() {
     <div class="container topbar__in">
       <div class="topbar__left">
         <span class="topbar__badge">${icon("shield", 14)} Website Resmi</span>
-        <span class="topbar__item">NPSN ${esc(s.npsn)}</span>
-        <span class="topbar__sep"></span>
         <span class="topbar__item">Akreditasi ${esc(s.akreditasi)}</span>
       </div>
       <div class="topbar__right">
@@ -297,14 +294,13 @@ function footerHtml() {
             <li><a href="galeri.html">Galeri</a></li>
             <li><a href="informasi.html#unduhan">Unduhan</a></li>
             <li><a href="informasi.html#faq">FAQ</a></li>
-            <li><a href="absensi.html">Rekap Absensi</a></li>
+            <li><a href="privacy.html">Kebijakan Privasi</a></li>
           </ul>
           <div class="footer__social">
             <a href="${esc(link("instagram"))}" target="_blank" rel="noopener" aria-label="Instagram">${icon("instagram", 16)}</a>
             <a href="${esc(link("facebook"))}" target="_blank" rel="noopener" aria-label="Facebook">${icon("facebook", 16)}</a>
             <a href="${esc(link("tiktok"))}" target="_blank" rel="noopener" aria-label="TikTok">${icon("tiktok", 16)}</a>
             <a href="${esc(link("youtube"))}" target="_blank" rel="noopener" aria-label="YouTube">${icon("youtube", 16)}</a>
-            <a href="${esc(link("telegram"))}" target="_blank" rel="noopener" aria-label="Telegram">${icon("telegram", 16)}</a>
           </div>
         </div>
       </div>
@@ -808,26 +804,6 @@ function videoCard(v) {
   </button>`;
 }
 
-function renderTelegram() {
-  const wrap = $("[data-telegram-gallery]");
-  if (!wrap) return;
-  const data = window.TELEGRAM_GALLERY;
-  const note = $("[data-telegram-updated]");
-  const posts = data && Array.isArray(data.posts) ? data.posts : [];
-  if (!posts.length) {
-    wrap.innerHTML = `<div class="empty" style="grid-column:1/-1">${icon("telegram", 28)}<h3>Dokumentasi di Telegram</h3><p>Foto kegiatan sekolah dapat dilihat langsung di channel Telegram <strong>@${esc(SITE_CONFIG.telegram.channel)}</strong>.</p>${ext(link("telegram"), "Buka Channel Telegram", "btn btn--ghost btn--sm", "telegram")}</div>`;
-    return;
-  }
-  const photos = [];
-  posts.forEach((p) => (p.photos || []).forEach((src) => photos.push({ src, date: p.date })));
-  wrap.innerHTML = photos.map((p) => `<button class="media-tile" type="button" data-media="foto" data-src="${esc(p.src)}" data-caption="Dokumentasi ${fmtDateShort(p.date)}">
-    <img src="${esc(p.src)}" alt="Dokumentasi ${fmtDateShort(p.date)}" loading="lazy" />
-    <span class="media-tile__cap">Dokumentasi Kegiatan<em>${fmtDateShort(p.date)}</em></span>
-  </button>`).join("");
-  if (note) note.textContent = `Diperbarui otomatis dari Telegram · ${fmtDateShort(data.updated) || "baru saja"}`;
-}
-
-/* ---------- Berita halaman ---------- */
 function renderNewsPage() {
   const listHost = $("[data-news-list]");
   const detailHost = $("[data-news-detail]");
@@ -1017,7 +993,7 @@ function renderVisitorStats() {
   const max = Math.max(1, ...days.map((d) => d.count));
   const week = days.reduce((a, d) => a + d.count, 0);
   const top = Object.entries(store.pages).sort((a, b) => b[1] - a[1]).slice(0, 4);
-  const names = { "index.html": "Beranda", "berita.html": "Berita", "profil.html": "Profil", "akademik.html": "Akademik", "guru-pegawai.html": "Guru & Pegawai", "galeri.html": "Galeri", "absensi.html": "Absensi", "informasi.html": "Informasi", "kontak.html": "Kontak" };
+  const names = { "index.html": "Beranda", "berita.html": "Berita", "profil.html": "Profil", "akademik.html": "Akademik", "guru-pegawai.html": "Guru & Pegawai", "galeri.html": "Galeri", "informasi.html": "Informasi", "kontak.html": "Kontak" };
 
   host.innerHTML = `<div class="visit__grid">
       <div class="visit__stat"><strong>${fmtNum(store.total)}</strong><span>Total kunjungan</span></div>
@@ -1065,12 +1041,6 @@ function initEmbeds() {
     };
     const btn = box.querySelector("[data-load]");
     if (btn) btn.addEventListener("click", load);
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) { load(); io.disconnect(); } });
-      }, { rootMargin: "400px" });
-      io.observe(box);
-    } else { load(); }
   });
 }
 
@@ -1246,7 +1216,7 @@ function initLightbox() {
     if (kind === "video") {
       const yt = youtubeId(src);
       const d = driveId(src);
-      const url = yt ? `https://www.youtube.com/embed/${yt}?autoplay=1&rel=0` : d ? `https://drive.google.com/file/d/${d}/preview` : "";
+      const url = yt ? `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0` : d ? `https://drive.google.com/file/d/${d}/preview` : "";
       if (!url) return;
       body.innerHTML = `<iframe src="${url}" title="${esc(caption)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
     } else {
@@ -1346,7 +1316,6 @@ renderUnduhan();
 renderTautan();
 renderMading();
 renderMedia();
-renderTelegram();
 renderRekap();
 renderVisitorStats();
 

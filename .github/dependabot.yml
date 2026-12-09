@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # Repository ini statis (HTML/CSS/JS tanpa build), tetapi Dependabot tetap
+  # membantu mendeteksi pembaruan GitHub Actions / dependensi bila ditambahkan.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5

@@ -7,9 +7,7 @@
 <meta name="description" content="Alamat, telepon, WhatsApp, email, jam layanan, dan lokasi SD Negeri 22 Pontianak Barat di Kecamatan Pontianak Barat, Kota Pontianak." />
 <meta name="theme-color" content="#c1121f" />
 <link rel="icon" href="assets/img/gedung.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/fonts.css" />
 <link rel="stylesheet" href="assets/css/style.css" />
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -96,6 +94,7 @@
             <label for="kontak-pesan">Pesan</label>
             <textarea id="kontak-pesan" name="Pesan" placeholder="Tulis pesan Anda…" required></textarea>
           </div>
+          <p class="form__consent small muted">Dengan mengirim formulir, Anda menyetujui data yang diisi diteruskan ke WhatsApp sekolah. Lihat <a href="privacy.html">Kebijakan Privasi</a>.</p>
           <button class="btn btn--primary" type="submit">Kirim via WhatsApp</button>
           <p class="form__note">Formulir ini membuka WhatsApp dengan pesan yang sudah terisi. Tidak ada data yang disimpan di website.</p>
           <p class="form__status" data-form-status></p>
@@ -109,8 +108,6 @@
             <h2 style="font-size:1.4rem">SD Negeri 22 Pontianak Barat</h2>
             <table class="info-table" style="margin-top:12px">
               <tbody>
-                <tr><th>NPSN</th><td data-cfg="sekolah.npsn">30105373</td></tr>
-                <tr><th>NSS</th><td data-cfg="sekolah.nss">101136004022</td></tr>
                 <tr><th>Akreditasi</th><td data-cfg="sekolah.akreditasi">B</td></tr>
                 <tr><th>Kecamatan</th><td data-cfg="sekolah.kecamatan">Pontianak Barat</td></tr>
                 <tr><th>Kota</th><td data-cfg="sekolah.kota">Pontianak</td></tr>
@@ -130,7 +127,6 @@
               <a class="chip" data-link="instagram" href="#">Instagram</a>
               <a class="chip" data-link="facebook" href="#">Facebook</a>
               <a class="chip" data-link="tiktok" href="#">TikTok</a>
-              <a class="chip" data-link="telegram" href="#">Telegram</a>
             </div>
           </div>
         </div>
@@ -158,8 +154,8 @@
           <div>
             <div class="embed__placeholder-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
             <h4>Peta Lokasi Sekolah</h4>
-            <p>Jl. H. Rais A. Rahman, Gg. Selamat III, Sungai Jawi Dalam, Pontianak Barat.</p>
-            <button class="btn btn--ghost btn--sm" data-load type="button">Muat peta</button>
+            <p>Jl. H. Rais A. Rahman, Gg. Selamat III, Sungai Jawi Dalam, Pontianak Barat. Peta dimuat dari Google.</p>
+            <button class="btn btn--ghost btn--sm" data-load type="button">Muat konten eksternal</button>
           </div>
         </div>
       </div>

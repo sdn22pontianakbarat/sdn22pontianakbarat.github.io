@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Live TV Informasi — SD Negeri 22 Pontianak Barat</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/fonts.css" />
   <style>
     :root {
       --bg-void: #06080d;
@@ -1047,13 +1045,13 @@
     <div class="brand">
       <img
         class="brand-logo"
-        src="https://lh3.googleusercontent.com/d/1qIecAxdkPr3Aswl0EKl4QcpUTXXmB_S0"
+        src="assets/img/logo.webp"
         alt="Logo SDN 22 Ptk Barat"
         onerror="this.onerror=null;this.src='https://placehold.co/96x96/c1121f/ffffff?text=SDN+22';"
       >
       <div class="brand-text">
         <h1>SD NEGERI 22 PONTIANAK BARAT</h1>
-        <p>NPSN: 30105373 · Akreditasi B · Jl. H. Rais A. Rahman, Gg. Selamat III, Pontianak Barat</p>
+        <p>Akreditasi B · Jl. H. Rais A. Rahman, Gg. Selamat III, Pontianak Barat</p>
       </div>
     </div>
 
@@ -1252,7 +1250,7 @@
     </div>
     <div class="ticker-wrap">
       <div class="ticker-text" id="marqueeText">
-        Selamat Datang di SD Negeri 22 Pontianak Barat (NPSN: 30105373 · Akreditasi B) — Motto: Membangun Generasi Cerdas, Berkarakter, dan Berbudaya — Alamat: Jl. H. Rais A. Rahman, Gg. Selamat III, Sungai Jawi Dalam, Pontianak Barat — Layanan WhatsApp: 0812-5414-9295
+        Selamat Datang di SD Negeri 22 Pontianak Barat (Akreditasi B) — Motto: Membangun Generasi Cerdas, Berkarakter, dan Berbudaya — Alamat: Jl. H. Rais A. Rahman, Gg. Selamat III, Sungai Jawi Dalam, Pontianak Barat — Layanan WhatsApp: 0812-5414-9295
       </div>
     </div>
   </footer>
@@ -1280,7 +1278,7 @@
         honor: 4,
         visi: "Terwujudnya murid yang beriman dan bertakwa kepada Tuhan Yang Maha Esa, Cerdas, Berprestasi, Berkarakter, Berwawasan Lingkungan, serta berperilaku hidup sehat dan bebas narkoba sebagai wujud dimensi profil lulusan.",
         motto: "Membangun Generasi Cerdas, Berkarakter, dan Berbudaya",
-        marquee: "Selamat Datang di SD Negeri 22 Pontianak Barat (NPSN: 30105373 · Akreditasi B) — Motto: Membangun Generasi Cerdas, Berkarakter, dan Berbudaya — Alamat: Jl. H. Rais A. Rahman, Gg. Selamat III, Sungai Jawi Dalam, Pontianak Barat — Layanan WhatsApp: 0812-5414-9295"
+        marquee: "Selamat Datang di SD Negeri 22 Pontianak Barat (Akreditasi B) — Motto: Membangun Generasi Cerdas, Berkarakter, dan Berbudaya — Alamat: Jl. H. Rais A. Rahman, Gg. Selamat III, Sungai Jawi Dalam, Pontianak Barat — Layanan WhatsApp: 0812-5414-9295"
       },
       misi: [
         "Menanamkan nilai-nilai keimanan dan ketaqwaan kepada Tuhan Yang Esa.",
@@ -1386,7 +1384,7 @@
       const match = str.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       if (match && match[1]) {
         const id = match[1];
-        return `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&rel=0`;
+        return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&rel=0`;
       }
       return null;
     }

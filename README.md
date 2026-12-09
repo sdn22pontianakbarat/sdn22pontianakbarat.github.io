@@ -1,8 +1,8 @@
 # Website SDN 22 Pontianak Barat
 
 Website resmi **SD Negeri 22 Pontianak Barat**, Kecamatan Pontianak Barat, Kota Pontianak.
-Tampilan modern bertema putih–merah dengan struktur konten yang tertata: berita,
-profil sekolah, jumlah personil, akademik, galeri, absensi, informasi, dan kontak.
+Tampilan modern bertema putih–merah dengan struktur konten: berita, profil sekolah,
+akademik, galeri, informasi, dan kontak.
 
 Seluruh isi website diatur dari **satu file data**: `assets/js/data.js`.
 Tidak perlu build tool, framework, atau database. Cukup unggah ke GitHub Pages.
@@ -18,47 +18,55 @@ Tidak perlu build tool, framework, atau database. Cukup unggah ke GitHub Pages.
 | `profil.html` | Identitas sekolah, visi & misi, tujuan, struktur organisasi, data siswa, sarana, komite |
 | `guru-pegawai.html` | Jumlah kepala sekolah, guru, dan pegawai |
 | `akademik.html` | Program unggulan, agenda + kalender pendidikan, prestasi, ekstrakurikuler |
-| `galeri.html` | Tab galeri foto & video, dokumentasi Telegram, kanal resmi |
-| `absensi.html` | Rekap kehadiran pegawai per bulan (tahun berjalan & sebelumnya) |
+| `galeri.html` | Tab galeri foto & video, kanal resmi |
 | `informasi.html` | Pengumuman, unduhan/aplikasi, FAQ, mading online, buku tamu, pengaduan, tautan penting |
 | `kontak.html` | Alamat, telepon/WhatsApp, email, jam layanan, formulir kontak, peta lokasi, media sosial |
-| `live-tv.html` | Halaman Live TV mandiri (CSS internal, tidak bergantung pada aset lain) |
+| `privacy.html` | Kebijakan privasi dan penjelasan layanan pihak ketiga |
+| `404.html` | Halaman tidak ditemukan |
+| `live-tv.html` | Halaman Live TV mandiri (tidak ditautkan dari navigasi) |
 
 ---
 
 ## 2. Struktur folder
 
 ```
-sdn22-website-v2/
+.
 ├─ index.html
 ├─ berita.html
 ├─ profil.html
 ├─ guru-pegawai.html
 ├─ akademik.html
 ├─ galeri.html
-├─ absensi.html
 ├─ informasi.html
 ├─ kontak.html
+├─ privacy.html
+├─ 404.html
 ├─ live-tv.html
+├─ robots.txt
+├─ sitemap.xml
 ├─ .nojekyll                  Wajib untuk GitHub Pages
 ├─ README.md
+├─ SECURITY.md
 └─ assets/
    ├─ css/style.css           Seluruh tampilan, responsif, dan gaya cetak
+   ├─ css/fonts.css           @font-face font lokal
+   ├─ fonts/*.woff2           Font Plus Jakarta Sans (self-host)
    ├─ js/data.js              SEMUA DATA & KONFIGURASI (edit di sini)
    ├─ js/app.js               Header/footer, renderer, dan interaksi
-   ├─ data/telegram.js        Data dokumentasi Telegram
-   └─ img/*.svg               Ilustrasi & gambar bawaan
+   └─ img/
+      ├─ foto/*.webp          Foto dokumentasi sekolah
+      ├─ logo.webp            Logo sekolah
+      └─ *.svg                Ilustrasi bawaan
 ```
 
 ---
 
 ## 3. Menjalankan di komputer
 
-Buka `index.html` langsung, atau jalankan server lokal agar semua tautan dan embed
-berperilaku normal:
+Buka `index.html` langsung, atau jalankan server lokal agar semua tautan dan
+embed berperilaku normal:
 
-```bat
-cd folder-lokal
+```bash
 python -m http.server 8787
 ```
 
@@ -72,9 +80,9 @@ Semua konten ada di `assets/js/data.js`.
 
 | Variabel | Isi |
 |---|---|
-| `SITE_CONFIG.sekolah` | Nama, motto, alamat, telepon, WhatsApp, email, NPSN, NSS, akreditasi, jam layanan, tahun pelajaran, logo, hero, visi, misi, tujuan, sambutan, sejarah |
+| `SITE_CONFIG.sekolah` | Nama, motto, alamat, telepon, WhatsApp, email, akreditasi, jam layanan, tahun pelajaran, logo, hero, visi, misi, tujuan, sambutan, sejarah |
 | `SITE_CONFIG.statistik` | Jumlah siswa (L/P), rombel, kepala sekolah, guru, pegawai, tingkat |
-| `SITE_CONFIG.rekap` | Rekap absensi per bulan, dikelompokkan per tahun |
+| `SITE_CONFIG.rekap` | Rekap absensi agregat per bulan, dikelompokkan per tahun |
 | `SITE_CONFIG.embeds` | Peta lokasi dan kalender pendidikan/sekolah |
 | `SITE_CONFIG.links` | SPMB, Dapodik, E-Rapor, PMM, BOS, KIP, media sosial, dan tautan resmi lain |
 | `SITE_CONFIG.media` | Daftar foto & video galeri |
@@ -84,7 +92,9 @@ Semua konten ada di `assets/js/data.js`.
 
 ### Menambah berita
 
-Pilih foto dari [folder Google Drive dokumentasi sekolah](https://drive-internal?usp=sharing), lalu salin link file foto tersebut ke `gambar`. Pastikan file dapat dilihat oleh siapa saja yang memiliki link. Contoh link file Drive:
+Simpan foto ke `assets/img/foto/` (format WebP disarankan), lalu isi `gambar`
+dengan path lokal. Semua gambar disajikan dari server sendiri agar tidak ada
+permintaan ke layanan pihak ketiga.
 
 ```js
 {
@@ -93,7 +103,7 @@ Pilih foto dari [folder Google Drive dokumentasi sekolah](https://drive-internal
   kategori: "Berita Sekolah",       // atau "Pengumuman", "Akademik", dll.
   tanggal: "2026-11-24",
   penulis: "Nama Penulis",
-  gambar: "https://drive.google.com/file/d/ID_FILE/view",
+  gambar: "assets/img/foto/nama-file.webp",
   gambarUtuh: true,                // opsional: tampilkan foto utuh tanpa dipotong
   ringkas: "Ringkasan satu paragraf.",
   isi: ["Paragraf pertama.", "Paragraf kedua."],
@@ -101,29 +111,20 @@ Pilih foto dari [folder Google Drive dokumentasi sekolah](https://drive-internal
 }
 ```
 
-Link foto Drive akan dikonversi agar dapat ditampilkan sebagai gambar pada kartu berita,
-beranda, dan halaman artikel. Folder Drive tidak dibaca otomatis: untuk memilih atau
-mengganti foto, salin link file foto yang diinginkan ke properti `gambar` artikel di
-`assets/js/data.js`, lalu publikasikan perubahan situs.
-
-Untuk menambahkan informasi pada berita yang sudah ada, cari objek berita berdasarkan
-`slug` di `assets/js/data.js`, lalu tambahkan atau ubah paragraf dalam `isi`. Setiap
-teks dalam array `isi` akan ditampilkan sebagai satu paragraf pada halaman detail.
-Properti `ringkas` menjadi ringkasan pembuka.
-
-Berita berkategori **Pengumuman** otomatis muncul di beranda (ticker) dan halaman
-`informasi.html`.
+Berita berkategori **Pengumuman** otomatis muncul di beranda (ticker) dan
+halaman `informasi.html`.
 
 ### Menambah foto/video galeri
 
 ```js
 { jenis: "video", src: "ID_YOUTUBE", judul: "Nama Kegiatan", ket: "Keterangan" },
-{ jenis: "foto",  src: "https://drive.google.com/file/d/ID_FILE/view", judul: "Foto Kegiatan", ket: "Keterangan" },
+{ jenis: "foto",  src: "assets/img/foto/nama-file.webp", judul: "Foto Kegiatan", ket: "Keterangan" },
 ```
 
-- `video` menerima ID YouTube, tautan `youtu.be`/`watch?v=`, atau tautan Drive.
-- `foto` menerima tautan Drive, URL gambar, atau file lokal `assets/img/...`.
-- Foto Drive otomatis dikonversi ke `lh3.googleusercontent.com`.
+- `video` menerima ID YouTube atau tautan `youtu.be`/`watch?v=`.
+- `foto` menerima file lokal `assets/img/...`.
+- Video diputar melalui `youtube-nocookie.com` dan hanya dimuat setelah
+  pengunjung menekan tombol putar.
 
 ### Memperbarui rekap absensi
 
@@ -131,7 +132,7 @@ Edit `SITE_CONFIG.rekap`. Kunci tahun mengikuti tahun berjalan:
 
 ```js
 rekap: {
-  sumber: "Rekap fingerprint SDN 22 Pontianak Barat",
+  sumber: "Rekap kehadiran pegawai",
   diperbarui: "November 2026",
   2026: [
     { bulan: "Januari", hari: 20, pegawai: 24, hadir: 480 },
@@ -141,29 +142,30 @@ rekap: {
 ```
 
 `hari` = jumlah hari efektif, `pegawai` = jumlah pegawai tercatat,
-`hadir` = total kehadiran dalam bulan tersebut.
+`hadir` = total kehadiran dalam bulan tersebut. Rekap ini hanya ditampilkan
+sebagai data agregat; data per orang tidak dipublikasikan.
 
 ### Mengubah jumlah personil
 
 Jumlah kepala sekolah, guru, dan pegawai diatur pada `SITE_CONFIG.statistik`
 di `assets/js/data.js`. Situs hanya menampilkan jumlah per kategori, tanpa
-foto atau data pribadi personil.
+foto, NIP, atau data pribadi personil.
 
 ---
 
-## 5. Catatan penting
+## 5. Privasi & layanan pihak ketiga
 
-- **Tidak ada login/database.** GitHub Pages hanya menyajikan file statis. Formulir
-  buku tamu, pengaduan, dan kontak mengirim pesan melalui WhatsApp (pesan dibuka di
-  aplikasi WhatsApp pengguna), bukan disimpan di server.
-- **Statistik kunjungan** dihitung per perangkat menggunakan `localStorage`. Angka ini
-  bukan analitik lintas pengunjung. Untuk data nyata, pasang Google Analytics atau
-  GoatCounter dengan menambahkan skrip pelacak di setiap halaman.
-- **Data pribadi siswa tidak ditampilkan.** Website hanya memuat data agregat.
-- **Embed dimuat saat dibutuhkan** (tombol “Muat” atau saat mendekati viewport) agar
-  halaman tetap ringan.
-- **Gambar cadangan**: jika gambar eksternal gagal dimuat, situs memakai
-  `assets/img/gedung.svg`.
+- **Semua gambar dan font disajikan lokal.** Tidak ada CDN gambar/font pihak
+  ketiga yang dimuat saat halaman dibuka.
+- **Embed hanya dimuat setelah persetujuan.** Peta Google Maps dan kalender
+  Apps Script menampilkan placeholder dengan tombol *Muat konten eksternal*.
+- **YouTube memakai `youtube-nocookie.com`** agar kuki pelacakan tidak dipasang
+  sebelum video diputar.
+- **Formulir** (kontak, buku tamu, pengaduan) mengirim pesan melalui WhatsApp;
+  data tidak disimpan di server. Setiap formulir menampilkan tautan ke
+  `privacy.html`.
+- **Tanpa akun, tanpa analitik iklan.** Statistik kunjungan dihitung per
+  perangkat menggunakan `localStorage` dan bukan analitik lintas pengunjung.
 
 ---
 
@@ -171,25 +173,26 @@ foto atau data pribadi personil.
 
 Repositori: `sdn22pontianakbarat/sdn22pontianakbarat.github.io` — branch `main`, folder root.
 
-1. Unduh/ekstrak paket ZIP website ini.
-2. Buka repositori GitHub → **Add file → Upload files**.
-3. Unggah **seluruh isi folder** (bukan folder pembungkusnya), termasuk
-   `index.html`, semua halaman `.html`, folder `assets/`, dan file `.nojekyll`.
-4. Commit ke branch `main`.
-5. Tunggu 1–2 menit, lalu buka <https://sdn22pontianakbarat.github.io/>.
-6. Jika halaman lama masih tampil, lakukan *hard refresh* (Ctrl + F5) atau cek
-   **Settings → Pages** memastikan source = `Deploy from a branch`, branch `main`, folder `/ (root)`.
+1. Unggah seluruh isi folder (bukan folder pembungkusnya), termasuk semua
+   halaman `.html`, folder `assets/`, `robots.txt`, `sitemap.xml`, dan `.nojekyll`.
+2. Commit ke branch `main`.
+3. Tunggu 1–2 menit, lalu buka <https://sdn22pontianakbarat.github.io/>.
+4. Jika halaman lama masih tampil, lakukan *hard refresh* (Ctrl + F5) atau cek
+   **Settings → Pages** memastikan source = `Deploy from a branch`, branch `main`,
+   folder `/ (root)`.
 
-> Pastikan file `.nojekyll` ikut terunggah. File ini mencegah GitHub Pages memproses
-> situs dengan Jekyll dan menjaga folder `assets/` tetap tersaji apa adanya.
+> Pastikan file `.nojekyll` ikut terunggah. File ini mencegah GitHub Pages
+> memproses situs dengan Jekyll dan menjaga folder `assets/` tetap tersaji
+> apa adanya.
 
 ---
 
 ## 7. Lisensi & kredit
 
 - Konten sekolah: SD Negeri 22 Pontianak Barat.
-- Foto stok: [Unsplash](https://unsplash.com) (lisensi Unsplash).
+- Foto dokumentasi: koleksi SD Negeri 22 Pontianak Barat.
 - Ilustrasi bawaan: SVG internal proyek.
+- Font: Plus Jakarta Sans (SIL Open Font License), disimpan lokal.
 - Dibangun tanpa framework, hanya HTML, CSS, dan JavaScript vanilla.
 - Hak cipta penuh diatur di [`LICENSE`](LICENSE) — tidak boleh disalin/dipakai
   tanpa izin tertulis.
@@ -202,9 +205,7 @@ Repo ini **publik**. Jangan pernah mengunggah data siswa, rekap pegawai,
 file Excel/CSV, atau password ke sini. Panduan lengkap ada di
 [`SECURITY.md`](SECURITY.md).
 
-- Portal tautan pegawai tidak lagi ada di repo ini; dipindahkan ke proyek
-  terpisah yang dilindungi password.
+- Portal data internal berada di proyek terpisah yang dilindungi autentikasi.
 - `database-sekolah.xlsx` dan file data lain diblokir oleh `.gitignore`.
 - Folder Google Drive/Sheets internal harus diatur ke **Restricted**.
-- Halaman `absensi.html` diberi `noindex` (hanya rekap agregat).
-
+- Halaman `live-tv.html` tidak ditautkan dari navigasi dan diblokir di `robots.txt`.

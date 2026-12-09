@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Halaman internal / pratinjau yang tidak perlu diindeks
+Disallow: /live-tv.html
+
+Sitemap: https://sdn22pontianakbarat.github.io/sitemap.xml
