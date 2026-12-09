@@ -75,6 +75,7 @@ const SITE_CONFIG = {
     kepalaSekolah: 1,
     guru: 17,
     pegawai: 5,
+    totalPersonil: 23,
     tingkat: 6,
   },
 
