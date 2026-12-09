@@ -2,7 +2,7 @@ name: Validasi situs
 
 # Pemeriksa statis: memastikan tidak ada tautan/aset yang rusak, tidak ada
 # permintaan ke domain pihak ketiga saat halaman dibuka, dan tidak ada data
-# pribadi (NIP/NPSN) atau CDN lama yang kembali masuk ke repo.
+# sensitif atau CDN lama yang kembali masuk ke repo.
 
 on:
   push:
