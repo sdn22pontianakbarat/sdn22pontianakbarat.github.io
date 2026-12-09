@@ -1,0 +1,36 @@
+name: Validasi situs
+
+# Pemeriksa statis: memastikan tidak ada tautan/aset yang rusak, tidak ada
+# permintaan ke domain pihak ketiga saat halaman dibuka, dan tidak ada data
+# pribadi (NIP/NPSN) atau CDN lama yang kembali masuk ke repo.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validasi-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  periksa:
+    name: Periksa tautan, aset, dan data sensitif
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Jalankan pemeriksa
+        run: python scripts/check-site.py
