@@ -44,22 +44,15 @@ function youtubeId(src) {
   const m = String(src).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
   return m ? m[1] : "";
 }
-function driveId(url) {
-  const m = String(url).match(/(?:\/file\/d\/|\/d\/|id=)([\w-]{20,})/);
-  return m ? m[1] : "";
-}
 function newsImage(src) {
-  const id = driveId(src);
-  return id ? `https://lh3.googleusercontent.com/d/${id}=w1200` : src;
+  return src;
 }
 function newsImageFitAttr(item) {
   return item.gambarUtuh ? " data-fit-image" : "";
 }
 function mediaThumb(item) {
-  const yt = youtubeId(item.src);
-  if (item.jenis === "video" && yt) return `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`;
-  const d = driveId(item.src);
-  if (d) return `https://lh3.googleusercontent.com/d/${d}=w1200`;
+  if (item.poster) return item.poster;
+  if (item.jenis === "video") return "assets/img/ekskul.svg";
   return item.src;
 }
 function link(key) {
@@ -796,8 +789,7 @@ function renderMedia() {
 }
 
 function videoCard(v) {
-  const yt = youtubeId(v.src);
-  const thumb = yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : mediaThumb(v);
+  const thumb = mediaThumb(v);
   return `<button class="video-card" type="button" data-media="video" data-src="${esc(v.src)}" data-caption="${esc(v.judul || "")}">
     <span class="video-card__media"><img src="${esc(thumb)}" alt="${esc(v.judul || "")}" loading="lazy" /><span class="video-card__play">${icon("play", 20)}</span></span>
     <span class="video-card__body"><span class="badge">${esc(v.ket || "Video")}</span><strong>${esc(v.judul || "")}</strong></span>
@@ -1215,14 +1207,11 @@ function initLightbox() {
     const caption = item.getAttribute("data-caption") || "Kegiatan";
     if (kind === "video") {
       const yt = youtubeId(src);
-      const d = driveId(src);
-      const url = yt ? `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0` : d ? `https://drive.google.com/file/d/${d}/preview` : "";
+      const url = yt ? `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0` : "";
       if (!url) return;
       body.innerHTML = `<iframe src="${url}" title="${esc(caption)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
     } else {
-      const d = driveId(src);
-      const url = d ? `https://lh3.googleusercontent.com/d/${d}=w1600` : src;
-      body.innerHTML = `<img src="${esc(url)}" alt="${esc(caption)}" /><span class="lightbox__cap">${esc(caption)}</span>`;
+      body.innerHTML = `<img src="${esc(src)}" alt="${esc(caption)}" /><span class="lightbox__cap">${esc(caption)}</span>`;
     }
     box.classList.add("is-open");
     document.body.classList.add("is-locked");

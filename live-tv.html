@@ -1368,14 +1368,8 @@
 
     /* ================= HELPER KONVERSI LINK MEDIA ================= */
     function normalizeMediaUrl(url) {
-      if (!url) return "";
-      const str = String(url).trim();
-      // Konversi otomatis link Google Drive menjadi direct image
-      const driveMatch = str.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([a-zA-Z0-9_-]+)/);
-      if (driveMatch && driveMatch[1]) {
-        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
-      }
-      return str;
+      // Semua media disajikan dari server sendiri (assets/img).
+      return url ? String(url).trim() : "";
     }
 
     function getYouTubeEmbedUrl(url) {
