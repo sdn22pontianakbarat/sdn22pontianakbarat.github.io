@@ -1,13 +1,8 @@
 version: 2
 updates:
-  # Repository ini statis (HTML/CSS/JS tanpa build), tetapi Dependabot tetap
-  # membantu mendeteksi pembaruan GitHub Actions / dependensi bila ditambahkan.
+  # Repository ini statis (HTML/CSS/JS tanpa build tool dan tanpa package.json).
+  # Satu-satunya dependensi otomatis adalah GitHub Actions.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "monthly"
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "monthly"
-    open-pull-requests-limit: 5
