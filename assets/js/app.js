@@ -8,6 +8,15 @@ const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 const esc = (v) =>
   String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ATTR_PRIORITAS = 'fetchpriority="high" decoding="async"';
+const ATTR_LAZY = 'loading="lazy" decoding="async" fetchpriority="low"';
+/* True bila elemen sudah berada di layar pertama saat dirender. */
+function dekatLayar(el) {
+  if (!el) return false;
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const r = el.getBoundingClientRect();
+  return r.top < vh && r.bottom > 0;
+}
 const cfgGet = (path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), SITE_CONFIG);
 const fmtNum = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
@@ -241,7 +250,7 @@ function headerHtml() {
   return `<header class="masthead" data-masthead>
     <div class="container masthead__in">
       <a class="brand" href="index.html" aria-label="${esc(s.nama)}">
-        <img class="brand__logo" src="${esc(s.logo)}" alt="Logo ${esc(s.nama)}" />
+        <img class="brand__logo" src="${esc(s.logo)}" alt="Logo ${esc(s.nama)}" decoding="async" />
         <span class="brand__text">
           <span class="brand__name">SDN 22 <span class="brand__place">Pontianak Barat</span></span>
           <span class="brand__tag">${esc(s.motto)}</span>
@@ -272,7 +281,7 @@ function footerHtml() {
       <div class="footer__grid">
         <div class="footer__brandcol">
           <a class="brand brand--footer" href="index.html">
-            <img class="brand__logo" src="${esc(s.logo)}" alt="Logo ${esc(s.nama)}" />
+            <img class="brand__logo" src="${esc(s.logo)}" alt="Logo ${esc(s.nama)}" decoding="async" />
             <span class="brand__text">
               <span class="brand__name">SD Negeri 22</span>
               <span class="brand__place">Pontianak Barat</span>
@@ -420,11 +429,11 @@ function applyConfig() {
 }
 
 /* ---------- Kartu berita ---------- */
-function newsCard(item) {
+function newsCard(item, prioritas = false) {
   const url = `berita.html?slug=${encodeURIComponent(item.slug)}`;
   return `<article class="news-card">
     <a class="news-card__media" href="${url}">
-      <img src="${esc(newsImage(item.gambar))}" alt="${esc(item.judul)}" loading="lazy"${newsImageFitAttr(item)} />
+      <img src="${esc(newsImage(item.gambar))}" alt="${esc(item.judul)}" ${prioritas ? ATTR_PRIORITAS : ATTR_LAZY}${newsImageFitAttr(item)} />
       <span class="chip chip--solid">${esc(item.kategori)}</span>
     </a>
     <div class="news-card__body">
@@ -438,7 +447,7 @@ function newsCard(item) {
 
 function newsCompact(item) {
   return `<a class="news-mini" href="berita.html?slug=${encodeURIComponent(item.slug)}">
-    <img src="${esc(newsImage(item.gambar))}" alt="" loading="lazy"${newsImageFitAttr(item)} />
+    <img src="${esc(newsImage(item.gambar))}" alt="" ${ATTR_LAZY}${newsImageFitAttr(item)} />
     <span class="news-mini__body">
       <span class="chip chip--soft">${esc(item.kategori)}</span>
       <strong>${esc(item.judul)}</strong>
@@ -480,7 +489,7 @@ function renderSpotlight() {
     host.innerHTML = `<div class="spot__slide" data-direction="${direction < 0 ? "prev" : "next"}">
       <a class="spot__card" href="berita.html?slug=${encodeURIComponent(item.slug)}">
         <div class="spot__img">
-          <img src="${esc(newsImage(item.gambar))}" alt="${esc(item.judul)}"${newsImageFitAttr(item)} />
+          <img src="${esc(newsImage(item.gambar))}" alt="${esc(item.judul)}" decoding="async"${newsImageFitAttr(item)} />
           <span class="chip chip--solid">Sorotan</span>
         </div>
         <div class="spot__body">
@@ -585,7 +594,7 @@ function renderNewsLead() {
   const lead = BERITA[0];
   const rest = BERITA.slice(1, 4);
   host.innerHTML = `<a class="lead-card" href="berita.html?slug=${encodeURIComponent(lead.slug)}">
-      <img src="${esc(newsImage(lead.gambar))}" alt="${esc(lead.judul)}"${newsImageFitAttr(lead)} />
+      <img src="${esc(newsImage(lead.gambar))}" alt="${esc(lead.judul)}" ${ATTR_LAZY}${newsImageFitAttr(lead)} />
       <div class="lead-card__overlay">
         <span class="chip chip--light">${esc(lead.kategori)}</span>
         <h2>${esc(lead.judul)}</h2>
@@ -605,7 +614,7 @@ function renderNewsCarousel() {
 /* ---------- Prestasi ---------- */
 function achievementCard(a) {
   return `<article class="ach-card">
-    <div class="ach-card__media"><img src="${esc(a.gambar)}" alt="${esc(a.judul)}" loading="lazy" /><span class="chip chip--solid">${esc(a.tingkat)} ${esc(a.tahun)}</span></div>
+    <div class="ach-card__media"><img src="${esc(a.gambar)}" alt="${esc(a.judul)}" ${ATTR_LAZY} /><span class="chip chip--solid">${esc(a.tingkat)} ${esc(a.tahun)}</span></div>
     <div class="ach-card__body">
       <span class="badge">${esc(a.nama)}</span>
       <h3>${esc(a.judul)}</h3>
@@ -671,8 +680,9 @@ function renderAchievements() {
 function renderProgram() {
   const host = $("[data-program]");
   if (!host) return;
-  host.innerHTML = PROGRAM.map((p) => `<article class="program-card">
-    <div class="program-card__media"><img src="${esc(p.gambar)}" alt="${esc(p.judul)}" loading="lazy" /><span class="chip chip--solid">${esc(p.tag)}</span></div>
+  const utama = dekatLayar(host);
+  host.innerHTML = PROGRAM.map((p, i) => `<article class="program-card">
+    <div class="program-card__media"><img src="${esc(p.gambar)}" alt="${esc(p.judul)}" ${i === 0 && utama ? ATTR_PRIORITAS : ATTR_LAZY} /><span class="chip chip--solid">${esc(p.tag)}</span></div>
     <div class="program-card__body">
       <h3>${esc(p.judul)}</h3>
       <p>${esc(p.ket)}</p>
@@ -684,8 +694,8 @@ function renderProgram() {
 function ekskulCard(e) {
   return `<article class="ekskul-card ${e.video ? "ekskul-card--video-popup" : "ekskul-card--image-popup"}">
     <div class="ekskul-card__visual" tabindex="0" aria-label="Pratinjau gambar ${esc(e.nama)}">
-      <div class="ekskul-card__media"><img src="${esc(e.gambar)}" alt="${esc(e.nama)}" loading="lazy" /><span class="chip chip--solid">${esc(e.kategori)}</span></div>
-      <div class="ekskul-card__image-popup"><img src="${esc(e.gambar)}" alt="${esc(e.nama)}" loading="eager" /></div>
+      <div class="ekskul-card__media"><img src="${esc(e.gambar)}" alt="${esc(e.nama)}" ${ATTR_LAZY} /><span class="chip chip--solid">${esc(e.kategori)}</span></div>
+      <div class="ekskul-card__image-popup"><img src="${esc(e.gambar)}" alt="${esc(e.nama)}" ${ATTR_LAZY} /></div>
       ${e.video ? `<div class="ekskul-card__video-popup"><video src="${esc(e.video)}" poster="${esc(e.gambar)}" data-duration="${esc(e.videoDuration)}" muted playsinline preload="none" aria-label="Video ${esc(e.nama)}"></video></div>` : ""}
     </div>
     <div class="ekskul-card__body">
@@ -996,11 +1006,11 @@ function renderMading() {
 }
 
 /* ---------- Galeri ---------- */
-function mediaButton(item) {
+function mediaButton(item, prioritas = false) {
   const isVideo = item.jenis === "video";
   const thumb = mediaThumb(item);
   return `<button class="media-tile" type="button" data-media="${isVideo ? "video" : "foto"}" data-src="${esc(item.src)}" data-caption="${esc(item.judul || "")}">
-    <img src="${esc(thumb)}" alt="${esc(item.judul || "Kegiatan sekolah")}" loading="lazy" />
+    <img src="${esc(thumb)}" alt="${esc(item.judul || "Kegiatan sekolah")}" ${prioritas ? ATTR_PRIORITAS : ATTR_LAZY} />
     ${isVideo ? `<span class="media-tile__play">${icon("play", 22)}</span>` : ""}
     <span class="media-tile__cap">${esc(item.judul || "")}${item.ket ? `<em>${esc(item.ket)}</em>` : ""}</span>
   </button>`;
@@ -1013,7 +1023,8 @@ function initGaleriFilter(jenis, items, grid) {
   const card = jenis === "video" ? videoCard : mediaButton;
   const label = jenis === "video" ? "video" : "foto";
   if (!bar) {
-    grid.innerHTML = items.map(card).join("");
+    const utama = dekatLayar(grid);
+    grid.innerHTML = items.map((m, i) => card(m, utama && i === 0)).join("");
     return;
   }
   const albumOf = (m) => (m.ket || "Lainnya").trim() || "Lainnya";
@@ -1021,8 +1032,9 @@ function initGaleriFilter(jenis, items, grid) {
   let active = "Semua";
   const draw = () => {
     const list = items.filter((m) => active === "Semua" || albumOf(m) === active);
+    const utama = dekatLayar(grid);
     grid.innerHTML = list.length
-      ? list.map(card).join("")
+      ? list.map((m, i) => card(m, utama && i === 0)).join("")
       : `<div class="empty" style="grid-column:1/-1">${icon("image", 28)}<h3>Belum ada ${label}</h3><p>Pilih album lain.</p></div>`;
     if (count) count.textContent = `${list.length} ${label}`;
     bar.querySelectorAll("[data-galeri-album]").forEach((b) => {
@@ -1058,10 +1070,10 @@ function renderMedia() {
   if (allGallery) allGallery.innerHTML = SITE_CONFIG.media.map(mediaButton).join("");
 }
 
-function videoCard(v) {
+function videoCard(v, prioritas = false) {
   const thumb = mediaThumb(v);
   return `<button class="video-card" type="button" data-media="video" data-src="${esc(v.src)}" data-caption="${esc(v.judul || "")}">
-    <span class="video-card__media"><img src="${esc(thumb)}" alt="${esc(v.judul || "")}" loading="lazy" /><span class="video-card__play">${icon("play", 20)}</span></span>
+    <span class="video-card__media"><img src="${esc(thumb)}" alt="${esc(v.judul || "")}" ${prioritas ? ATTR_PRIORITAS : ATTR_LAZY} /><span class="video-card__play">${icon("play", 20)}</span></span>
     <span class="video-card__body"><span class="badge">${esc(v.ket || "Video")}</span><strong>${esc(v.judul || "")}</strong></span>
   </button>`;
 }
@@ -1123,7 +1135,7 @@ function renderNewsPage() {
           <span>${icon("clock", 15)} ${readingTime(item)} menit baca</span>
         </div>
       </div>
-      <figure class="article__figure"><img src="${esc(newsImage(item.gambar))}" alt="${esc(item.judul)}"${newsImageFitAttr(item)} /></figure>
+      <figure class="article__figure"><img src="${esc(newsImage(item.gambar))}" alt="${esc(item.judul)}" ${ATTR_PRIORITAS}${newsImageFitAttr(item)} /></figure>
       <div class="article__body">
         <p class="article__lead">${esc(item.ringkas)}</p>
         ${item.isi.map((p) => `<p>${esc(p)}</p>`).join("")}
@@ -1138,7 +1150,7 @@ function renderNewsPage() {
     </article>
     <div class="related">
       <div class="section-head section-head--sm"><span class="eyebrow">Baca juga</span><h2>Berita lainnya</h2></div>
-      <div class="grid grid--3">${related.map(newsCard).join("")}</div>
+      <div class="grid grid--3">${related.map((n) => newsCard(n)).join("")}</div>
     </div>`;
     const crumb = $("[data-article-crumb]");
     if (crumb) crumb.textContent = item.judul;
@@ -1166,7 +1178,8 @@ function renderNewsPage() {
       const okQ = !q || `${b.judul} ${b.ringkas} ${b.kategori} ${b.penulis}`.toLowerCase().includes(q);
       return okCat && okQ;
     });
-    grid.innerHTML = list.length ? list.map(newsCard).join("") : `<div class="empty" style="grid-column:1/-1">${icon("search", 28)}<h3>Belum ada berita</h3><p>Coba kata kunci atau kategori lain.</p></div>`;
+    const utama = dekatLayar(grid);
+    grid.innerHTML = list.length ? list.map((n, i) => newsCard(n, utama && i === 0)).join("") : `<div class="empty" style="grid-column:1/-1">${icon("search", 28)}<h3>Belum ada berita</h3><p>Coba kata kunci atau kategori lain.</p></div>`;
     if (count) count.textContent = `${list.length} berita`;
   };
 
@@ -1329,13 +1342,26 @@ function initScrollFx() {
   if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
   const items = $$(".reveal");
-  if ("IntersectionObserver" in window) {
-    items.forEach((el, i) => { el.style.transitionDelay = `${Math.min(i % 4, 3) * 70}ms`; });
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
-    }, { threshold: 0.1 });
-    items.forEach((el) => io.observe(el));
-  } else { items.forEach((el) => el.classList.add("is-visible")); }
+  if (!("IntersectionObserver" in window)) { items.forEach((el) => el.classList.add("is-visible")); return; }
+  const tinggiLayar = window.innerHeight || document.documentElement.clientHeight;
+  const terlihat = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.top < tinggiLayar && r.bottom > 0;
+  };
+  const tertunda = [];
+  items.forEach((el) => {
+    if (terlihat(el)) el.classList.add("is-visible");
+    else tertunda.push(el);
+  });
+  if (!tertunda.length) return;
+  tertunda.forEach((el, i) => {
+    el.classList.add("is-pending");
+    el.style.transitionDelay = `${Math.min(i % 4, 3) * 70}ms`;
+  });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  tertunda.forEach((el) => io.observe(el));
 }
 
 function initCounters() {
@@ -1530,32 +1556,53 @@ async function ambilJson(path) {
   }
 }
 
+const SUMBER_DATA = {
+  berita: "assets/data/berita.json",
+  pengumuman: "assets/data/pengumuman.json",
+  agenda: "assets/data/agenda.json",
+  faq: "assets/data/faq.json",
+  visiMisi: "assets/data/visi-misi.json",
+  prestasi: "assets/data/prestasi.json",
+  ekskul: "assets/data/ekskul.json",
+  program: "assets/data/program.json",
+  sarana: "assets/data/sarana.json",
+  mitra: "assets/data/mitra.json",
+  komite: "assets/data/komite.json",
+  galeri: "assets/data/galeri.json",
+  unduhan: "assets/data/unduhan.json",
+  identitas: "assets/data/identitas.json",
+  sambutan: "assets/data/sambutan.json",
+  statistik: "assets/data/statistik.json",
+  tautan: "assets/data/tautan.json",
+  embed: "assets/data/embed.json",
+  tautanPenting: "assets/data/tautan-penting.json",
+  mading: "assets/data/mading.json",
+  struktur: "assets/data/struktur.json",
+  catatanSarana: "assets/data/catatan-sarana.json",
+};
+
+/* Tiap halaman hanya memuat JSON yang benar-benar dipakai (ditambah identitas
+   dan tautan untuk header/footer) agar lebih sedikit permintaan & lebih cepat. */
+const DATA_HALAMAN = {
+  beranda: ["identitas", "tautan", "sambutan", "statistik", "berita", "pengumuman", "prestasi", "ekskul", "program", "sarana", "mitra", "komite", "galeri", "unduhan", "mading"],
+  profil: ["identitas", "tautan", "statistik", "visiMisi", "sarana", "komite", "struktur", "catatanSarana"],
+  akademik: ["identitas", "tautan", "embed", "agenda", "prestasi", "ekskul", "program"],
+  berita: ["identitas", "tautan", "berita"],
+  galeri: ["identitas", "tautan", "galeri"],
+  informasi: ["identitas", "tautan", "berita", "faq", "unduhan", "tautanPenting", "mading"],
+  kontak: ["identitas", "tautan", "embed"],
+  guru: ["identitas", "tautan", "statistik"],
+  privacy: ["identitas", "tautan"],
+  "404": ["identitas", "tautan"],
+};
+
 async function muatData() {
-  const [berita, pengumuman, agenda, faq, visiMisi, prestasi, ekskul, program, sarana, mitra, komite, galeri, unduhan,
-    identitas, sambutan, statistik, tautan, embed, tautanPenting, mading, struktur, catatanSarana] = await Promise.all([
-    ambilJson("assets/data/berita.json"),
-    ambilJson("assets/data/pengumuman.json"),
-    ambilJson("assets/data/agenda.json"),
-    ambilJson("assets/data/faq.json"),
-    ambilJson("assets/data/visi-misi.json"),
-    ambilJson("assets/data/prestasi.json"),
-    ambilJson("assets/data/ekskul.json"),
-    ambilJson("assets/data/program.json"),
-    ambilJson("assets/data/sarana.json"),
-    ambilJson("assets/data/mitra.json"),
-    ambilJson("assets/data/komite.json"),
-    ambilJson("assets/data/galeri.json"),
-    ambilJson("assets/data/unduhan.json"),
-    ambilJson("assets/data/identitas.json"),
-    ambilJson("assets/data/sambutan.json"),
-    ambilJson("assets/data/statistik.json"),
-    ambilJson("assets/data/tautan.json"),
-    ambilJson("assets/data/embed.json"),
-    ambilJson("assets/data/tautan-penting.json"),
-    ambilJson("assets/data/mading.json"),
-    ambilJson("assets/data/struktur.json"),
-    ambilJson("assets/data/catatan-sarana.json"),
-  ]);
+  const halaman = document.body.dataset.page || "";
+  const daftar = DATA_HALAMAN[halaman] || Object.keys(SUMBER_DATA);
+  const hasil = await Promise.all(daftar.map(async (k) => [k, await ambilJson(SUMBER_DATA[k])]));
+  const data = Object.fromEntries(hasil);
+  const { berita, pengumuman, agenda, faq, visiMisi, prestasi, ekskul, program, sarana, mitra, komite, galeri, unduhan,
+    identitas, sambutan, statistik, tautan, embed, tautanPenting, mading, struktur, catatanSarana } = data;
   if (Array.isArray(berita) && berita.length) BERITA = berita;
   if (Array.isArray(pengumuman) && pengumuman.length) PENGUMUMAN = pengumuman;
   if (Array.isArray(agenda) && agenda.length) AGENDA = agenda;

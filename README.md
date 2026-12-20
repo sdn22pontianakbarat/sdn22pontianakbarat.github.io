@@ -22,7 +22,6 @@ Tidak perlu build tool, framework, atau database. Cukup unggah ke GitHub Pages.
 | `informasi.html` | Pengumuman, unduhan/aplikasi (filter jenis + pencarian), FAQ, mading online, buku tamu, pengaduan, tautan penting (pencarian) |
 | `kontak.html` | Alamat, telepon/WhatsApp, email, jam layanan, formulir kontak, peta lokasi, media sosial |
 | `privacy.html` | Kebijakan privasi dan penjelasan layanan pihak ketiga |
-| `panduan.html` | Panduan internal staf (noindex): Google Search Console bergambar, Pages CMS, aturan konten, dan kendala umum |
 | `404.html` | Halaman tidak ditemukan |
 | `live-tv.html` | Halaman Live TV mandiri (tidak ditautkan dari navigasi) |
 
@@ -79,7 +78,6 @@ Tidak perlu build tool, framework, atau database. Cukup unggah ke GitHub Pages.
    ├─ js/app.js               Header/footer, renderer, dan interaksi
    └─ img/
       ├─ foto/*.webp          Foto dokumentasi sekolah
-      ├─ panduan/*.svg        Ilustrasi panduan Google Search Console & Pages CMS
       ├─ logo.webp            Logo sekolah
       ├─ og-cover.jpg         Gambar pratinjau media sosial (1200x630)
       └─ *.svg                Ilustrasi bawaan
@@ -205,12 +203,6 @@ Cara pakai: pilih menu → ubah isi atau **Add entry** untuk menambah → **Save
 Perubahan diterbitkan otomatis ke GitHub Pages dalam 1–2 menit. Untuk menghapus
 satu baris (mis. agenda yang sudah lewat), buka entri tersebut lalu klik ikon
 tempat sampah. Semua file JSON tersebut juga bisa disunting langsung di GitHub.
-
-**Panduan bergambar** untuk staf tersedia di halaman
-[`panduan.html`](panduan.html) (tidak diindeks Google dan tidak masuk sitemap):
-langkah mengirim `sitemap.xml` dan meminta pengindeksan beranda di Google Search
-Console, panduan singkat Pages CMS, peta menu, aturan konten, dan solusi kendala
-umum. Ilustrasinya tersimpan lokal di `assets/img/panduan/`.
 
 Catatan khusus:
 - **Galeri**: pilih jenis **Foto** atau **Video YouTube**. Kolom **Gambar** wajib
