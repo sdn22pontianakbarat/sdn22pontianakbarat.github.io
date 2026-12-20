@@ -194,12 +194,12 @@ foto, NIP, atau data pribadi personil.
   `privacy.html`.
 - **Tanpa akun, tanpa analitik iklan.** Statistik kunjungan dihitung per
   perangkat menggunakan `localStorage` dan bukan analitik lintas pengunjung.
-- **Analitik opsional (nonaktif secara bawaan).** Isi
-  `SITE_CONFIG.analitik.goatcounter` di `assets/js/data.js` dengan URL hitungan
+- **Analitik (GoatCounter, tanpa kuki).** `SITE_CONFIG.analitik.goatcounter` di
+  `assets/js/data.js` berisi URL hitungan
   [GoatCounter](https://www.goatcounter.com) (gratis untuk non-komersial, tanpa
-  kuki) bila ingin statistik lintas pengunjung. Saat aktif, skrip dimuat dari
-  `gc.zgo.at` dan menghormati sinyal *Do Not Track*; perbarui `privacy.html`
-  bila fitur ini diaktifkan.
+  kuki). Skrip dimuat dari `gc.zgo.at`, menghormati sinyal *Do Not Track*, dan
+  penjelasannya tercantum di `privacy.html`. Kosongkan nilainya untuk
+  menonaktifkan analitik.
 - **SEO teknis.** Setiap halaman memuat `canonical`, Open Graph, Twitter Card,
   dan `sitemap.xml`; beranda memuat data terstruktur `School` (JSON-LD) dan
   halaman detail berita memuat `NewsArticle`.
