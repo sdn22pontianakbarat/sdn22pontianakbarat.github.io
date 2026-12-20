@@ -1,8 +1,8 @@
 # =========================================================
 # KONFIGURASI PAGES CMS (https://app.pagescms.org)
 # ---------------------------------------------------------
-# Dipakai guru/staf TU untuk menambah & menyunting berita/pengumuman
-# lewat formulir web. Setiap simpan = 1 commit ke branch main ->
+# Dipakai guru/staf TU untuk menambah & menyunting berita serta konten
+# halaman lewat formulir web. Setiap simpan = 1 commit ke branch main ->
 # GitHub Pages otomatis memperbarui situs.
 # =========================================================
 
@@ -171,3 +171,340 @@ content:
         type: text
         list: true
         description: "Satu kotak = satu butir tujuan. Boleh dikosongkan bila belum diperlukan."
+
+  - name: prestasi
+    label: Prestasi Sekolah
+    type: file
+    path: assets/data/prestasi.json
+    list: true
+    fields:
+      - name: kategori
+        label: Kelompok Prestasi
+        type: select
+        required: true
+        options:
+          values:
+            - { value: sekolah, label: Prestasi Sekolah }
+            - { value: siswa, label: Prestasi Siswa }
+            - { value: guru, label: Prestasi Guru }
+        description: "Menentukan tab tempat prestasi ini tampil di beranda dan halaman Akademik."
+      - name: judul
+        label: Nama Prestasi / Penghargaan
+        type: string
+        required: true
+      - name: tingkat
+        label: Tingkat
+        type: select
+        required: true
+        options:
+          values:
+            - Nasional
+            - Provinsi
+            - Kota
+            - Kecamatan
+            - Sekolah
+      - name: tahun
+        label: Tahun
+        type: string
+        required: true
+        description: "Contoh: 2026"
+      - name: nama
+        label: Peraih / Tim
+        type: string
+        required: true
+        description: "Nama siswa, tim, atau sekolah. Hindari menulis data pribadi seperti nomor induk atau tanggal lahir."
+      - name: ket
+        label: Keterangan
+        type: text
+        required: true
+      - name: gambar
+        label: Foto
+        type: image
+        required: true
+        options:
+          media: foto
+        description: "Unggah foto WebP/JPG/PNG (maks. 3 MB). Foto tersimpan di repo, tanpa CDN pihak ketiga."
+
+  - name: ekskul
+    label: Ekstrakurikuler
+    type: file
+    path: assets/data/ekskul.json
+    list: true
+    fields:
+      - name: nama
+        label: Nama Ekstrakurikuler
+        type: string
+        required: true
+      - name: kategori
+        label: Kategori
+        type: select
+        required: true
+        options:
+          values:
+            - Kepramukaan
+            - Olahraga
+            - Bela Diri
+            - Seni
+      - name: gambar
+        label: Foto Kegiatan
+        type: image
+        required: true
+        options:
+          media: foto
+        description: "Unggah foto WebP/JPG/PNG (maks. 3 MB)."
+      - name: ket
+        label: Deskripsi Singkat
+        type: text
+        required: true
+      - name: jadwal
+        label: Jadwal Latihan
+        type: string
+        description: "Contoh: Jumat, 15.30–17.00. Boleh dikosongkan bila belum ada."
+
+  - name: program
+    label: Program Unggulan
+    type: file
+    path: assets/data/program.json
+    list: true
+    fields:
+      - name: judul
+        label: Nama Program
+        type: string
+        required: true
+      - name: tag
+        label: Kategori Program
+        type: select
+        required: true
+        options:
+          values:
+            - Akademik
+            - Karakter
+            - Teknologi
+      - name: gambar
+        label: Foto Program
+        type: image
+        required: true
+        options:
+          media: foto
+        description: "Unggah foto WebP/JPG/PNG (maks. 3 MB)."
+      - name: ket
+        label: Deskripsi Program
+        type: text
+        required: true
+      - name: label
+        label: Label Kecil di Bawah Deskripsi
+        type: string
+        required: true
+        description: "Contoh: Budaya belajar, Literasi digital"
+
+  - name: sarana
+    label: Sarana Sekolah
+    type: file
+    path: assets/data/sarana.json
+    list: true
+    fields:
+      - name: nama
+        label: Nama Sarana
+        type: string
+        required: true
+      - name: jumlah
+        label: Jumlah
+        type: string
+        required: true
+        description: "Contoh: 14"
+      - name: satuan
+        label: Satuan
+        type: string
+        required: true
+        description: "Contoh: Ruang, Area, Unit"
+      - name: ket
+        label: Keterangan
+        type: text
+        required: true
+        description: "Contoh: Gedung A dan B"
+      - name: ikon
+        label: Ikon
+        type: select
+        required: true
+        options:
+          values:
+            - { value: classroom, label: Ruang kelas }
+            - { value: library, label: Perpustakaan }
+            - { value: mosque, label: Tempat ibadah }
+            - { value: health, label: UKS / kesehatan }
+            - { value: canteen, label: Kantin }
+            - { value: field, label: Lapangan }
+            - { value: building, label: Gedung }
+            - { value: laptop, label: Komputer / digital }
+            - { value: book, label: Buku / pojok baca }
+            - { value: users, label: Ruang bersama }
+
+  - name: mitra
+    label: Mitra Sekolah
+    type: file
+    path: assets/data/mitra.json
+    list: true
+    fields:
+      - name: nama
+        label: Nama Mitra / Instansi
+        type: string
+        required: true
+      - name: kategori
+        label: Kategori
+        type: string
+        required: true
+        description: "Contoh: Institusi Pendidikan, Kesehatan, Literasi, Keamanan, Perguruan Tinggi, Komunitas"
+      - name: ket
+        label: Bentuk Kerja Sama
+        type: text
+        required: true
+      - name: ikon
+        label: Ikon
+        type: select
+        required: true
+        options:
+          values:
+            - { value: building, label: Gedung / institusi }
+            - { value: health, label: Kesehatan }
+            - { value: library, label: Perpustakaan }
+            - { value: shield, label: Keamanan / perlindungan }
+            - { value: graduation, label: Pendidikan / perguruan tinggi }
+            - { value: book, label: Buku / literasi }
+            - { value: users, label: Orang / komunitas }
+            - { value: megaphone, label: Humas / komunikasi }
+            - { value: leaf, label: Lingkungan }
+            - { value: laptop, label: Teknologi }
+
+  - name: komite
+    label: Komite Sekolah
+    type: file
+    path: assets/data/komite.json
+    list: true
+    fields:
+      - name: jabatan
+        label: Jabatan / Bidang
+        type: string
+        required: true
+        description: "Contoh: Ketua Komite, Sekretaris, Bidang Sarana"
+      - name: tugas
+        label: Uraian Tugas
+        type: text
+        required: true
+      - name: ikon
+        label: Ikon
+        type: select
+        required: true
+        options:
+          values:
+            - { value: users, label: Orang / anggota }
+            - { value: file, label: Dokumen / kesekretariatan }
+            - { value: chart, label: Grafik / keuangan }
+            - { value: building, label: Sarana / gedung }
+            - { value: megaphone, label: Humas / komunikasi }
+            - { value: shield, label: Keamanan }
+            - { value: graduation, label: Pendidikan }
+            - { value: book, label: Literasi }
+            - { value: wallet, label: Keuangan }
+            - { value: link, label: Koordinasi / tautan }
+
+  - name: galeri
+    label: Galeri Foto & Video
+    type: file
+    path: assets/data/galeri.json
+    list: true
+    fields:
+      - name: jenis
+        label: Jenis Media
+        type: select
+        required: true
+        options:
+          values:
+            - { value: foto, label: Foto }
+            - { value: video, label: Video YouTube }
+        description: "Pilih **Foto** untuk gambar, atau **Video YouTube** untuk video yang tampil di tab Video."
+      - name: judul
+        label: Judul
+        type: string
+        required: true
+      - name: ket
+        label: Keterangan / Kategori Kegiatan
+        type: string
+        description: "Contoh: Ekstrakurikuler, Akademik, Sarana"
+      - name: gambar
+        label: Gambar
+        type: image
+        required: true
+        options:
+          media: foto
+        description: "Wajib. Untuk **Foto**: foto yang ditampilkan. Untuk **Video YouTube**: gambar sampul (poster). WebP/JPG/PNG, maks. 3 MB."
+      - name: video
+        label: ID atau Tautan YouTube (khusus Video)
+        type: string
+        description: "**Kosongkan untuk Foto.** Contoh ID: `evGm9PC0E18` atau tautan lengkap `https://www.youtube.com/watch?v=evGm9PC0E18`."
+
+  - name: unduhan
+    label: Unduhan & Aplikasi
+    type: file
+    path: assets/data/unduhan.json
+    list: true
+    fields:
+      - name: judul
+        label: Nama Aplikasi / Dokumen
+        type: string
+        required: true
+      - name: jenis
+        label: Jenis
+        type: select
+        required: true
+        options:
+          values:
+            - Aplikasi
+            - Dokumen
+            - Layanan
+      - name: ket
+        label: Keterangan
+        type: text
+        required: true
+      - name: ukuran
+        label: Label Ukuran / Tautan
+        type: string
+        required: true
+        default: Situs resmi
+        description: "Teks kecil di bawah keterangan. Contoh: Situs resmi, Tautan, PDF 1,2 MB"
+      - name: link
+        label: Tujuan Tautan
+        type: select
+        required: true
+        options:
+          values:
+            - { value: erapor, label: E-Rapor SD }
+            - { value: pmm, label: Platform Merdeka Mengajar }
+            - { value: dapodik, label: Dapodik }
+            - { value: kalenderPendidikan, label: Kalender Pendidikan }
+            - { value: spmb, label: Portal SPMB Kota Pontianak }
+            - { value: raporPendidikan, label: Rapor Pendidikan }
+            - { value: bos, label: BOS }
+            - { value: kip, label: KIP }
+            - { value: kemdikdasmen, label: Kemendikdasmen }
+            - { value: pontianak, label: Portal Kota Pontianak }
+        description: "Tautan resmi diambil dari pengaturan situs (`SITE_CONFIG.links`)."
+      - name: url
+        label: Tautan Langsung (opsional)
+        type: string
+        description: "Isi hanya bila tautan belum ada di pilihan Tujuan Tautan. Tempel alamat lengkap yang diawali `https://`; bila diisi, alamat ini menggantikan pilihan di atas."
+      - name: ikon
+        label: Ikon
+        type: select
+        required: true
+        options:
+          values:
+            - { value: file, label: Dokumen }
+            - { value: graduation, label: Pendidikan }
+            - { value: database, label: Data / Dapodik }
+            - { value: calendar, label: Kalender }
+            - { value: link, label: Tautan umum }
+            - { value: download, label: Unduhan }
+            - { value: chart, label: Data / statistik }
+            - { value: book, label: Buku }
+            - { value: card, label: Kartu / layanan }
+            - { value: wallet, label: Keuangan }

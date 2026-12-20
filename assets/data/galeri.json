@@ -1,0 +1,91 @@
+[
+  {
+    "jenis": "video",
+    "judul": "Menyambut Isra Mi'raj",
+    "ket": "Kegiatan keagamaan",
+    "gambar": "/assets/img/foto/literasi.webp",
+    "video": "evGm9PC0E18"
+  },
+  {
+    "jenis": "video",
+    "judul": "Persari Pramuka",
+    "ket": "Ekstrakurikuler",
+    "gambar": "/assets/img/foto/pramuka.webp",
+    "video": "u_TewnKguAw"
+  },
+  {
+    "jenis": "video",
+    "judul": "Pembukaan Kegiatan P5",
+    "ket": "Projek Penguatan Profil Pelajar",
+    "gambar": "/assets/img/foto/projek.webp",
+    "video": "R0fTYYP_yR0"
+  },
+  {
+    "jenis": "video",
+    "judul": "Prestasi Karate Siswa",
+    "ket": "Prestasi non-akademik",
+    "gambar": "/assets/img/foto/karate.webp",
+    "video": "6FO_z-O9LhM"
+  },
+  {
+    "jenis": "video",
+    "judul": "Latihan Pencak Silat Wekasan22",
+    "ket": "Ekstrakurikuler",
+    "gambar": "/assets/img/foto/pencak-silat.webp",
+    "video": "Y0VJrWeMxaM"
+  },
+  {
+    "jenis": "foto",
+    "judul": "Gedung & Halaman Sekolah",
+    "ket": "Sarana",
+    "gambar": "/assets/img/foto/hero-sekolah.webp"
+  },
+  {
+    "jenis": "foto",
+    "judul": "Kegiatan Pramuka",
+    "ket": "Ekstrakurikuler",
+    "gambar": "/assets/img/foto/pramuka.webp"
+  },
+  {
+    "jenis": "foto",
+    "judul": "Latihan Karate",
+    "ket": "Ekstrakurikuler",
+    "gambar": "/assets/img/foto/karate.webp"
+  },
+  {
+    "jenis": "foto",
+    "judul": "Latihan Seni Tari",
+    "ket": "Ekstrakurikuler",
+    "gambar": "/assets/img/foto/seni-tari.webp"
+  },
+  {
+    "jenis": "foto",
+    "judul": "Latihan Futsal",
+    "ket": "Ekstrakurikuler",
+    "gambar": "/assets/img/foto/futsal.webp"
+  },
+  {
+    "jenis": "foto",
+    "judul": "Pembinaan Menyanyi Solo",
+    "ket": "Ekstrakurikuler",
+    "gambar": "/assets/img/foto/menyanyi-solo.webp"
+  },
+  {
+    "jenis": "foto",
+    "judul": "Gerakan Literasi Pagi",
+    "ket": "Akademik",
+    "gambar": "/assets/img/foto/literasi.webp"
+  },
+  {
+    "jenis": "foto",
+    "judul": "Pameran Karya Projek",
+    "ket": "Akademik",
+    "gambar": "/assets/img/foto/projek.webp"
+  },
+  {
+    "jenis": "foto",
+    "judul": "Latihan Pencak Silat",
+    "ket": "Ekstrakurikuler",
+    "gambar": "/assets/img/foto/pencak-silat.webp"
+  }
+]

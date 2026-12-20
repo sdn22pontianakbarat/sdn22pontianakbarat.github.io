@@ -1,0 +1,44 @@
+[
+  {
+    "nama": "Ruang Kelas",
+    "jumlah": "14",
+    "satuan": "Ruang",
+    "ket": "Gedung A dan B",
+    "ikon": "classroom"
+  },
+  {
+    "nama": "Perpustakaan",
+    "jumlah": "1",
+    "satuan": "Ruang",
+    "ket": "Pojok baca & referensi",
+    "ikon": "library"
+  },
+  {
+    "nama": "Tempat Ibadah",
+    "jumlah": "1",
+    "satuan": "Ruang",
+    "ket": "Kegiatan keagamaan",
+    "ikon": "mosque"
+  },
+  {
+    "nama": "UKS",
+    "jumlah": "1",
+    "satuan": "Ruang",
+    "ket": "Layanan kesehatan dasar",
+    "ikon": "health"
+  },
+  {
+    "nama": "Kantin Sehat",
+    "jumlah": "1",
+    "satuan": "Ruang",
+    "ket": "Makanan higienis",
+    "ikon": "canteen"
+  },
+  {
+    "nama": "Lapangan",
+    "jumlah": "2",
+    "satuan": "Area",
+    "ket": "Upacara & olahraga",
+    "ikon": "field"
+  }
+]

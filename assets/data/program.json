@@ -1,0 +1,30 @@
+[
+  {
+    "judul": "Literasi & Numerasi",
+    "tag": "Akademik",
+    "gambar": "/assets/img/foto/literasi.webp",
+    "ket": "Pembiasaan membaca, menulis, dan berhitung melalui kegiatan yang dekat dengan kehidupan siswa.",
+    "label": "Budaya belajar"
+  },
+  {
+    "judul": "Projek Penguatan Profil Pelajar Pancasila",
+    "tag": "Karakter",
+    "gambar": "/assets/img/foto/projek.webp",
+    "ket": "Siswa belajar melalui projek lintas mata pelajaran, berkolaborasi, dan mempresentasikan karya.",
+    "label": "Projek kolaboratif"
+  },
+  {
+    "judul": "Digital & Teknologi",
+    "tag": "Teknologi",
+    "gambar": "/assets/img/foto/projek.webp",
+    "ket": "Pemanfaatan perangkat digital secara aman untuk belajar, berkarya, dan mencari informasi.",
+    "label": "Literasi digital"
+  },
+  {
+    "judul": "Pembinaan Karakter & Keagamaan",
+    "tag": "Karakter",
+    "gambar": "/assets/img/foto/pramuka.webp",
+    "ket": "Pembiasaan ibadah, kesantunan, kedisiplinan, dan kepedulian terhadap lingkungan.",
+    "label": "Pembiasaan harian"
+  }
+]

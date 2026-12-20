@@ -55,6 +55,28 @@ function mediaThumb(item) {
   if (item.jenis === "video") return "assets/img/ekskul.svg";
   return item.src;
 }
+function normalisasiGaleri(list) {
+  return (Array.isArray(list) ? list : [])
+    .map((m) => {
+      if (!m || typeof m !== "object") return null;
+      const judul = m.judul || "";
+      const ket = m.ket || "";
+      if (m.jenis === "video") {
+        const video = String(m.video || m.src || "").trim();
+        if (!video) return null;
+        return { jenis: "video", src: youtubeId(video) || video, poster: m.poster || m.gambar || "", judul, ket };
+      }
+      const gambar = m.gambar || m.src || "";
+      if (!gambar) return null;
+      return { jenis: "foto", src: gambar, poster: "", judul, ket };
+    })
+    .filter(Boolean);
+}
+function tautanUnduhan(u) {
+  const langsung = String((u && u.url) || "").trim();
+  if (/^https?:\/\//i.test(langsung)) return langsung;
+  return link(u && u.link);
+}
 function link(key) {
   return (SITE_CONFIG.links && SITE_CONFIG.links[key]) || "#";
 }
@@ -719,7 +741,7 @@ function renderFAQ() {
 function renderUnduhan() {
   const host = $("[data-unduhan]");
   if (!host) return;
-  host.innerHTML = UNDUHAN.map((u) => `<a class="download" href="${esc(link(u.link))}" target="_blank" rel="noopener">
+  host.innerHTML = UNDUHAN.map((u) => `<a class="download" href="${esc(tautanUnduhan(u))}" target="_blank" rel="noopener">
     <span class="download__icon">${icon(u.ikon, 20)}</span>
     <span class="download__body"><strong>${esc(u.judul)}</strong><span>${esc(u.ket)}</span><em>${esc(u.jenis)} · ${esc(u.ukuran)}</em></span>
     <span class="download__go">${icon("download", 18)}</span>
@@ -1349,12 +1371,20 @@ async function ambilJson(path) {
 }
 
 async function muatData() {
-  const [berita, pengumuman, agenda, faq, visiMisi] = await Promise.all([
+  const [berita, pengumuman, agenda, faq, visiMisi, prestasi, ekskul, program, sarana, mitra, komite, galeri, unduhan] = await Promise.all([
     ambilJson("assets/data/berita.json"),
     ambilJson("assets/data/pengumuman.json"),
     ambilJson("assets/data/agenda.json"),
     ambilJson("assets/data/faq.json"),
     ambilJson("assets/data/visi-misi.json"),
+    ambilJson("assets/data/prestasi.json"),
+    ambilJson("assets/data/ekskul.json"),
+    ambilJson("assets/data/program.json"),
+    ambilJson("assets/data/sarana.json"),
+    ambilJson("assets/data/mitra.json"),
+    ambilJson("assets/data/komite.json"),
+    ambilJson("assets/data/galeri.json"),
+    ambilJson("assets/data/unduhan.json"),
   ]);
   if (Array.isArray(berita) && berita.length) BERITA = berita;
   if (Array.isArray(pengumuman) && pengumuman.length) PENGUMUMAN = pengumuman;
@@ -1365,6 +1395,17 @@ async function muatData() {
     if (Array.isArray(visiMisi.misi) && visiMisi.misi.length) SITE_CONFIG.sekolah.misi = visiMisi.misi;
     if (Array.isArray(visiMisi.tujuan) && visiMisi.tujuan.length) SITE_CONFIG.sekolah.tujuan = visiMisi.tujuan;
   }
+  if (Array.isArray(prestasi) && prestasi.length) PRESTASI = prestasi;
+  if (Array.isArray(ekskul) && ekskul.length) EKSKUL = ekskul;
+  if (Array.isArray(program) && program.length) PROGRAM = program;
+  if (Array.isArray(sarana) && sarana.length) SARANA = sarana;
+  if (Array.isArray(mitra) && mitra.length) MITRA = mitra;
+  if (Array.isArray(komite) && komite.length) KOMITE = komite;
+  if (Array.isArray(galeri) && galeri.length) {
+    const bersih = normalisasiGaleri(galeri);
+    if (bersih.length) SITE_CONFIG.media = bersih;
+  }
+  if (Array.isArray(unduhan) && unduhan.length) UNDUHAN = unduhan;
 }
 
 /* ---------- Jalankan ---------- */

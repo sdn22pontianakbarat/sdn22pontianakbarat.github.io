@@ -1,0 +1,83 @@
+[
+  {
+    "kategori": "sekolah",
+    "judul": "Akreditasi Sekolah Predikat B",
+    "tingkat": "Nasional",
+    "tahun": "2026",
+    "nama": "SD Negeri 22 Pontianak Barat",
+    "ket": "Pengakuan mutu penyelenggaraan pendidikan berdasarkan penilaian akreditasi.",
+    "gambar": "/assets/img/foto/hero-sekolah.webp"
+  },
+  {
+    "kategori": "sekolah",
+    "judul": "Sekolah Adiwiyata Tingkat Kota",
+    "tingkat": "Kota",
+    "tahun": "2026",
+    "nama": "Tim Adiwiyata Sekolah",
+    "ket": "Penghargaan atas komitmen sekolah dalam budaya lingkungan dan kebersihan.",
+    "gambar": "/assets/img/foto/literasi.webp"
+  },
+  {
+    "kategori": "sekolah",
+    "judul": "Juara Lomba Sekolah Sehat",
+    "tingkat": "Kecamatan",
+    "tahun": "2026",
+    "nama": "Tim UKS Sekolah",
+    "ket": "Capaian pembinaan kesehatan dan kebersihan lingkungan sekolah.",
+    "gambar": "/assets/img/foto/hero-sekolah.webp"
+  },
+  {
+    "kategori": "siswa",
+    "judul": "Juara 1 Karate O2SN",
+    "tingkat": "Kota",
+    "tahun": "2026",
+    "nama": "Peserta Didik Kelas VI",
+    "ket": "Prestasi non-akademik bidang olahraga karate pada Olimpiade Olahraga Siswa Nasional.",
+    "gambar": "/assets/img/foto/karate.webp"
+  },
+  {
+    "kategori": "siswa",
+    "judul": "Juara 2 Lomba Menyanyi Solo",
+    "tingkat": "Kecamatan",
+    "tahun": "2026",
+    "nama": "Peserta Didik Kelas V",
+    "ket": "Penampilan olah vokal pada kegiatan festival seni pelajar.",
+    "gambar": "/assets/img/foto/menyanyi-solo.webp"
+  },
+  {
+    "kategori": "siswa",
+    "judul": "Finalis Olimpiade Matematika",
+    "tingkat": "Kota",
+    "tahun": "2026",
+    "nama": "Peserta Didik Kelas VI",
+    "ket": "Peserta didik lolos babak final olimpiade matematika tingkat kota.",
+    "gambar": "/assets/img/foto/literasi.webp"
+  },
+  {
+    "kategori": "guru",
+    "judul": "Guru Inovatif Pembelajaran Digital",
+    "tingkat": "Kota",
+    "tahun": "2026",
+    "nama": "Tim Guru Sekolah",
+    "ket": "Pengembangan media pembelajaran digital dan layanan informasi sekolah.",
+    "gambar": "/assets/img/foto/projek.webp"
+  },
+  {
+    "kategori": "guru",
+    "judul": "Karya Praktik Baik Pembelajaran",
+    "tingkat": "Provinsi",
+    "tahun": "2026",
+    "nama": "Tim Guru Sekolah",
+    "ket": "Praktik baik pembelajaran berdiferensiasi di kelas tinggi.",
+    "gambar": "/assets/img/foto/literasi.webp"
+  },
+  {
+    "kategori": "guru",
+    "judul": "Pembimbing Olimpiade Berprestasi",
+    "tingkat": "Kota",
+    "tahun": "2026",
+    "nama": "Tim Guru Sekolah",
+    "ket": "Pendampingan siswa pada olimpiade matematika tingkat kota.",
+    "gambar": "/assets/img/foto/projek.webp"
+  }
+]

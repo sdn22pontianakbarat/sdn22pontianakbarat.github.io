@@ -44,7 +44,7 @@ Tidak perlu build tool, framework, atau database. Cukup unggah ke GitHub Pages.
 ├─ live-tv.html
 ├─ robots.txt
 ├─ sitemap.xml
-├─ .pages.yml                Konfigurasi Pages CMS (berita, pengumuman, agenda, FAQ, visi-misi)
+├─ .pages.yml                Konfigurasi Pages CMS (semua konten halaman)
 ├─ .nojekyll                  Wajib untuk GitHub Pages
 ├─ README.md
 ├─ SECURITY.md
@@ -57,6 +57,14 @@ Tidak perlu build tool, framework, atau database. Cukup unggah ke GitHub Pages.
    ├─ data/agenda.json        SUMBER UTAMA agenda sekolah (Pages CMS)
    ├─ data/faq.json           SUMBER UTAMA FAQ (Pages CMS)
    ├─ data/visi-misi.json     SUMBER UTAMA visi, misi, tujuan (Pages CMS)
+   ├─ data/prestasi.json      SUMBER UTAMA prestasi sekolah/siswa/guru (Pages CMS)
+   ├─ data/ekskul.json        SUMBER UTAMA ekstrakurikuler (Pages CMS)
+   ├─ data/program.json       SUMBER UTAMA program unggulan (Pages CMS)
+   ├─ data/sarana.json        SUMBER UTAMA sarana sekolah (Pages CMS)
+   ├─ data/mitra.json         SUMBER UTAMA mitra sekolah (Pages CMS)
+   ├─ data/komite.json        SUMBER UTAMA struktur komite sekolah (Pages CMS)
+   ├─ data/galeri.json        SUMBER UTAMA galeri foto & video (Pages CMS)
+   ├─ data/unduhan.json       SUMBER UTAMA unduhan & aplikasi (Pages CMS)
    ├─ js/data.js              Konfigurasi situs + cadangan offline semua data
    ├─ js/app.js               Header/footer, renderer, dan interaksi
    └─ img/
@@ -92,14 +100,15 @@ Semua konten ada di `assets/js/data.js`.
 | `SITE_CONFIG.rekap` | Rekap absensi agregat per bulan, dikelompokkan per tahun |
 | `SITE_CONFIG.embeds` | Peta lokasi dan kalender pendidikan/sekolah |
 | `SITE_CONFIG.links` | SPMB, Dapodik, E-Rapor, PMM, BOS, KIP, media sosial, dan tautan resmi lain |
-| `SITE_CONFIG.media` | Daftar foto & video galeri |
+| `SITE_CONFIG.media` | Cadangan offline galeri; sumber utama `assets/data/galeri.json` |
 | `BERITA` | Cadangan offline artikel; sumber utama `assets/data/berita.json` |
 | `PENGUMUMAN` / `TICKER` | Cadangan offline ticker; sumber utama `assets/data/pengumuman.json` |
 | `AGENDA` | Cadangan offline agenda; sumber utama `assets/data/agenda.json` |
 | `FAQ` | Cadangan offline FAQ; sumber utama `assets/data/faq.json` |
 | `SITE_CONFIG.sekolah.visi/misi/tujuan` | Cadangan offline; sumber utama `assets/data/visi-misi.json` |
-| `PRESTASI`, `EKSKUL`, `PROGRAM`, `SARANA`, `MITRA`, `KOMITE` | Konten halaman akademik & profil |
-| `UNDUHAN`, `TAUTAN`, `MADING` | Konten halaman informasi |
+| `PRESTASI`, `EKSKUL`, `PROGRAM`, `SARANA`, `MITRA`, `KOMITE` | Cadangan offline; sumber utama `assets/data/prestasi.json`, `ekskul.json`, `program.json`, `sarana.json`, `mitra.json`, `komite.json` |
+| `UNDUHAN` | Cadangan offline; sumber utama `assets/data/unduhan.json` |
+| `TAUTAN`, `MADING` | Konten halaman informasi (diatur di `assets/js/data.js`) |
 
 ### Menambah berita (lewat Pages CMS — tanpa menyentuh kode)
 
@@ -151,34 +160,57 @@ Berita berkategori **Pengumuman** otomatis muncul di halaman `informasi.html`,
 daftar berita, dan kartu sorotan beranda. Untuk teks berjalan (ticker) di bagian
 atas beranda, gunakan menu **Pengumuman Berjalan (Ticker)** di Pages CMS.
 
-### Menyunting Pengumuman Berjalan, Agenda, FAQ, dan Visi–Misi lewat Pages CMS
+### Menyunting konten halaman lewat Pages CMS
 
-Selain **Berita & Pengumuman**, menu berikut tersedia di sidebar
+Selain **Berita & Pengumuman**, semua menu berikut tersedia di sidebar
 [Pages CMS](https://app.pagescms.org) tanpa perlu akun atau langkah tambahan:
 
 | Menu di Pages CMS | Isi yang diubah | File di repo | Tampil di |
 |---|---|---|---|
 | **Pengumuman Berjalan (Ticker)** | Teks pengumuman yang berjalan di atas | `assets/data/pengumuman.json` | Bagian atas `index.html` |
-| **Agenda Sekolah** | Nama kegiatan, kategori, tanggal mulai/selesai, lokasi, keterangan | `assets/data/agenda.json` | `akademik.html` (diurutkan otomatis dari tanggal mulai) |
+| **Agenda Sekolah** | Nama kegiatan, kategori, tanggal mulai/selesai, lokasi, keterangan | `assets/data/agenda.json` | `akademik.html#agenda` (diurutkan otomatis dari tanggal mulai) |
 | **FAQ (Pertanyaan Umum)** | Pertanyaan & jawaban | `assets/data/faq.json` | `informasi.html#faq` |
 | **Visi, Misi & Tujuan** | Visi (1 kotak teks), Misi (daftar), Tujuan (daftar) | `assets/data/visi-misi.json` | `profil.html#visi` |
+| **Prestasi Sekolah** | Prestasi sekolah/siswa/guru, tingkat, tahun, peraih, foto | `assets/data/prestasi.json` | Beranda & `akademik.html#prestasi` (tab Sekolah/Siswa/Guru) |
+| **Ekstrakurikuler** | Nama, kategori, foto, deskripsi, jadwal | `assets/data/ekskul.json` | Beranda & `akademik.html#ekskul` |
+| **Program Unggulan** | Nama program, kategori, foto, deskripsi, label | `assets/data/program.json` | Beranda & `akademik.html#program` |
+| **Sarana Sekolah** | Nama sarana, jumlah, satuan, keterangan, ikon | `assets/data/sarana.json` | Beranda & `profil.html#sarana` |
+| **Mitra Sekolah** | Nama mitra, kategori, bentuk kerja sama, ikon | `assets/data/mitra.json` | Beranda |
+| **Komite Sekolah** | Jabatan/bidang, uraian tugas, ikon | `assets/data/komite.json` | Beranda & `profil.html#komite` |
+| **Galeri Foto & Video** | Jenis media (foto/video YouTube), judul, keterangan, gambar, ID/tautan YouTube | `assets/data/galeri.json` | Beranda & `galeri.html` |
+| **Unduhan & Aplikasi** | Nama, jenis, keterangan, label ukuran, tujuan tautan, ikon | `assets/data/unduhan.json` | Beranda & `informasi.html#unduhan` |
 
 Cara pakai: pilih menu → ubah isi atau **Add entry** untuk menambah → **Save**.
 Perubahan diterbitkan otomatis ke GitHub Pages dalam 1–2 menit. Untuk menghapus
 satu baris (mis. agenda yang sudah lewat), buka entri tersebut lalu klik ikon
 tempat sampah. Semua file JSON tersebut juga bisa disunting langsung di GitHub.
 
-### Menambah foto/video galeri
+Catatan khusus:
+- **Galeri**: pilih jenis **Foto** atau **Video YouTube**. Kolom **Gambar** wajib
+  diisi (foto utama untuk Foto, gambar sampul untuk Video). Untuk video, isi
+  kolom **ID atau Tautan YouTube**; kosongkan untuk foto. Video diputar melalui
+  `youtube-nocookie.com` dan hanya dimuat setelah pengunjung menekan tombol putar.
+- **Unduhan**: pilih **Tujuan Tautan** dari daftar tautan resmi. Bila perlu tautan
+  lain, isi **Tautan Langsung (opsional)** dengan alamat lengkap `https://...`.
+- **Prestasi**: pilihan **Kelompok Prestasi** menentukan tab tempat entri tampil
+  (Prestasi Sekolah, Prestasi Siswa, atau Prestasi Guru).
+- Foto yang diunggah lewat Pages CMS otomatis tersimpan di `assets/img/foto/`
+  (WebP/JPG/PNG, maks. 3 MB) tanpa CDN pihak ketiga.
 
-```js
-{ jenis: "video", src: "ID_YOUTUBE", judul: "Nama Kegiatan", ket: "Keterangan" },
-{ jenis: "foto",  src: "assets/img/foto/nama-file.webp", judul: "Foto Kegiatan", ket: "Keterangan" },
+### Menambah foto/video galeri secara manual (cadangan)
+
+Jika tidak memakai Pages CMS, sunting `assets/data/galeri.json` (sumber utama)
+atau `SITE_CONFIG.media` di `assets/js/data.js` (cadangan offline):
+
+```json
+{ "jenis": "video", "judul": "Nama Kegiatan", "ket": "Keterangan", "gambar": "/assets/img/foto/sampul.webp", "video": "ID_YOUTUBE" },
+{ "jenis": "foto",  "judul": "Foto Kegiatan", "ket": "Keterangan", "gambar": "/assets/img/foto/nama-file.webp" }
 ```
 
 - `video` menerima ID YouTube atau tautan `youtu.be`/`watch?v=`.
-- `foto` menerima file lokal `assets/img/...`.
-- Video diputar melalui `youtube-nocookie.com` dan hanya dimuat setelah
-  pengunjung menekan tombol putar.
+- `gambar` menerima file lokal di `assets/img/foto/`.
+- Semua gambar disajikan dari server sendiri agar tidak ada permintaan ke
+  layanan pihak ketiga.
 
 ### Memperbarui rekap absensi
 

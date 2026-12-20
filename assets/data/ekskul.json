@@ -1,0 +1,44 @@
+[
+  {
+    "nama": "Pramuka",
+    "kategori": "Kepramukaan",
+    "gambar": "/assets/img/foto/pramuka.webp",
+    "ket": "Membentuk kemandirian, kedisiplinan, dan kerja sama melalui kegiatan penggalang.",
+    "jadwal": "Jumat, 15.30–17.00"
+  },
+  {
+    "nama": "Futsal",
+    "kategori": "Olahraga",
+    "gambar": "/assets/img/foto/futsal.webp",
+    "ket": "Latihan rutin Senin, Selasa, dan Kamis dari jam 13.00 sampai 16.00.",
+    "jadwal": "Senin, Selasa, dan Kamis, 13.00–16.00"
+  },
+  {
+    "nama": "Pencak Silat",
+    "kategori": "Bela Diri",
+    "gambar": "/assets/img/foto/pencak-silat.webp",
+    "ket": "Latihan rutin Pencak Silat Wekasan22 untuk ketangkasan dan percaya diri.",
+    "jadwal": "Sabtu, 08.00–09.00"
+  },
+  {
+    "nama": "Menyanyi Solo",
+    "kategori": "Seni",
+    "gambar": "/assets/img/foto/menyanyi-solo.webp",
+    "ket": "Pembinaan olah vokal dan penampilan pada kegiatan sekolah.",
+    "jadwal": "Jumat, 15.00–16.00"
+  },
+  {
+    "nama": "Seni Tari",
+    "kategori": "Seni",
+    "gambar": "/assets/img/foto/seni-tari.webp",
+    "ket": "Latihan tari tradisional dan tampil pada acara sekolah.",
+    "jadwal": "Sabtu, 09.00–10.00"
+  },
+  {
+    "nama": "Karate",
+    "kategori": "Olahraga",
+    "gambar": "/assets/img/foto/karate.webp",
+    "ket": "Pembinaan bela diri karate dan persiapan kejuaraan siswa.",
+    "jadwal": ""
+  }
+]

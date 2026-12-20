@@ -1,0 +1,42 @@
+[
+  {
+    "judul": "Aplikasi E-Rapor SD",
+    "jenis": "Aplikasi",
+    "ket": "Aplikasi rapor resmi Kemendikdasmen.",
+    "ukuran": "Situs resmi",
+    "link": "erapor",
+    "ikon": "file"
+  },
+  {
+    "judul": "Platform Merdeka Mengajar",
+    "jenis": "Aplikasi",
+    "ket": "Pengembangan kompetensi dan perangkat ajar guru.",
+    "ukuran": "Situs resmi",
+    "link": "pmm",
+    "ikon": "graduation"
+  },
+  {
+    "judul": "Dapodik",
+    "jenis": "Aplikasi",
+    "ket": "Data Pokok Pendidikan Kemendikdasmen.",
+    "ukuran": "Situs resmi",
+    "link": "dapodik",
+    "ikon": "database"
+  },
+  {
+    "judul": "Kalender Pendidikan",
+    "jenis": "Dokumen",
+    "ket": "Kalender pendidikan dan agenda sekolah.",
+    "ukuran": "Tautan",
+    "link": "kalenderPendidikan",
+    "ikon": "calendar"
+  },
+  {
+    "judul": "Portal SPMB Kota Pontianak",
+    "jenis": "Layanan",
+    "ket": "Pendaftaran peserta didik baru.",
+    "ukuran": "Situs resmi",
+    "link": "spmb",
+    "ikon": "link"
+  }
+]

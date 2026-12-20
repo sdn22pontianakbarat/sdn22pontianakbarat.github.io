@@ -1,0 +1,38 @@
+[
+  {
+    "nama": "Dinas Pendidikan Kota Pontianak",
+    "kategori": "Institusi Pendidikan",
+    "ket": "Pembinaan mutu sekolah, pendampingan kebijakan, dan penguatan layanan pendidikan publik.",
+    "ikon": "building"
+  },
+  {
+    "nama": "Puskesmas Pontianak Barat",
+    "kategori": "Kesehatan",
+    "ket": "Edukasi kesehatan remaja, pemeriksaan berkala, dan kampanye sekolah sehat.",
+    "ikon": "health"
+  },
+  {
+    "nama": "Perpustakaan Kota Pontianak",
+    "kategori": "Literasi",
+    "ket": "Penguatan minat baca melalui kunjungan literasi dan donasi buku.",
+    "ikon": "library"
+  },
+  {
+    "nama": "Polsek Pontianak Barat",
+    "kategori": "Keamanan",
+    "ket": "Edukasi keselamatan, ketertiban, dan program sekolah ramah anak.",
+    "ikon": "shield"
+  },
+  {
+    "nama": "Universitas Tanjungpura",
+    "kategori": "Perguruan Tinggi",
+    "ket": "Pendampingan praktik mengajar, riset sederhana, dan kegiatan kampus mengajar.",
+    "ikon": "graduation"
+  },
+  {
+    "nama": "Komunitas Literasi Pontianak",
+    "kategori": "Komunitas",
+    "ket": "Kegiatan membaca bersama, pelatihan pengelolaan pojok baca, dan donasi buku.",
+    "ikon": "book"
+  }
+]

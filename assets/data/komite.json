@@ -1,0 +1,32 @@
+[
+  {
+    "jabatan": "Ketua Komite",
+    "tugas": "Menguatkan komunikasi strategis antara sekolah, orang tua, dan masyarakat.",
+    "ikon": "users"
+  },
+  {
+    "jabatan": "Wakil Ketua",
+    "tugas": "Mendampingi koordinasi program kemitraan dan aspirasi orang tua siswa.",
+    "ikon": "users"
+  },
+  {
+    "jabatan": "Sekretaris",
+    "tugas": "Mengelola dokumentasi rapat, agenda, dan komunikasi administrasi komite.",
+    "ikon": "file"
+  },
+  {
+    "jabatan": "Bendahara",
+    "tugas": "Mendukung tata kelola kegiatan komite secara transparan dan akuntabel.",
+    "ikon": "chart"
+  },
+  {
+    "jabatan": "Bidang Sarana",
+    "tugas": "Memberi masukan untuk pengembangan fasilitas belajar dan kenyamanan lingkungan.",
+    "ikon": "building"
+  },
+  {
+    "jabatan": "Bidang Humas",
+    "tugas": "Menjembatani informasi komite dengan orang tua, alumni, dan komunitas sekitar.",
+    "ikon": "megaphone"
+  }
+]

@@ -138,6 +138,9 @@ const SITE_CONFIG = {
     goatcounter: "https://sdn22.goatcounter.com/count",
   },
 
+  /* Galeri foto & video.
+     Sumber utama: assets/data/galeri.json (Pages CMS).
+     Daftar ini cadangan offline. */
   media: [
     { jenis: "video", src: "evGm9PC0E18", poster: "assets/img/foto/literasi.webp", judul: "Menyambut Isra Mi'raj", ket: "Kegiatan keagamaan" },
     { jenis: "video", src: "u_TewnKguAw", poster: "assets/img/foto/pramuka.webp", judul: "Persari Pramuka", ket: "Ekstrakurikuler" },
@@ -346,8 +349,10 @@ let BERITA = [
 
 /* =========================================================
    PRESTASI
+   Sumber utama: assets/data/prestasi.json (Pages CMS).
+   Daftar ini cadangan offline.
    ========================================================= */
-const PRESTASI = [
+let PRESTASI = [
   { kategori: "sekolah", judul: "Akreditasi Sekolah Predikat B", tingkat: "Nasional", tahun: "2026", nama: "SD Negeri 22 Pontianak Barat", ket: "Pengakuan mutu penyelenggaraan pendidikan berdasarkan penilaian akreditasi.", gambar: "assets/img/foto/hero-sekolah.webp" },
   { kategori: "sekolah", judul: "Sekolah Adiwiyata Tingkat Kota", tingkat: "Kota", tahun: "2026", nama: "Tim Adiwiyata Sekolah", ket: "Penghargaan atas komitmen sekolah dalam budaya lingkungan dan kebersihan.", gambar: "assets/img/foto/literasi.webp" },
   { kategori: "sekolah", judul: "Juara Lomba Sekolah Sehat", tingkat: "Kecamatan", tahun: "2026", nama: "Tim UKS Sekolah", ket: "Capaian pembinaan kesehatan dan kebersihan lingkungan sekolah.", gambar: "assets/img/foto/hero-sekolah.webp" },
@@ -361,8 +366,10 @@ const PRESTASI = [
 
 /* =========================================================
    EKSTRAKURIKULER
+   Sumber utama: assets/data/ekskul.json (Pages CMS).
+   Daftar ini cadangan offline.
    ========================================================= */
-const EKSKUL = [
+let EKSKUL = [
   { nama: "Pramuka", kategori: "Kepramukaan", gambar: "assets/img/foto/pramuka.webp", video: "", ket: "Membentuk kemandirian, kedisiplinan, dan kerja sama melalui kegiatan penggalang.", jadwal: "Jumat, 15.30–17.00" },
   { nama: "Futsal", kategori: "Olahraga", gambar: "assets/img/foto/futsal.webp", ket: "Latihan rutin Senin, Selasa, dan Kamis dari jam 13.00 sampai 16.00.", jadwal: "Senin, Selasa, dan Kamis, 13.00–16.00" },
   { nama: "Pencak Silat", kategori: "Bela Diri", gambar: "assets/img/foto/pencak-silat.webp", ket: "Latihan rutin Pencak Silat Wekasan22 untuk ketangkasan dan percaya diri.", jadwal: "Sabtu, 08.00–09.00" },
@@ -373,8 +380,10 @@ const EKSKUL = [
 
 /* =========================================================
    PROGRAM UNGGULAN
+   Sumber utama: assets/data/program.json (Pages CMS).
+   Daftar ini cadangan offline.
    ========================================================= */
-const PROGRAM = [
+let PROGRAM = [
   { judul: "Literasi & Numerasi", tag: "Akademik", gambar: "assets/img/foto/literasi.webp", ket: "Pembiasaan membaca, menulis, dan berhitung melalui kegiatan yang dekat dengan kehidupan siswa.", label: "Budaya belajar" },
   { judul: "Projek Penguatan Profil Pelajar Pancasila", tag: "Karakter", gambar: "assets/img/foto/projek.webp", ket: "Siswa belajar melalui projek lintas mata pelajaran, berkolaborasi, dan mempresentasikan karya.", label: "Projek kolaboratif" },
   { judul: "Digital & Teknologi", tag: "Teknologi", gambar: "assets/img/foto/projek.webp", ket: "Pemanfaatan perangkat digital secara aman untuk belajar, berkarya, dan mencari informasi.", label: "Literasi digital" },
@@ -383,8 +392,10 @@ const PROGRAM = [
 
 /* =========================================================
    SARANA
+   Sumber utama: assets/data/sarana.json (Pages CMS).
+   Daftar ini cadangan offline.
    ========================================================= */
-const SARANA = [
+let SARANA = [
   { nama: "Ruang Kelas", jumlah: "14", satuan: "Ruang", ket: "Gedung A dan B", ikon: "classroom" },
   { nama: "Perpustakaan", jumlah: "1", satuan: "Ruang", ket: "Pojok baca & referensi", ikon: "library" },
   { nama: "Tempat Ibadah", jumlah: "1", satuan: "Ruang", ket: "Kegiatan keagamaan", ikon: "mosque" },
@@ -395,8 +406,10 @@ const SARANA = [
 
 /* =========================================================
    MITRA
+   Sumber utama: assets/data/mitra.json (Pages CMS).
+   Daftar ini cadangan offline.
    ========================================================= */
-const MITRA = [
+let MITRA = [
   { nama: "Dinas Pendidikan Kota Pontianak", kategori: "Institusi Pendidikan", ket: "Pembinaan mutu sekolah, pendampingan kebijakan, dan penguatan layanan pendidikan publik.", ikon: "building" },
   { nama: "Puskesmas Pontianak Barat", kategori: "Kesehatan", ket: "Edukasi kesehatan remaja, pemeriksaan berkala, dan kampanye sekolah sehat.", ikon: "health" },
   { nama: "Perpustakaan Kota Pontianak", kategori: "Literasi", ket: "Penguatan minat baca melalui kunjungan literasi dan donasi buku.", ikon: "library" },
@@ -407,8 +420,10 @@ const MITRA = [
 
 /* =========================================================
    KOMITE SEKOLAH (struktur peran)
+   Sumber utama: assets/data/komite.json (Pages CMS).
+   Daftar ini cadangan offline.
    ========================================================= */
-const KOMITE = [
+let KOMITE = [
   { jabatan: "Ketua Komite", tugas: "Menguatkan komunikasi strategis antara sekolah, orang tua, dan masyarakat.", ikon: "users" },
   { jabatan: "Wakil Ketua", tugas: "Mendampingi koordinasi program kemitraan dan aspirasi orang tua siswa.", ikon: "users" },
   { jabatan: "Sekretaris", tugas: "Mengelola dokumentasi rapat, agenda, dan komunikasi administrasi komite.", ikon: "file" },
@@ -444,8 +459,10 @@ let FAQ = [
 
 /* =========================================================
    UNDUHAN & APLIKASI
+   Sumber utama: assets/data/unduhan.json (Pages CMS).
+   Daftar ini cadangan offline.
    ========================================================= */
-const UNDUHAN = [
+let UNDUHAN = [
   { judul: "Aplikasi E-Rapor SD", jenis: "Aplikasi", ket: "Aplikasi rapor resmi Kemendikdasmen.", ukuran: "Situs resmi", link: "erapor", ikon: "file" },
   { judul: "Platform Merdeka Mengajar", jenis: "Aplikasi", ket: "Pengembangan kompetensi dan perangkat ajar guru.", ukuran: "Situs resmi", link: "pmm", ikon: "graduation" },
   { judul: "Dapodik", jenis: "Aplikasi", ket: "Data Pokok Pendidikan Kemendikdasmen.", ukuran: "Situs resmi", link: "dapodik", ikon: "database" },
