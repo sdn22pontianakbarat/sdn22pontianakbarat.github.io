@@ -455,6 +455,7 @@ let AGENDA = [
   { mulai: "2026-12-12", selesai: "2026-12-12", judul: "Rapat Orang Tua/Wali Siswa", tag: "Kemitraan", lokasi: "Aula sekolah", ket: "Koordinasi perkembangan belajar dan persiapan pembagian rapor." },
   { mulai: "2026-12-19", selesai: "2026-12-19", judul: "Pembagian Rapor Semester Ganjil", tag: "Akademik", lokasi: "Ruang kelas", ket: "Orang tua/wali peserta didik diharapkan hadir sesuai jadwal kelas." },
   { mulai: "2026-12-21", selesai: "2027-01-03", judul: "Libur Semester Ganjil", tag: "Kalender", lokasi: "—", ket: "Libur semester ganjil sesuai kalender pendidikan Kota Pontianak." },
+  { mulai: "2027-01-04", selesai: "2027-01-04", judul: "Awal Kegiatan Belajar Semester Genap", tag: "Kalender", lokasi: "Sekolah", ket: "Hari pertama kegiatan belajar semester genap tahun pelajaran 2026/2027." },
 ];
 
 /* =========================================================
@@ -531,8 +532,8 @@ let CATATAN_SARANA = [
    Sumber utama: assets/data/pengumuman.json (Pages CMS).
    Daftar TICKER di bawah ini cadangan offline. */
 const TICKER = [
-  "Penilaian Sumatif Akhir Semester Ganjil: 1–5 Desember 2026",
-  "Pembagian rapor semester ganjil: 19 Desember 2026",
-  "Persami Pramuka: 28–29 November 2026",
+  "Libur Semester Ganjil: 21 Desember 2026 – 3 Januari 2027",
+  "Hari pertama semester genap: Senin, 4 Januari 2027",
+  "Informasi SPMB Kota Pontianak 2027: spmb.pontianak.go.id",
 ];
 let PENGUMUMAN = TICKER.map((teks) => ({ teks }));

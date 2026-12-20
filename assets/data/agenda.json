@@ -38,5 +38,13 @@
     "tag": "Kalender",
     "lokasi": "—",
     "ket": "Libur semester ganjil sesuai kalender pendidikan Kota Pontianak."
+  },
+  {
+    "mulai": "2027-01-04",
+    "selesai": "2027-01-04",
+    "judul": "Awal Kegiatan Belajar Semester Genap",
+    "tag": "Kalender",
+    "lokasi": "Sekolah",
+    "ket": "Hari pertama kegiatan belajar semester genap tahun pelajaran 2026/2027."
   }
 ]

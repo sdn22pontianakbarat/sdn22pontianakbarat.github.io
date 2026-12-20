@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="judul inspeksi-desc">
+  <title id="judul">Ilustrasi URL Inspection dan Request Indexing di Google Search Console</title>
+  <desc id="inspeksi-desc">Mockup antarmuka URL Inspection. Tempel alamat beranda https://sdn22pontianakbarat.github.io/ di kotak pencarian, tekan Enter, klik tombol REQUEST INDEXING, lalu muncul konfirmasi Indexing requested.</desc>
+  <defs>
+    <style>
+      .t { font-family: "Segoe UI", Arial, sans-serif; }
+      .h1 { font-size: 20px; font-weight: 800; fill: #15171c; }
+      .h2 { font-size: 17px; font-weight: 800; fill: #15171c; }
+      .nav { font-size: 13.5px; fill: #565c66; }
+      .navon { font-size: 13.5px; font-weight: 700; fill: #8b0f1a; }
+      .small { font-size: 12.5px; fill: #565c66; }
+      .lbl { font-size: 11px; font-weight: 700; fill: #8a8f98; letter-spacing: .06em; }
+      .callout { font-size: 14px; font-weight: 800; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect x="8" y="8" width="944" height="544" rx="16" fill="#ffffff" stroke="#dfe2e8" stroke-width="1.5"/>
+  <path d="M24 8h912a16 16 0 0 1 16 16v26H8V24A16 16 0 0 1 24 8Z" fill="#f3f4f7"/>
+  <line x1="8" y1="50" x2="952" y2="50" stroke="#e2e5eb"/>
+  <circle cx="30" cy="29" r="5" fill="#e05d5d"/>
+  <circle cx="48" cy="29" r="5" fill="#e6b450"/>
+  <circle cx="66" cy="29" r="5" fill="#4bb27a"/>
+  <rect x="96" y="17" width="500" height="25" rx="12.5" fill="#ffffff" stroke="#e1e4ea"/>
+  <text x="110" y="34" class="t" font-size="12" fill="#565c66">search.google.com/search-console/inspect</text>
+
+  <!-- Sidebar -->
+  <path d="M24 50h214v494a8 8 0 0 1-8 8H24a16 16 0 0 1-16-16V50Z" fill="#f8f9fb"/>
+  <line x1="238" y1="50" x2="238" y2="552" stroke="#e8eaee"/>
+  <rect x="24" y="68" width="198" height="40" rx="10" fill="#ffffff" stroke="#e2e5eb"/>
+  <circle cx="42" cy="88" r="6" fill="#c1121f"/>
+  <text x="52" y="92" class="t" font-size="10.5" font-weight="700" fill="#15171c">sdn22pontianakbarat.github.io</text>
+
+  <text x="34" y="144" class="t nav">Overview</text>
+  <rect x="18" y="156" width="212" height="38" rx="9" fill="#fff1f2"/>
+  <rect x="18" y="164" width="4" height="22" rx="2" fill="#c1121f"/>
+  <text x="34" y="180" class="t navon">URL Inspection</text>
+  <text x="34" y="222" class="t" font-size="13" font-weight="800" fill="#15171c">Indexing</text>
+  <text x="48" y="252" class="t nav">Pages</text>
+  <text x="48" y="282" class="t nav">Sitemaps</text>
+  <text x="48" y="312" class="t nav">Removals</text>
+  <text x="34" y="356" class="t nav">Settings</text>
+
+  <!-- Search bar -->
+  <rect x="270" y="72" width="650" height="48" rx="24" fill="#ffffff" stroke="#c1121f" stroke-width="2"/>
+  <circle cx="296" cy="96" r="5.5" fill="none" stroke="#565c66" stroke-width="2"/>
+  <line x1="300" y1="100" x2="304" y2="104" stroke="#565c66" stroke-width="2" stroke-linecap="round"/>
+  <text x="316" y="101" class="t" font-size="13.5" font-weight="700" fill="#15171c">https://sdn22pontianakbarat.github.io/</text>
+  <rect x="834" y="83" width="64" height="26" rx="13" fill="#fff1f2"/>
+  <text x="866" y="100" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#8b0f1a">Enter ↵</text>
+  <circle cx="906" cy="70" r="13" fill="#c1121f"/>
+  <text x="906" y="75" text-anchor="middle" class="t callout">1</text>
+
+  <!-- Result panel -->
+  <rect x="270" y="138" width="650" height="336" rx="12" fill="#ffffff" stroke="#e2e5eb"/>
+  <circle cx="304" cy="180" r="15" fill="#fdf0d9"/>
+  <text x="304" y="186" text-anchor="middle" class="t" font-size="16" font-weight="800" fill="#b26a00">!</text>
+  <text x="332" y="176" class="t h2">URL is not on Google</text>
+  <text x="332" y="198" class="t small">Halaman belum terindeks — minta Google merayapinya.</text>
+  <rect x="700" y="160" width="196" height="42" rx="9" fill="#c1121f"/>
+  <text x="798" y="186" text-anchor="middle" class="t" font-size="12.5" font-weight="800" fill="#ffffff" letter-spacing=".05em">REQUEST INDEXING</text>
+  <circle cx="898" cy="156" r="13" fill="#ffffff" stroke="#c1121f" stroke-width="2"/>
+  <text x="898" y="161" text-anchor="middle" class="t" font-size="14" font-weight="800" fill="#c1121f">2</text>
+  <line x1="286" y1="220" x2="904" y2="220" stroke="#e8eaee"/>
+
+  <text x="294" y="250" class="t lbl">DISCOVERY</text>
+  <text x="294" y="270" class="t" font-size="13" fill="#15171c">Sitemap: https://sdn22pontianakbarat.github.io/sitemap.xml</text>
+  <text x="294" y="302" class="t lbl">CRAWL</text>
+  <text x="294" y="322" class="t" font-size="13" fill="#15171c">Belum dirayapi — Google akan merayapi setelah permintaan dikirim.</text>
+  <text x="294" y="354" class="t lbl">INDEXING</text>
+  <text x="294" y="374" class="t" font-size="13" fill="#15171c">Belum terindeks</text>
+
+  <rect x="294" y="394" width="600" height="62" rx="10" fill="#f8f9fb" stroke="#e8eaee"/>
+  <text x="310" y="419" class="t" font-size="12.5" font-weight="700" fill="#15171c">Opsional — minta pengindeksan juga untuk halaman penting lain:</text>
+  <text x="310" y="440" class="t" font-size="12.5" fill="#565c66">profil.html · akademik.html · berita.html · informasi.html · kontak.html</text>
+
+  <!-- Confirmation toast -->
+  <rect x="270" y="490" width="650" height="46" rx="11" fill="#e2f6ee" stroke="#b7e4d0"/>
+  <circle cx="296" cy="513" r="9" fill="#0f7a55"/>
+  <path d="m292 513 3 3 5-6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="314" y="518" class="t" font-size="13" font-weight="700" fill="#0f7a55">Indexing requested — Google akan merayapi dan mengindeks halaman ini.</text>
+  <circle cx="900" cy="513" r="13" fill="#c1121f"/>
+  <text x="900" y="518" text-anchor="middle" class="t callout">3</text>
+</svg>

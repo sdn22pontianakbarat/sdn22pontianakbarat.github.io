@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Panduan Pengelolaan Website — SDN 22 Pontianak Barat</title>
+<meta name="description" content="Panduan praktis staf SD Negeri 22 Pontianak Barat: mengirim sitemap ke Google Search Console, meminta pengindeksan halaman utama, dan memperbarui konten lewat Pages CMS." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#c1121f" />
+<link rel="icon" href="assets/img/gedung.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/fonts.css" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="panduan">
+
+<div data-site-header></div>
+
+<main id="main">
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Beranda</a> <span>/</span> <span>Panduan Pengelolaan</span></div>
+    <h1>Panduan Pengelolaan Website</h1>
+    <p>Petunjuk praktis untuk tim sekolah: mengirim sitemap ke Google, meminta pengindeksan halaman utama, dan memperbarui konten lewat Pages CMS.</p>
+    <nav class="guide-toc" aria-label="Isi panduan">
+      <a href="#search-console">Google Search Console</a>
+      <a href="#sitemap">1. Kirim sitemap.xml</a>
+      <a href="#inspeksi">2. Minta pengindeksan</a>
+      <a href="#pages-cms">Pages CMS</a>
+      <a href="#menu-cms">Peta menu CMS</a>
+      <a href="#aturan">Aturan penting</a>
+      <a href="#kendala">Kendala umum</a>
+    </nav>
+  </div>
+</section>
+
+<!-- ================= GOOGLE SEARCH CONSOLE ================= -->
+<section class="section" id="search-console">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head__copy">
+        <span class="eyebrow">Google Search Console</span>
+        <h2>Agar website sekolah muncul di Google</h2>
+        <p>Cukup dua langkah utama: kirim <code class="guide-code">sitemap.xml</code> lalu minta pengindeksan halaman utama. Anda <strong>tidak perlu mengirim kode verifikasi apa pun</strong>—meta tag verifikasi Google sudah terpasang di beranda website.</p>
+      </div>
+    </div>
+
+    <figure class="guide-figure reveal">
+      <img src="assets/img/panduan/alur-search-console.svg" alt="Diagram alur tiga langkah: kirim sitemap.xml, minta pengindeksan beranda lewat URL Inspection, lalu Google merayapi sembilan halaman dan menampilkannya di hasil pencarian." loading="lazy" width="960" height="260" />
+      <figcaption>Ringkasan tiga tahap. Halaman lain di luar beranda akan ditemukan Google lewat sitemap, jadi tidak wajib diminta satu per satu.</figcaption>
+    </figure>
+
+    <div class="guide-note reveal">
+      <strong>Status properti:</strong> properti <code class="guide-code">https://sdn22pontianakbarat.github.io/</code> sudah terverifikasi karena meta tag Google sudah ada di <code class="guide-code">index.html</code>. Pastikan Anda masuk ke Search Console dengan akun Google yang terdaftar sebagai pemilik properti sekolah.
+    </div>
+
+    <!-- LANGKAH 1 -->
+    <h3 class="guide-subhead" id="sitemap">Langkah 1 — Kirim sitemap.xml</h3>
+    <p class="muted">Sitemap adalah daftar seluruh halaman website. Dengan mengirimkannya sekali, Google mengetahui 9 halaman yang perlu dirayapi dan diindeks.</p>
+
+    <figure class="guide-figure reveal">
+      <img src="assets/img/panduan/langkah-sitemap.svg" alt="Ilustrasi Google Search Console menu Sitemaps: pilih Indexing lalu Sitemaps di sidebar, ketik sitemap.xml pada kolom Add a new sitemap, klik tombol SUBMIT, lalu status Success dengan 9 URL tampil di tabel Submitted sitemaps." loading="lazy" width="960" height="560" />
+      <figcaption>Ilustrasi langkah 1: menu <strong>Indexing → Sitemaps</strong>, isi <code class="guide-code">sitemap.xml</code>, klik <strong>SUBMIT</strong>, lalu pastikan statusnya <strong>Success</strong>.</figcaption>
+    </figure>
+
+    <ol class="guide-steps reveal">
+      <li>Buka <a href="https://search.google.com/search-console" target="_blank" rel="noopener">search.google.com/search-console</a>, lalu pilih properti <strong>sdn22pontianakbarat.github.io</strong>.</li>
+      <li>Di menu sebelah kiri, klik <strong>Indexing</strong> lalu pilih <strong>Sitemaps</strong>.</li>
+      <li>Pada kolom <strong>Add a new sitemap</strong>, ketik <code class="guide-code">sitemap.xml</code>. Alamat lengkapnya adalah <code class="guide-code">https://sdn22pontianakbarat.github.io/sitemap.xml</code>; awalan <code class="guide-code">https://sdn22pontianakbarat.github.io/</code> sudah tertera di kotak sehingga Anda cukup mengetik <code class="guide-code">sitemap.xml</code>.</li>
+      <li>Klik tombol <strong>SUBMIT</strong>. Tunggu beberapa menit hingga beberapa jam, lalu muat ulang halaman. Bila berhasil, baris <code class="guide-code">sitemap.xml</code> menampilkan status <strong>Success</strong> dan 9 URL ditemukan.</li>
+    </ol>
+    <p class="guide-note reveal"><strong>Penting:</strong> kolom ini hanya untuk alamat sitemap. Jangan menempelkan kode HTML, tag verifikasi, atau kode lainnya di sini. Bila tampilan Search Console berbahasa Indonesia, nama menunya bisa tertulis <em>Pengindeksan → Peta situs</em> dan tombolnya <em>Kirim</em>.</p>
+
+    <!-- LANGKAH 2 -->
+    <h3 class="guide-subhead" id="inspeksi">Langkah 2 — Minta pengindeksan halaman utama</h3>
+    <p class="muted">Setelah sitemap dikirim, minta Google segera merayapi beranda. Halaman lain akan menyusul otomatis melalui sitemap.</p>
+
+    <figure class="guide-figure reveal">
+      <img src="assets/img/panduan/langkah-inspeksi.svg" alt="Ilustrasi URL Inspection di Google Search Console: tempel alamat beranda https://sdn22pontianakbarat.github.io/ di kotak pencarian, tekan Enter, klik tombol REQUEST INDEXING, lalu muncul konfirmasi Indexing requested." loading="lazy" width="960" height="560" />
+      <figcaption>Ilustrasi langkah 2: tempel alamat beranda di <strong>URL Inspection</strong>, tekan <strong>Enter</strong>, lalu klik <strong>REQUEST INDEXING</strong> dan tunggu konfirmasi <strong>Indexing requested</strong>.</figcaption>
+    </figure>
+
+    <ol class="guide-steps reveal">
+      <li>Di bagian paling atas Search Console, klik kotak pencarian <strong>URL Inspection</strong> (bertuliskan <em>Inspect any URL…</em> atau <em>Telusuri URL apa pun…</em>).</li>
+      <li>Tempel alamat beranda lengkap: <code class="guide-code">https://sdn22pontianakbarat.github.io/</code> lalu tekan <strong>Enter</strong>.</li>
+      <li>Tunggu hasil pemeriksaan muncul, lalu klik tombol <strong>REQUEST INDEXING</strong> di kanan atas panel hasil (bila berbahasa Indonesia: <em>Minta Pengindeksan</em>).</li>
+      <li>Tunggu konfirmasi <strong>Indexing requested</strong>. Google akan merayapi dan mengindeks halaman dalam beberapa hari hingga minggu. Tidak perlu mengklik ulang setiap hari.</li>
+    </ol>
+    <p class="guide-note reveal"><strong>Opsional:</strong> Anda dapat meminta pengindeksan untuk halaman penting lain dengan cara yang sama, misalnya <code class="guide-code">profil.html</code>, <code class="guide-code">akademik.html</code>, <code class="guide-code">berita.html</code>, <code class="guide-code">informasi.html</code>, <code class="guide-code">galeri.html</code>, dan <code class="guide-code">kontak.html</code>. Semua halaman tersebut sudah tercantum di sitemap sehingga tetap akan ditemukan Google meski tidak diminta satu per satu.</p>
+
+    <div class="guide-check reveal">
+      <article class="card card--soft"><div class="card__body">
+        <h3>Cek status indeks</h3>
+        <p>Buka menu <strong>Indexing → Pages</strong> (Pengindeksan → Halaman). Halaman yang sudah terindeks berstatus <strong>Indexed</strong>; jumlahnya bisa bertambah bertahap.</p>
+      </div></article>
+      <article class="card card--soft"><div class="card__body">
+        <h3>Uji lewat pencarian</h3>
+        <p>Ketik <code class="guide-code">site:sdn22pontianakbarat.github.io</code> di Google untuk melihat halaman yang sudah muncul. Hasil bisa tertunda beberapa hari setelah pengindeksan diminta.</p>
+      </div></article>
+      <article class="card card--soft"><div class="card__body">
+        <h3>Bila ada masalah</h3>
+        <p>Search Console mengirim email bila menemukan masalah perayapan. Perbaiki konten lewat Pages CMS lalu kirim ulang sitemap bila perlu. Tidak perlu membeli jasa indeks instan.</p>
+      </div></article>
+    </div>
+
+    <h3 class="guide-subhead">Pertanyaan umum seputar Google Search Console</h3>
+    <div class="reveal">
+      <div class="acc">
+        <button class="acc__head" type="button" aria-expanded="false"><span>Apakah saya harus mengirim kode verifikasi?</span><span class="acc__sign">+</span></button>
+        <div class="acc__body" hidden><p>Tidak. Meta tag verifikasi Google sudah terpasang di beranda website, sehingga properti sudah terverifikasi. Anda tidak perlu menempelkan kode apa pun—cukup mengirim alamat sitemap dan meminta pengindeksan.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc__head" type="button" aria-expanded="false"><span>Berapa lama sampai halaman muncul di Google?</span><span class="acc__sign">+</span></button>
+        <div class="acc__body" hidden><p>Biasanya beberapa hari hingga beberapa minggu setelah sitemap dikirim dan pengindeksan diminta. Waktu dan posisi di hasil pencarian ditentukan oleh Google; permintaan pengindeksan membantu mempercepat penemuan halaman, bukan menjamin peringkat.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc__head" type="button" aria-expanded="false"><span>Apakah sitemap harus dikirim ulang setiap hari?</span><span class="acc__sign">+</span></button>
+        <div class="acc__body" hidden><p>Tidak. Cukup kirim sekali; Google membaca ulang sitemap secara berkala saat merayapi website. Kirim ulang hanya jika ada perubahan struktur besar atau muncul pesan error pada sitemap.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc__head" type="button" aria-expanded="false"><span>Apa bedanya sitemap.xml dan URL Inspection?</span><span class="acc__sign">+</span></button>
+        <div class="acc__body" hidden><p><strong>Sitemap</strong> memberi tahu Google daftar semua halaman website (9 halaman). <strong>URL Inspection → Request Indexing</strong> meminta Google memeriksa dan memprioritaskan satu alamat tertentu, misalnya beranda. Keduanya saling melengkapi.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGES CMS ================= -->
+<section class="section section--abu" id="pages-cms">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head__copy">
+        <span class="eyebrow">Pages CMS</span>
+        <h2>Panduan singkat untuk staf sekolah</h2>
+        <p>Seluruh konten website dapat diubah lewat formulir web di Pages CMS tanpa menyentuh kode. Setiap klik <strong>Save</strong> otomatis menjadi commit di GitHub, divalidasi, lalu tayang sekitar 1–2 menit kemudian.</p>
+      </div>
+    </div>
+
+    <figure class="guide-figure reveal">
+      <img src="assets/img/panduan/langkah-pages-cms.svg" alt="Ilustrasi antarmuka Pages CMS: pilih menu konten di sidebar kiri, klik Add entry atau buka entri, ubah isian formulir seperti judul, kategori, tanggal, ringkasan, dan foto, lalu klik Save." loading="lazy" width="960" height="560" />
+      <figcaption>Ilustrasi: (1) pilih menu konten, (2) tambah atau buka entri, (3) ubah isian lalu klik <strong>Save</strong>.</figcaption>
+    </figure>
+
+    <ol class="guide-steps reveal">
+      <li>Buka <a href="https://app.pagescms.org" target="_blank" rel="noopener">app.pagescms.org</a>, pilih repositori sekolah, lalu masuk dengan akun GitHub yang sudah diberi akses oleh pemilik repositori.</li>
+      <li>Pilih menu konten di sidebar kiri. Lihat tabel <a href="#menu-cms">peta menu CMS</a> di bawah bila belum tahu menu yang tepat.</li>
+      <li>Untuk mengubah entri, klik entri lalu ubah isian. Untuk menambah, klik <strong>Add entry</strong> lalu isi formulir. Untuk menghapus, klik ikon tempat sampah pada entri.</li>
+      <li>Klik <strong>Save</strong>. Commit dibuat otomatis, GitHub Actions memvalidasi situs, lalu tunggu sekitar 1–2 menit dan muat ulang halaman website dengan <strong>Ctrl+F5</strong>.</li>
+    </ol>
+
+    <figure class="guide-figure reveal">
+      <img src="assets/img/panduan/alur-kerja-publikasi.svg" alt="Diagram alur publikasi konten: edit di Pages CMS, klik Save menjadi commit di branch main, validasi otomatis oleh GitHub Actions, lalu website tayang sekitar satu hingga dua menit kemudian." loading="lazy" width="960" height="232" />
+      <figcaption>Alur publikasi: <strong>Edit → Save → Validasi otomatis → Tayang</strong>. Bila validasi gagal, perubahan tidak tayang dan perlu diperbaiki.</figcaption>
+    </figure>
+
+    <h3 class="guide-subhead" id="menu-cms">Mau mengubah apa? Pilih menu ini</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>Yang ingin diubah</th><th>Menu Pages CMS</th><th>Tampil di</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Artikel berita &amp; pengumuman</td><td><strong>Berita &amp; Pengumuman</strong></td><td>Beranda, berita.html, informasi.html</td></tr>
+          <tr><td>Teks berjalan di bagian atas beranda</td><td><strong>Pengumuman Berjalan (Ticker)</strong></td><td>Beranda</td></tr>
+          <tr><td>Agenda / kalender kegiatan</td><td><strong>Agenda Sekolah</strong></td><td>akademik.html#agenda</td></tr>
+          <tr><td>Tanya jawab</td><td><strong>FAQ (Pertanyaan Umum)</strong></td><td>informasi.html#faq</td></tr>
+          <tr><td>Visi, misi, tujuan sekolah</td><td><strong>Visi, Misi &amp; Tujuan</strong></td><td>profil.html, beranda</td></tr>
+          <tr><td>Nama, alamat, kontak, akreditasi, jam layanan, tahun pelajaran, logo, foto hero, paragraf sejarah</td><td><strong>Identitas Sekolah</strong></td><td>Semua halaman</td></tr>
+          <tr><td>Sambutan kepala sekolah</td><td><strong>Sambutan Kepala Sekolah</strong></td><td>Beranda</td></tr>
+          <tr><td>Jumlah siswa, rombel, guru, pegawai</td><td><strong>Statistik Sekolah</strong></td><td>Beranda, profil.html, guru-pegawai.html</td></tr>
+          <tr><td>Tautan resmi &amp; media sosial (termasuk SPMB)</td><td><strong>Tautan Resmi &amp; Media Sosial</strong></td><td>Tombol SPMB, footer, kontak.html, informasi.html</td></tr>
+          <tr><td>Peta lokasi &amp; kalender tersemat</td><td><strong>Peta &amp; Kalender Tersemat</strong></td><td>kontak.html, akademik.html</td></tr>
+          <tr><td>Prestasi sekolah, siswa, guru</td><td><strong>Prestasi Sekolah</strong></td><td>akademik.html#prestasi, beranda</td></tr>
+          <tr><td>Ekstrakurikuler</td><td><strong>Ekstrakurikuler</strong></td><td>akademik.html#ekskul, beranda</td></tr>
+          <tr><td>Program unggulan</td><td><strong>Program Unggulan</strong></td><td>akademik.html#program, beranda</td></tr>
+          <tr><td>Sarana, mitra, komite sekolah</td><td><strong>Sarana Sekolah</strong>, <strong>Mitra Sekolah</strong>, <strong>Komite Sekolah</strong></td><td>profil.html, beranda</td></tr>
+          <tr><td>Galeri foto &amp; video</td><td><strong>Galeri Foto &amp; Video</strong></td><td>galeri.html, beranda</td></tr>
+          <tr><td>Unduhan &amp; aplikasi</td><td><strong>Unduhan &amp; Aplikasi</strong></td><td>informasi.html#unduhan, beranda</td></tr>
+          <tr><td>Kartu tautan penting</td><td><strong>Tautan Penting (Portal)</strong></td><td>informasi.html#tautan</td></tr>
+          <tr><td>Mading online</td><td><strong>Mading Online</strong></td><td>informasi.html#mading</td></tr>
+          <tr><td>Struktur organisasi &amp; catatan sarana</td><td><strong>Struktur Organisasi</strong>, <strong>Catatan Sarana</strong></td><td>profil.html#struktur, profil.html#sarana</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="guide-subhead">Catatan pengisian tiap jenis konten</h3>
+    <div class="grid grid--2 reveal">
+      <article class="card"><div class="card__body">
+        <h3 style="font-size:1rem">Foto &amp; gambar</h3>
+        <ul class="guide-list small muted">
+          <li>Unggah lewat kolom gambar, jangan menulis alamat file secara manual.</li>
+          <li>Format WebP, JPG, atau PNG; ukuran maksimal 3 MB untuk foto berita/galeri dan 2 MB untuk logo.</li>
+          <li>Foto tersimpan di repo sekolah (<code class="guide-code">assets/img/foto/</code>), tanpa CDN pihak ketiga.</li>
+          <li>Gunakan foto asli kegiatan sekolah dan pastikan sudah mendapat izin orang tua untuk foto siswa.</li>
+        </ul>
+      </div></article>
+      <article class="card"><div class="card__body">
+        <h3 style="font-size:1rem">Galeri foto &amp; video</h3>
+        <ul class="guide-list small muted">
+          <li>Pilih <strong>Jenis Media</strong>: <em>Foto</em> atau <em>Video YouTube</em>.</li>
+          <li>Untuk video, isi <strong>ID atau Tautan YouTube</strong>; kolom gambar wajib diisi sebagai gambar sampul (poster).</li>
+          <li>Untuk foto, kosongkan kolom video.</li>
+          <li>Kolom <strong>Keterangan / Kategori Kegiatan</strong> menjadi filter album di halaman Galeri (misalnya Ekstrakurikuler, Akademik, Sarana).</li>
+        </ul>
+      </div></article>
+      <article class="card"><div class="card__body">
+        <h3 style="font-size:1rem">Agenda &amp; ticker</h3>
+        <ul class="guide-list small muted">
+          <li>Agenda memakai tanggal mulai dan tanggal selesai. Status <strong>Akan datang</strong>, <strong>Berlangsung</strong>, dan <strong>Selesai</strong> dihitung otomatis dari tanggal hari ini.</li>
+          <li>Agenda yang sudah lewat tetap tersimpan dan dapat dilihat lewat filter <strong>Selesai</strong> di halaman Akademik.</li>
+          <li>Ticker beranda berisi satu baris pengumuman singkat per entri; perbarui bila ada informasi yang sudah lewat.</li>
+        </ul>
+      </div></article>
+      <article class="card"><div class="card__body">
+        <h3 style="font-size:1rem">Kontak, tautan, &amp; embed</h3>
+        <ul class="guide-list small muted">
+          <li>Nomor WhatsApp diisi angka saja dengan awalan <code class="guide-code">62</code> (contoh <code class="guide-code">6281254149295</code>).</li>
+          <li>Tautan SPMB <code class="guide-code">https://spmb.pontianak.go.id/</code> harus tetap ada; ubah hanya bila ada ketentuan baru dari dinas.</li>
+          <li>Menu <strong>Peta &amp; Kalender Tersemat</strong> menerima alamat URL, bukan kode HTML <code class="guide-code">&lt;iframe&gt;</code>. URL peta Google Maps diakhiri <code class="guide-code">&amp;output=embed</code>.</li>
+          <li>Peta dan kalender baru dimuat setelah pengunjung menekan tombol <em>Muat konten eksternal</em> demi menjaga privasi.</li>
+        </ul>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ATURAN PENTING ================= -->
+<section class="section" id="aturan">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head__copy">
+        <span class="eyebrow">Aturan Penting</span>
+        <h2>Lakukan &amp; jangan lakukan</h2>
+        <p>Beberapa aturan sederhana agar website tetap aman, rapi, dan tidak melanggar privasi warga sekolah.</p>
+      </div>
+    </div>
+    <div class="grid grid--2 reveal">
+      <article class="card card--soft"><div class="card__body">
+        <h3>Lakukan</h3>
+        <ul class="guide-list small muted">
+          <li>Periksa kembali ejaan, tanggal, dan foto sebelum menekan <strong>Save</strong>.</li>
+          <li>Gunakan foto asli sekolah berformat WebP agar situs tetap cepat dibuka.</li>
+          <li>Gunakan inisial atau nama pena untuk karya siswa di Mading Online.</li>
+          <li>Beri jeda 1–2 menit lalu muat ulang halaman untuk memastikan perubahan sudah tayang.</li>
+          <li>Koordinasikan perubahan besar (identitas, tautan resmi, peta, kalender) dengan operator teknis sekolah.</li>
+        </ul>
+      </div></article>
+      <article class="card"><div class="card__body">
+        <h3>Jangan lakukan</h3>
+        <ul class="guide-list small muted">
+          <li>Jangan mengunggah data pribadi siswa atau guru: NIK, NIP, nomor WhatsApp siswa, nilai per siswa, alamat rumah, atau daftar nama lengkap.</li>
+          <li>Jangan mengunggah foto siswa tanpa izin orang tua/wali.</li>
+          <li>Jangan menghapus atau mengganti tautan SPMB kecuali ada ketentuan resmi dari dinas.</li>
+          <li>Jangan menempelkan kode HTML, script, atau kunci rahasia di kolom teks.</li>
+          <li>Jangan membagikan akun GitHub atau kata sandi kepada pihak lain.</li>
+        </ul>
+      </div></article>
+    </div>
+    <p class="guide-note reveal"><strong>Mengapa penting:</strong> setiap perubahan otomatis diperiksa oleh CI <code class="guide-code">scripts/check-site.py</code> (tautan lokal, larangan permintaan eksternal saat halaman dibuka, dan teks terlarang). Jangan menambahkan permintaan gambar, font, atau script dari domain pihak ketiga saat halaman dibuka.</p>
+  </div>
+</section>
+
+<!-- ================= KENDALA UMUM ================= -->
+<section class="section section--abu" id="kendala">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head__copy">
+        <span class="eyebrow">Kendala Umum</span>
+        <h2>Bila ada yang tidak berjalan</h2>
+        <p>Coba langkah berikut sebelum menghubungi operator teknis sekolah.</p>
+      </div>
+    </div>
+    <div class="reveal" style="max-width:86ch">
+      <div class="acc">
+        <button class="acc__head" type="button" aria-expanded="false"><span>Sudah klik Save tetapi website belum berubah</span><span class="acc__sign">+</span></button>
+        <div class="acc__body" hidden><p>Tunggu sekitar 1–2 menit karena GitHub Pages perlu membangun ulang situs, lalu muat ulang dengan <strong>Ctrl+F5</strong> atau buka di jendela privat. Bila masih belum berubah, operator teknis dapat memeriksa tab <strong>Actions</strong> repositori untuk memastikan workflow <em>Validasi situs</em> dan <em>pages build and deployment</em> selesai sukses. Jika validasi gagal, periksa entri yang baru diubah lalu simpan ulang.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc__head" type="button" aria-expanded="false"><span>Gambar tidak tampil atau rusak</span><span class="acc__sign">+</span></button>
+        <div class="acc__body" hidden><p>Unggah ulang gambar melalui kolom gambar (jangan mengetik alamat file manual). Pastikan format WebP, JPG, atau PNG dengan ukuran maksimal 3 MB (logo maksimal 2 MB). Pages CMS menamai ulang berkas secara aman, lalu tunggu proses tayang selesai dan muat ulang halaman.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc__head" type="button" aria-expanded="false"><span>Agenda tidak muncul di filter “Akan datang”</span><span class="acc__sign">+</span></button>
+        <div class="acc__body" hidden><p>Status agenda dihitung otomatis dari tanggal mulai dan tanggal selesai dibandingkan dengan tanggal hari ini. Kegiatan yang tanggal selesainya sudah lewat akan masuk ke filter <strong>Selesai</strong>. Periksa kembali tanggal di menu <strong>Agenda Sekolah</strong>; bila baru dimulai besok atau lusa, pastikan tanggalnya sudah benar.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc__head" type="button" aria-expanded="false"><span>Teks berjalan (ticker) tidak berubah</span><span class="acc__sign">+</span></button>
+        <div class="acc__body" hidden><p>Pastikan menu <strong>Pengumuman Berjalan (Ticker)</strong> memiliki entri dengan teks yang tidak kosong. Bila semua entri dihapus, situs akan memakai teks cadangan offline dari kode. Tambahkan entri baru lalu klik <strong>Save</strong>, tunggu 1–2 menit, dan muat ulang beranda.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc__head" type="button" aria-expanded="false"><span>Peta atau kalender tidak muncul</span><span class="acc__sign">+</span></button>
+        <div class="acc__body" hidden><p>Menu <strong>Peta &amp; Kalender Tersemat</strong> hanya menerima alamat URL, bukan kode HTML. Untuk peta, gunakan URL Google Maps yang diakhiri <code class="guide-code">&amp;output=embed</code>. Peta dan kalender sengaja tidak dimuat otomatis: pengunjung perlu menekan tombol <em>Muat konten eksternal</em> terlebih dahulu agar privasi tetap terjaga.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc__head" type="button" aria-expanded="false"><span>Salah simpan dan ingin membatalkan perubahan</span><span class="acc__sign">+</span></button>
+        <div class="acc__body" hidden><p>Segera perbaiki isian lalu klik <strong>Save</strong> kembali. Setiap penyimpanan di Pages CMS tercatat sebagai commit di GitHub, sehingga operator teknis dapat mengembalikan versi sebelumnya melalui riwayat commit bila diperlukan.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc__head" type="button" aria-expanded="false"><span>Tidak bisa masuk ke Pages CMS</span><span class="acc__sign">+</span></button>
+        <div class="acc__body" hidden><p>Pastikan Anda membuka <a href="https://app.pagescms.org" target="_blank" rel="noopener">app.pagescms.org</a> dan memilih repositori sekolah. Akun GitHub Anda harus sudah diundang sebagai kolaborator oleh pemilik repositori. Jangan membagikan kata sandi atau token kepada siapa pun.</p></div>
+      </div>
+      <div class="acc">
+        <button class="acc__head" type="button" aria-expanded="false"><span>Halaman panduan ini muncul di Google?</span><span class="acc__sign">+</span></button>
+        <div class="acc__body" hidden><p>Tidak. Halaman panduan ini memakai penanda <code class="guide-code">noindex</code> dan tidak dimasukkan ke <code class="guide-code">sitemap.xml</code>, sehingga ditujukan hanya sebagai pedoman internal staf sekolah.</p></div>
+      </div>
+    </div>
+
+    <p class="small muted reveal" style="margin-top:22px">Terakhir diperbarui: 20 Desember 2026 • Panduan internal staf SD Negeri 22 Pontianak Barat (tidak diindeks mesin pencari).</p>
+  </div>
+</section>
+
+</main>
+
+<div data-site-footer></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

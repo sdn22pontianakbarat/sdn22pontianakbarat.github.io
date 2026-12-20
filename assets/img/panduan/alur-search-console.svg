@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260" role="img" aria-labelledby="judul alur-gsc">
+  <title id="judul">Alur tiga langkah Google Search Console</title>
+  <desc id="alur-gsc">Langkah 1 kirim sitemap.xml di menu Sitemaps, langkah 2 minta pengindeksan halaman utama lewat URL Inspection, langkah 3 Google merayapi sembilan halaman dan menampilkannya di hasil pencarian.</desc>
+  <defs>
+    <marker id="panah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#c1121f"/>
+    </marker>
+    <style>
+      .t { font-family: "Segoe UI", Arial, sans-serif; }
+      .judul { font-size: 18px; font-weight: 700; fill: #15171c; }
+      .sub { font-size: 13px; fill: #565c66; }
+      .isi { font-size: 13.5px; fill: #15171c; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .nomor { font-size: 18px; font-weight: 800; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect x="8" y="18" width="280" height="224" rx="18" fill="#ffffff" stroke="#e8eaee" stroke-width="1.5"/>
+  <circle cx="42" cy="54" r="18" fill="#c1121f"/>
+  <text x="42" y="60" text-anchor="middle" class="t nomor">1</text>
+  <text x="70" y="51" class="t judul">Kirim Sitemap</text>
+  <text x="70" y="72" class="t sub">Menu Indexing → Sitemaps</text>
+  <rect x="28" y="92" width="240" height="42" rx="9" fill="#fff1f2" stroke="#f6d7da"/>
+  <text x="42" y="119" class="t mono" font-size="16" fill="#8b0f1a">sitemap.xml</text>
+  <text x="28" y="164" class="t isi">Klik <tspan font-weight="700">Submit</tspan> — cukup sekali.</text>
+  <text x="28" y="188" class="t sub">Google membaca daftar 9 halaman</text>
+  <text x="28" y="206" class="t sub">dari sitemap tersebut.</text>
+
+  <line x1="292" y1="130" x2="322" y2="130" stroke="#c1121f" stroke-width="2.5" marker-end="url(#panah)"/>
+
+  <rect x="330" y="18" width="280" height="224" rx="18" fill="#ffffff" stroke="#e8eaee" stroke-width="1.5"/>
+  <circle cx="364" cy="54" r="18" fill="#c1121f"/>
+  <text x="364" y="60" text-anchor="middle" class="t nomor">2</text>
+  <text x="392" y="51" class="t judul">Minta Pengindeksan</text>
+  <text x="392" y="72" class="t sub">URL Inspection (Telusuri URL)</text>
+  <rect x="350" y="92" width="240" height="42" rx="9" fill="#fff1f2" stroke="#f6d7da"/>
+  <text x="364" y="118" class="t mono" font-size="11.5" fill="#8b0f1a">sdn22pontianakbarat.github.io/</text>
+  <text x="350" y="164" class="t isi">Klik <tspan font-weight="700">Request Indexing</tspan></text>
+  <text x="350" y="188" class="t sub">Untuk halaman utama (beranda).</text>
+  <text x="350" y="206" class="t sub">Halaman lain menyusul otomatis.</text>
+
+  <line x1="614" y1="130" x2="644" y2="130" stroke="#c1121f" stroke-width="2.5" marker-end="url(#panah)"/>
+
+  <rect x="652" y="18" width="300" height="224" rx="18" fill="#ffffff" stroke="#b7e4d0" stroke-width="1.5"/>
+  <circle cx="686" cy="54" r="18" fill="#0f7a55"/>
+  <text x="686" y="60" text-anchor="middle" class="t nomor">3</text>
+  <text x="714" y="51" class="t judul">Google Merayapi</text>
+  <text x="714" y="72" class="t sub">Sitemap berisi 9 halaman</text>
+  <rect x="672" y="92" width="260" height="42" rx="9" fill="#e2f6ee" stroke="#b7e4d0"/>
+  <circle cx="692" cy="113" r="8" fill="#0f7a55"/>
+  <path d="m688 113 3 3 5-6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="708" y="118" class="t" font-size="13.5" font-weight="700" fill="#0f7a55">Tampil di hasil pencarian</text>
+  <text x="672" y="164" class="t isi">Proses memerlukan waktu</text>
+  <text x="672" y="184" class="t isi">beberapa hari hingga minggu.</text>
+  <text x="672" y="206" class="t sub">Tidak perlu klik berulang setiap hari.</text>
+</svg>

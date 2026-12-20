@@ -578,6 +578,28 @@ tfoot td:first-child { color: var(--merah-tua); }
 .acc__body[hidden] { display: none; }
 .acc__body p:last-child { margin-bottom: 0; }
 
+/* ---------- Panduan ---------- */
+.guide-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.guide-toc a { display: inline-flex; align-items: center; padding: 7px 13px; border-radius: 999px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .28); color: #fff; font-size: .78rem; font-weight: 700; }
+.guide-toc a:hover { background: #fff; color: var(--merah-tua); }
+.guide-figure { margin: 20px 0 8px; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-s); overflow-x: auto; }
+.guide-figure img { display: block; width: 100%; min-width: 680px; height: auto; border-radius: 10px; }
+.guide-figure figcaption { font-size: .78rem; color: var(--ink-2); padding: 9px 4px 2px; line-height: 1.5; }
+.guide-steps { list-style: none; counter-reset: gstep; display: grid; gap: 10px; margin: 16px 0 0; padding: 0; }
+.guide-steps li { counter-increment: gstep; position: relative; padding: 13px 15px 13px 54px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-s); font-size: .9rem; }
+.guide-steps li::before { content: counter(gstep); position: absolute; left: 15px; top: 13px; width: 27px; height: 27px; border-radius: 50%; background: var(--merah); color: #fff; font-size: .8rem; font-weight: 800; display: grid; place-items: center; }
+.guide-steps li strong { color: var(--ink); }
+.guide-note { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-s); background: var(--krem); border: 1px solid #f7e3e5; font-size: .86rem; color: var(--ink-2); }
+.guide-note strong { color: var(--merah-tua); }
+.guide-code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .84em; background: var(--abu); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+.guide-check { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.guide-check .card h3 { font-size: .98rem; }
+.guide-check .card p { font-size: .84rem; color: var(--ink-2); margin: 6px 0 0; }
+.guide-subhead { margin: 34px 0 12px; font-size: 1.25rem; }
+.guide-list { margin: 10px 0 0; padding-left: 20px; }
+.guide-list li + li { margin-top: 6px; }
+@media (max-width: 900px) { .guide-check { grid-template-columns: 1fr; } }
+
 /* ---------- Embed ---------- */
 .embed { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--abu); box-shadow: var(--shadow-s); }
 .embed__inner { position: relative; width: 100%; min-height: 420px; }

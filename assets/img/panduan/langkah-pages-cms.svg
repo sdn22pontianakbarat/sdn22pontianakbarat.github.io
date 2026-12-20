@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="judul cms-desc">
+  <title id="judul">Ilustrasi menyunting konten di Pages CMS</title>
+  <desc id="cms-desc">Mockup antarmuka Pages CMS. Pilih menu konten di sidebar kiri, klik Add entry atau buka entri, ubah isian formulir, lalu tekan Save. Setiap Save menjadi commit otomatis ke GitHub dan website diperbarui sekitar satu hingga dua menit.</desc>
+  <defs>
+    <style>
+      .t { font-family: "Segoe UI", Arial, sans-serif; }
+      .h1 { font-size: 20px; font-weight: 800; fill: #15171c; }
+      .brand { font-size: 16px; font-weight: 800; fill: #15171c; }
+      .nav { font-size: 13px; fill: #565c66; }
+      .navon { font-size: 13px; font-weight: 700; fill: #8b0f1a; }
+      .small { font-size: 12.5px; fill: #565c66; }
+      .lbl { font-size: 11.5px; font-weight: 700; fill: #565c66; }
+      .callout { font-size: 14px; font-weight: 800; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect x="8" y="8" width="944" height="544" rx="16" fill="#ffffff" stroke="#dfe2e8" stroke-width="1.5"/>
+  <path d="M24 8h912a16 16 0 0 1 16 16v26H8V24A16 16 0 0 1 24 8Z" fill="#f3f4f7"/>
+  <line x1="8" y1="50" x2="952" y2="50" stroke="#e2e5eb"/>
+  <circle cx="30" cy="29" r="5" fill="#e05d5d"/>
+  <circle cx="48" cy="29" r="5" fill="#e6b450"/>
+  <circle cx="66" cy="29" r="5" fill="#4bb27a"/>
+  <rect x="96" y="17" width="360" height="25" rx="12.5" fill="#ffffff" stroke="#e1e4ea"/>
+  <text x="110" y="34" class="t" font-size="12" fill="#565c66">app.pagescms.org</text>
+
+  <!-- Sidebar -->
+  <path d="M24 50h222v494a8 8 0 0 1-8 8H24a16 16 0 0 1-16-16V50Z" fill="#f8f9fb"/>
+  <line x1="246" y1="50" x2="246" y2="552" stroke="#e8eaee"/>
+  <text x="30" y="86" class="t brand">Pages CMS</text>
+  <rect x="132" y="70" width="96" height="22" rx="11" fill="#fff1f2"/>
+  <text x="180" y="85" text-anchor="middle" class="t" font-size="10.5" font-weight="700" fill="#8b0f1a">SDN 22 Pontianak</text>
+
+  <rect x="18" y="112" width="220" height="38" rx="9" fill="#fff1f2"/>
+  <rect x="18" y="120" width="4" height="22" rx="2" fill="#c1121f"/>
+  <text x="36" y="137" class="t navon">Berita &amp; Pengumuman</text>
+  <circle cx="218" cy="131" r="12.5" fill="#c1121f"/>
+  <text x="218" y="136" text-anchor="middle" class="t callout">1</text>
+
+  <text x="36" y="176" class="t nav">Pengumuman Berjalan (Ticker)</text>
+  <text x="36" y="206" class="t nav">Agenda Sekolah</text>
+  <text x="36" y="236" class="t nav">FAQ</text>
+  <text x="36" y="266" class="t nav">Prestasi Sekolah</text>
+  <text x="36" y="296" class="t nav">Galeri Foto &amp; Video</text>
+  <text x="36" y="326" class="t nav">Identitas Sekolah</text>
+  <text x="36" y="356" class="t nav">Tautan Resmi &amp; Media Sosial</text>
+  <text x="36" y="398" class="t" font-size="12" font-style="italic" fill="#8a8f98">… dan 14 menu konten lainnya</text>
+
+  <!-- Main header -->
+  <text x="274" y="88" class="t h1">Berita &amp; Pengumuman</text>
+  <text x="274" y="110" class="t small">Daftar artikel • 11 entri</text>
+  <rect x="734" y="66" width="158" height="40" rx="9" fill="#c1121f"/>
+  <text x="813" y="91" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#ffffff">+ Add entry</text>
+  <circle cx="908" cy="64" r="13" fill="#c1121f"/>
+  <text x="908" y="69" text-anchor="middle" class="t callout">2</text>
+
+  <!-- Form card -->
+  <rect x="274" y="134" width="620" height="356" rx="12" fill="#ffffff" stroke="#e2e5eb"/>
+
+  <text x="294" y="166" class="t lbl">Judul</text>
+  <rect x="294" y="176" width="580" height="36" rx="8" fill="#ffffff" stroke="#d9dce3"/>
+  <text x="308" y="200" class="t" font-size="13.5" fill="#15171c">Gerakan Literasi Pagi Menghidupkan Budaya Baca</text>
+
+  <text x="294" y="240" class="t lbl">Kategori</text>
+  <rect x="294" y="250" width="280" height="36" rx="8" fill="#ffffff" stroke="#d9dce3"/>
+  <text x="308" y="274" class="t" font-size="13.5" fill="#15171c">Kegiatan Siswa</text>
+  <text x="594" y="240" class="t lbl">Tanggal</text>
+  <rect x="594" y="250" width="280" height="36" rx="8" fill="#ffffff" stroke="#d9dce3"/>
+  <text x="608" y="274" class="t" font-size="13.5" fill="#15171c">20/11/2026</text>
+
+  <text x="294" y="314" class="t lbl">Ringkasan</text>
+  <rect x="294" y="324" width="580" height="62" rx="8" fill="#ffffff" stroke="#d9dce3"/>
+  <text x="308" y="348" class="t" font-size="12.5" fill="#565c66">Pembiasaan membaca 15 menit sebelum pembelajaran diisi</text>
+  <text x="308" y="368" class="t" font-size="12.5" fill="#565c66">dengan diskusi singkat dan pencatatan karya bacaan siswa.</text>
+
+  <text x="294" y="414" class="t lbl">Foto Utama</text>
+  <rect x="294" y="424" width="78" height="48" rx="8" fill="#f5f6f8" stroke="#d9dce3"/>
+  <text x="333" y="453" text-anchor="middle" class="t" font-size="10" fill="#8a8f98">gambar</text>
+  <text x="388" y="444" class="t" font-size="12.5" fill="#565c66">Unggah / ganti gambar</text>
+  <text x="388" y="462" class="t" font-size="11.5" fill="#8a8f98">WebP/JPG/PNG, maksimal 3 MB</text>
+
+  <text x="706" y="471" text-anchor="end" class="t" font-size="12.5" fill="#565c66">Cancel</text>
+  <rect x="722" y="446" width="132" height="38" rx="9" fill="#c1121f"/>
+  <text x="788" y="471" text-anchor="middle" class="t" font-size="13.5" font-weight="800" fill="#ffffff">Save</text>
+  <circle cx="900" cy="440" r="13" fill="#ffffff" stroke="#c1121f" stroke-width="2"/>
+  <text x="900" y="445" text-anchor="middle" class="t" font-size="14" font-weight="800" fill="#c1121f">3</text>
+
+  <text x="274" y="528" class="t small">Setiap <tspan font-weight="700" fill="#15171c">Save</tspan> = 1 commit otomatis ke GitHub → website diperbarui ±1–2 menit.</text>
+</svg>
