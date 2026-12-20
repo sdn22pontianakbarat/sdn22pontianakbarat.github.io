@@ -76,11 +76,28 @@ def check_local_refs(page: Path, text: str) -> None:
                 errors.append(f"{rel(page)}: rujukan tidak ditemukan -> {url}")
 
 
+# rel yang tidak memuat resource saat halaman dibuka (hanya metadata/SEO).
+LINK_META_RELS = {"canonical", "alternate", "author", "license", "me"}
+
+
 def check_external_loads(page: Path, text: str) -> None:
+    # <link> hanya dianggap pemuatan resource bila rel-nya bukan metadata SEO.
+    for m in re.finditer(r"<link\b([^>]*)>", text, re.I):
+        attrs = m.group(1)
+        rel_m = re.search(r"\brel\s*=\s*\"([^\"]+)\"", attrs, re.I)
+        href_m = re.search(r"\bhref\s*=\s*\"([^\"]+)\"", attrs, re.I)
+        if not href_m:
+            continue
+        rels = set((rel_m.group(1) if rel_m else "").lower().split())
+        if rels and rels <= LINK_META_RELS:
+            continue
+        url = href_m.group(1).strip()
+        if url.startswith(("http://", "https://", "//")):
+            errors.append(f"{rel(page)}: link dimuat dari domain eksternal -> {url}")
+
     patterns = {
         "img": r"<img\b[^>]*\bsrc\s*=\s*\"([^\"]+)\"",
         "script": r"<script\b[^>]*\bsrc\s*=\s*\"([^\"]+)\"",
-        "link": r"<link\b[^>]*\bhref\s*=\s*\"([^\"]+)\"",
     }
     for kind, pattern in patterns.items():
         for m in re.finditer(pattern, text, re.I):

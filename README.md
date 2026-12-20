@@ -44,6 +44,7 @@ Tidak perlu build tool, framework, atau database. Cukup unggah ke GitHub Pages.
 ├─ live-tv.html
 ├─ robots.txt
 ├─ sitemap.xml
+├─ .pages.yml                Konfigurasi Pages CMS (editor berita)
 ├─ .nojekyll                  Wajib untuk GitHub Pages
 ├─ README.md
 ├─ SECURITY.md
@@ -51,11 +52,13 @@ Tidak perlu build tool, framework, atau database. Cukup unggah ke GitHub Pages.
    ├─ css/style.css           Seluruh tampilan, responsif, dan gaya cetak
    ├─ css/fonts.css           @font-face font lokal
    ├─ fonts/*.woff2           Font Plus Jakarta Sans (self-host)
-   ├─ js/data.js              SEMUA DATA & KONFIGURASI (edit di sini)
+   ├─ data/berita.json        SUMBER UTAMA berita & pengumuman (Pages CMS)
+   ├─ js/data.js              Konfigurasi situs + cadangan berita
    ├─ js/app.js               Header/footer, renderer, dan interaksi
    └─ img/
       ├─ foto/*.webp          Foto dokumentasi sekolah
       ├─ logo.webp            Logo sekolah
+      ├─ og-cover.jpg         Gambar pratinjau media sosial (1200x630)
       └─ *.svg                Ilustrasi bawaan
 ```
 
@@ -90,7 +93,32 @@ Semua konten ada di `assets/js/data.js`.
 | `PRESTASI`, `EKSKUL`, `PROGRAM`, `SARANA`, `MITRA`, `KOMITE`, `AGENDA` | Konten halaman akademik & profil |
 | `FAQ`, `UNDUHAN`, `TAUTAN`, `MADING`, `TICKER` | Konten halaman informasi & ticker beranda |
 
-### Menambah berita
+### Menambah berita (lewat Pages CMS — tanpa menyentuh kode)
+
+Data berita & pengumuman utama ada di **`assets/data/berita.json`** dan dapat
+disunting lewat formulir web gratis [Pages CMS](https://app.pagescms.org)
+(konfigurasi: `.pages.yml`).
+
+1. Buka <https://app.pagescms.org> → **Sign in with GitHub** → pilih repositori
+   `sdn22pontianakbarat/sdn22pontianakbarat.github.io`, branch `main`.
+2. Pilih menu **Berita & Pengumuman** di sidebar.
+3. Klik **Add entry** untuk berita baru, atau pilih berita yang ada untuk
+   menyunting. Isi judul, kategori, tanggal, penulis, ringkasan, paragraf isi,
+   dan tag.
+4. Pada kolom **Foto Utama**, unggah foto (WebP/JPG/PNG, maks. 3 MB). Foto
+   otomatis disimpan ke `assets/img/foto/` di repo.
+5. Klik **Save** — Pages CMS membuat 1 commit ke branch `main`, lalu GitHub
+   Pages otomatis memperbarui situs dalam 1–2 menit.
+
+Catatan:
+- Staf yang membantu menyunting perlu akun GitHub dan ditambahkan sebagai
+  collaborator repo (GitHub → **Settings → Collaborators → Add people**).
+- Jangan mengubah `slug` berita yang sudah terbit agar tautan lama tidak rusak.
+- Tanpa Pages CMS, berkas `assets/data/berita.json` juga bisa disunting
+  langsung di GitHub. Daftar `BERITA` di `assets/js/data.js` hanyalah cadangan
+  agar halaman tetap tampil saat dibuka tanpa server (`file://`).
+
+### Menambah berita secara manual (cadangan)
 
 Simpan foto ke `assets/img/foto/` (format WebP disarankan), lalu isi `gambar`
 dengan path lokal. Semua gambar disajikan dari server sendiri agar tidak ada
@@ -166,6 +194,15 @@ foto, NIP, atau data pribadi personil.
   `privacy.html`.
 - **Tanpa akun, tanpa analitik iklan.** Statistik kunjungan dihitung per
   perangkat menggunakan `localStorage` dan bukan analitik lintas pengunjung.
+- **Analitik opsional (nonaktif secara bawaan).** Isi
+  `SITE_CONFIG.analitik.goatcounter` di `assets/js/data.js` dengan URL hitungan
+  [GoatCounter](https://www.goatcounter.com) (gratis untuk non-komersial, tanpa
+  kuki) bila ingin statistik lintas pengunjung. Saat aktif, skrip dimuat dari
+  `gc.zgo.at` dan menghormati sinyal *Do Not Track*; perbarui `privacy.html`
+  bila fitur ini diaktifkan.
+- **SEO teknis.** Setiap halaman memuat `canonical`, Open Graph, Twitter Card,
+  dan `sitemap.xml`; beranda memuat data terstruktur `School` (JSON-LD) dan
+  halaman detail berita memuat `NewsArticle`.
 
 ---
 

@@ -812,6 +812,36 @@ function renderNewsPage() {
       return;
     }
     document.title = `${item.judul} — ${SITE_CONFIG.sekolah.namaPendek}`;
+    /* Perbarui meta & data terstruktur untuk halaman detail artikel */
+    const artikelUrl = `${location.origin}${location.pathname}?slug=${encodeURIComponent(item.slug)}`;
+    const absolut = (src) => new URL(String(src || "").replace(/^\//, ""), location.origin + "/").href;
+    const gambarAbs = absolut(newsImage(item.gambar));
+    const logoAbs = absolut(SITE_CONFIG.sekolah.logo);
+    const setMeta = (sel, attr, val) => { const el = document.head.querySelector(sel); if (el) el.setAttribute(attr, val); };
+    setMeta('meta[name="description"]', "content", item.ringkas);
+    setMeta('meta[property="og:type"]', "content", "article");
+    setMeta('meta[property="og:title"]', "content", item.judul);
+    setMeta('meta[property="og:description"]', "content", item.ringkas);
+    setMeta('meta[property="og:url"]', "content", artikelUrl);
+    setMeta('meta[property="og:image"]', "content", gambarAbs);
+    setMeta('meta[name="twitter:title"]', "content", item.judul);
+    setMeta('meta[name="twitter:description"]', "content", item.ringkas);
+    setMeta('meta[name="twitter:image"]', "content", gambarAbs);
+    setMeta('link[rel="canonical"]', "href", artikelUrl);
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      headline: item.judul,
+      description: item.ringkas,
+      datePublished: item.tanggal,
+      author: { "@type": "Person", name: item.penulis },
+      image: [gambarAbs],
+      publisher: { "@type": "School", name: SITE_CONFIG.sekolah.nama, logo: { "@type": "ImageObject", url: logoAbs } },
+      mainEntityOfPage: artikelUrl,
+    });
+    document.head.appendChild(ld);
     const related = BERITA.filter((b) => b.slug !== item.slug).slice(0, 3);
     detailHost.innerHTML = `<article class="article">
       <div class="article__head">
@@ -1284,39 +1314,69 @@ function initImageFallback() {
   }, true);
 }
 
-/* ---------- Jalankan ---------- */
-mountLayout();
-applyConfig();
-renderTicker();
-renderSpotlight();
-renderNewsLead();
-renderNewsCarousel();
-renderNewsPage();
-renderAchievements();
-renderProgram();
-renderEkskul();
-renderSarana();
-renderMitra();
-renderKomite();
-renderAgenda();
-renderFAQ();
-renderPengumuman();
-renderUnduhan();
-renderTautan();
-renderMading();
-renderMedia();
-renderRekap();
-renderVisitorStats();
+/* ---------- Analitik opsional (GoatCounter, tanpa kuki) ---------- */
+function initAnalytics() {
+  const url = cfgGet("analitik.goatcounter");
+  if (!url || !/^https:\/\/[\w.-]+\.goatcounter\.com\/count$/.test(url)) return;
+  if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+  const s = document.createElement("script");
+  s.async = true;
+  s.dataset.goatcounter = url;
+  s.src = "https://gc.zgo.at/count.js";
+  document.head.appendChild(s);
+}
 
-initEmbeds();
-initNav();
-initScrollFx();
-initCounters();
-initTabs();
-initAcc();
-initLightbox();
-initCarousel();
-initForms();
-initCopy();
-initImageFallback();
-window.addEventListener("resize", fitCalendar);
+/* ---------- Muat berita dari sumber utama (JSON) ---------- */
+async function muatBerita() {
+  try {
+    const res = await fetch("assets/data/berita.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (Array.isArray(data) && data.length) BERITA = data;
+  } catch (e) {
+    console.warn("Gagal memuat assets/data/berita.json, memakai data cadangan:", e);
+  }
+}
+
+/* ---------- Jalankan ---------- */
+async function mulai() {
+  await muatBerita();
+  mountLayout();
+  applyConfig();
+  renderTicker();
+  renderSpotlight();
+  renderNewsLead();
+  renderNewsCarousel();
+  renderNewsPage();
+  renderAchievements();
+  renderProgram();
+  renderEkskul();
+  renderSarana();
+  renderMitra();
+  renderKomite();
+  renderAgenda();
+  renderFAQ();
+  renderPengumuman();
+  renderUnduhan();
+  renderTautan();
+  renderMading();
+  renderMedia();
+  renderRekap();
+  renderVisitorStats();
+
+  initEmbeds();
+  initNav();
+  initScrollFx();
+  initCounters();
+  initTabs();
+  initAcc();
+  initLightbox();
+  initCarousel();
+  initForms();
+  initCopy();
+  initImageFallback();
+  initAnalytics();
+  window.addEventListener("resize", fitCalendar);
+}
+
+mulai();

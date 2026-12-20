@@ -1,0 +1,86 @@
+# =========================================================
+# KONFIGURASI PAGES CMS (https://app.pagescms.org)
+# ---------------------------------------------------------
+# Dipakai guru/staf TU untuk menambah & menyunting berita/pengumuman
+# lewat formulir web. Setiap simpan = 1 commit ke branch main ->
+# GitHub Pages otomatis memperbarui situs.
+# =========================================================
+
+media:
+  - name: foto
+    label: Foto Berita
+    input: assets/img/foto
+    output: /assets/img/foto
+    categories: [image]
+    extensions: [webp, jpg, jpeg, png]
+    rename: safe
+    maxsize: 3MB
+
+content:
+  - name: berita
+    label: Berita & Pengumuman
+    type: file
+    path: assets/data/berita.json
+    list: true
+    fields:
+      - name: slug
+        label: Slug URL
+        type: string
+        required: true
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Gunakan huruf kecil, angka, dan tanda hubung. Contoh: gerakan-literasi-pagi"
+        description: "Alamat unik artikel, tampil di `berita.html?slug=...`. Jangan samakan dengan artikel lain."
+      - name: judul
+        label: Judul
+        type: string
+        required: true
+      - name: kategori
+        label: Kategori
+        type: select
+        required: true
+        options:
+          values:
+            - Berita Sekolah
+            - Kegiatan Siswa
+            - Akademik
+            - Pengumuman
+            - Ekstrakurikuler
+            - Keagamaan
+            - Layanan Sekolah
+        description: "Kategori **Pengumuman** otomatis muncul di ticker beranda dan halaman Informasi."
+      - name: tanggal
+        label: Tanggal
+        type: date
+        required: true
+      - name: penulis
+        label: Penulis
+        type: string
+        required: true
+      - name: gambar
+        label: Foto Utama
+        type: image
+        required: true
+        options:
+          media: foto
+        description: "Unggah foto berformat WebP/JPG/PNG (maks. 3 MB). Foto tersimpan di repo, tanpa CDN pihak ketiga."
+      - name: gambarUtuh
+        label: Tampilkan foto utuh (tanpa dipotong)
+        type: boolean
+        default: false
+      - name: ringkas
+        label: Ringkasan
+        type: text
+        required: true
+        description: "Satu paragraf singkat untuk kartu berita dan meta deskripsi."
+      - name: isi
+        label: Isi Berita
+        type: text
+        list:
+          min: 1
+        required: true
+        description: "Satu kotak = satu paragraf. Tambah kotak untuk paragraf baru."
+      - name: tags
+        label: Tag
+        type: string
+        list: true

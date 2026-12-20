@@ -130,6 +130,14 @@ const SITE_CONFIG = {
     kip: "https://kip.kemendikdasmen.go.id/",
   },
 
+  /* Analitik opsional & ramah privasi (tanpa kuki).
+     Biarkan kosong untuk menonaktifkan. Isi dengan URL count GoatCounter,
+     contoh: "https://sdn22.goatcounter.com/count".
+     Jika diisi, perbarui juga penjelasan di privacy.html. */
+  analitik: {
+    goatcounter: "",
+  },
+
   media: [
     { jenis: "video", src: "evGm9PC0E18", poster: "assets/img/foto/literasi.webp", judul: "Menyambut Isra Mi'raj", ket: "Kegiatan keagamaan" },
     { jenis: "video", src: "u_TewnKguAw", poster: "assets/img/foto/pramuka.webp", judul: "Persari Pramuka", ket: "Ekstrakurikuler" },
@@ -151,8 +159,12 @@ const SITE_CONFIG = {
 
 /* =========================================================
    BERITA
+   ---------------------------------------------------------
+   SUMBER UTAMA: assets/data/berita.json (dapat diedit lewat Pages CMS
+   atau langsung di GitHub). Daftar di bawah ini hanya cadangan agar
+   halaman tetap tampil saat dibuka tanpa server (file://).
    ========================================================= */
-const BERITA = [
+let BERITA = [
   {
     slug: "gerakan-literasi-pagi",
     judul: "Gerakan Literasi Pagi Menghidupkan Budaya Baca",
