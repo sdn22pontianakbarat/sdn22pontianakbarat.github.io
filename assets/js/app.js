@@ -34,6 +34,10 @@ function monthShort(iso) {
   const d = toDate(iso);
   return d ? BULAN_S[d.getMonth()] : "";
 }
+function localISO(d = new Date()) {
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
 function readingTime(item) {
   const words = (item.isi || []).join(" ").split(/\s+/).length + String(item.ringkas || "").split(/\s+/).length;
   return Math.max(2, Math.round(words / 180));
@@ -622,9 +626,45 @@ function renderAchievements() {
   host.innerHTML = `<div class="tabs" role="tablist">
       ${groups.map((g, i) => `<button class="tab${i === 0 ? " is-active" : ""}" type="button" data-tab="ach-${g.id}" role="tab" aria-selected="${i === 0}">${g.label}</button>`).join("")}
     </div>
+    <div class="toolbar toolbar--compact">
+      <label class="searchbox">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="Cari prestasi, nama, atau tingkat…" data-ach-search aria-label="Cari prestasi" />
+      </label>
+      <span class="result-count" data-ach-count></span>
+    </div>
     ${groups.map((g, i) => `<div class="tab-panel" data-panel="ach-${g.id}"${i === 0 ? "" : " hidden"}>
-      <div class="grid grid--3">${PRESTASI.filter((a) => a.kategori === g.id).map(achievementCard).join("")}</div>
+      <div class="grid grid--3" data-ach-grid="${g.id}"></div>
     </div>`).join("")}`;
+  const search = $("[data-ach-search]", host);
+  const count = $("[data-ach-count]", host);
+  let active = groups[0].id;
+  let q = "";
+  const draw = () => {
+    let activeCount = 0;
+    groups.forEach((g) => {
+      const grid = $(`[data-ach-grid="${g.id}"]`, host);
+      if (!grid) return;
+      const list = PRESTASI.filter((a) => {
+        if (a.kategori !== g.id) return false;
+        if (!q) return true;
+        return `${a.judul} ${a.nama} ${a.tingkat} ${a.tahun} ${a.ket}`.toLowerCase().includes(q);
+      });
+      grid.innerHTML = list.length
+        ? list.map(achievementCard).join("")
+        : `<div class="empty" style="grid-column:1/-1">${icon("search", 28)}<h3>Prestasi tidak ditemukan</h3><p>Coba kata kunci lain.</p></div>`;
+      if (g.id === active) activeCount = list.length;
+    });
+    if (count) count.textContent = `${activeCount} prestasi`;
+  };
+  host.querySelectorAll(".tab[data-tab]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      active = tab.getAttribute("data-tab").replace(/^ach-/, "");
+      draw();
+    });
+  });
+  if (search) search.addEventListener("input", () => { q = search.value.trim().toLowerCase(); draw(); });
+  draw();
 }
 
 /* ---------- Program / ekskul / sarana / mitra / komite ---------- */
@@ -641,10 +681,8 @@ function renderProgram() {
   </article>`).join("");
 }
 
-function renderEkskul() {
-  const host = $("[data-ekskul]");
-  if (!host) return;
-  host.innerHTML = EKSKUL.map((e) => `<article class="ekskul-card ${e.video ? "ekskul-card--video-popup" : "ekskul-card--image-popup"}">
+function ekskulCard(e) {
+  return `<article class="ekskul-card ${e.video ? "ekskul-card--video-popup" : "ekskul-card--image-popup"}">
     <div class="ekskul-card__visual" tabindex="0" aria-label="Pratinjau gambar ${esc(e.nama)}">
       <div class="ekskul-card__media"><img src="${esc(e.gambar)}" alt="${esc(e.nama)}" loading="lazy" /><span class="chip chip--solid">${esc(e.kategori)}</span></div>
       <div class="ekskul-card__image-popup"><img src="${esc(e.gambar)}" alt="${esc(e.nama)}" loading="eager" /></div>
@@ -655,7 +693,10 @@ function renderEkskul() {
       <p>${esc(e.ket)}</p>
       <div class="ekskul-card__meta"><span>${icon("user", 14)} Guru Pembina</span><span>${icon("clock", 14)} ${esc(e.jadwal)}</span></div>
     </div>
-  </article>`).join("");
+  </article>`;
+}
+
+function bindEkskulVideos(host) {
   host.querySelectorAll(".ekskul-card--video-popup").forEach((card) => {
     const video = card.querySelector("video");
     const play = () => {
@@ -668,13 +709,15 @@ function renderEkskul() {
       video.pause();
       video.currentTime = 0;
     };
-    video.addEventListener("timeupdate", () => {
-      if (video.currentTime >= Number(video.dataset.duration)) {
-        video.pause();
-        video.currentTime = 0;
-      }
-    });
-    video.addEventListener("error", () => card.classList.add("ekskul-card--video-error"));
+    if (video) {
+      video.addEventListener("timeupdate", () => {
+        if (video.currentTime >= Number(video.dataset.duration)) {
+          video.pause();
+          video.currentTime = 0;
+        }
+      });
+      video.addEventListener("error", () => card.classList.add("ekskul-card--video-error"));
+    }
     card.addEventListener("pointerenter", play);
     card.addEventListener("pointerleave", pause);
     card.addEventListener("focusin", play);
@@ -682,6 +725,41 @@ function renderEkskul() {
       if (!card.contains(event.relatedTarget)) pause();
     });
   });
+}
+
+function renderEkskul() {
+  const host = $("[data-ekskul]");
+  if (!host) return;
+  const bar = $("[data-ekskul-filter]");
+  const count = $("[data-ekskul-count]");
+  if (!bar) {
+    host.innerHTML = EKSKUL.map(ekskulCard).join("");
+    bindEkskulVideos(host);
+    return;
+  }
+  const cats = ["Semua", ...Array.from(new Set(EKSKUL.map((e) => e.kategori).filter(Boolean)))];
+  let active = "Semua";
+  const draw = () => {
+    const list = EKSKUL.filter((e) => active === "Semua" || e.kategori === active);
+    host.innerHTML = list.length
+      ? list.map(ekskulCard).join("")
+      : `<div class="empty" style="grid-column:1/-1">${icon("users", 28)}<h3>Belum ada ekstrakurikuler</h3><p>Pilih kategori lain.</p></div>`;
+    bindEkskulVideos(host);
+    if (count) count.textContent = `${list.length} ekstrakurikuler`;
+    bar.querySelectorAll("[data-ekskul-cat]").forEach((b) => {
+      const on = b.getAttribute("data-ekskul-cat") === active;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  };
+  bar.innerHTML = cats.map((c) => `<button class="chip-btn${c === "Semua" ? " is-active" : ""}" type="button" data-ekskul-cat="${esc(c)}" aria-pressed="${c === "Semua"}">${esc(c)}</button>`).join("");
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ekskul-cat]");
+    if (!b) return;
+    active = b.getAttribute("data-ekskul-cat");
+    draw();
+  });
+  draw();
 }
 
 function renderSarana() {
@@ -741,16 +819,74 @@ function renderCatatanSarana() {
 function renderAgenda() {
   const host = $("[data-agenda]");
   if (!host) return;
-  const daftar = AGENDA.slice().sort((a, b) => String(a.mulai || "").localeCompare(String(b.mulai || "")));
-  host.innerHTML = daftar.map((a) => `<article class="agenda-item">
+  const chips = $("[data-agenda-filter]");
+  const count = $("[data-agenda-count]");
+  const today = localISO();
+  const enriched = AGENDA.map((a) => {
+    const akhir = a.selesai || a.mulai || "";
+    let status = "akan";
+    if (!akhir || akhir < today) status = "selesai";
+    else if (a.mulai && a.mulai <= today) status = "berlangsung";
+    return { ...a, _status: status };
+  });
+  const sortKey = (a) => `${a.mulai || ""}|${a.selesai || ""}`;
+  enriched.sort((a, b) => {
+    const aDone = a._status === "selesai" ? 1 : 0;
+    const bDone = b._status === "selesai" ? 1 : 0;
+    if (aDone !== bDone) return aDone - bDone;
+    return aDone ? sortKey(b).localeCompare(sortKey(a)) : sortKey(a).localeCompare(sortKey(b));
+  });
+
+  const statusBadge = (status) => {
+    if (status === "selesai") return `<span class="badge badge--abu">Selesai</span>`;
+    if (status === "berlangsung") return `<span class="badge badge--emas">Berlangsung</span>`;
+    return `<span class="badge badge--hijau">Akan datang</span>`;
+  };
+  const card = (a) => `<article class="agenda-item${a._status === "selesai" ? " is-selesai" : ""}">
     <div class="agenda-item__date"><strong>${dayNum(a.mulai)}</strong><span>${monthShort(a.mulai)}</span></div>
     <div class="agenda-item__body">
-      <span class="badge">${esc(a.tag)}</span>
+      <div class="agenda-item__tags"><span class="badge">${esc(a.tag)}</span>${statusBadge(a._status)}</div>
       <h3>${esc(a.judul)}</h3>
       <p>${esc(a.ket)}</p>
       <div class="agenda-item__meta"><span>${icon("calendar", 14)} ${fmtDateShort(a.mulai)}${a.selesai && a.selesai !== a.mulai ? ` – ${fmtDateShort(a.selesai)}` : ""}</span><span>${icon("pin", 14)} ${esc(a.lokasi)}</span></div>
     </div>
-  </article>`).join("");
+  </article>`;
+
+  let active = "semua";
+  const jumlah = (id) => {
+    if (id === "semua") return enriched.length;
+    if (id === "akan") return enriched.filter((a) => a._status !== "selesai").length;
+    return enriched.filter((a) => a._status === "selesai").length;
+  };
+  const draw = () => {
+    const list = enriched.filter((a) => {
+      if (active === "semua") return true;
+      if (active === "akan") return a._status !== "selesai";
+      return a._status === "selesai";
+    });
+    host.innerHTML = list.length
+      ? list.map(card).join("")
+      : `<div class="empty">${icon("calendar", 28)}<h3>Belum ada agenda</h3><p>Tidak ada kegiatan untuk status yang dipilih.</p></div>`;
+    if (count) count.textContent = `${list.length} agenda`;
+    if (chips) {
+      chips.querySelectorAll("[data-agenda-status]").forEach((b) => {
+        const on = b.getAttribute("data-agenda-status") === active;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+  };
+  if (chips) {
+    const opsi = [["semua", "Semua"], ["akan", "Akan datang"], ["selesai", "Selesai"]];
+    chips.innerHTML = opsi.map(([id, label]) => `<button class="chip-btn${id === "semua" ? " is-active" : ""}" type="button" data-agenda-status="${id}" aria-pressed="${id === "semua"}">${label} (${jumlah(id)})</button>`).join("");
+    chips.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-agenda-status]");
+      if (!b) return;
+      active = b.getAttribute("data-agenda-status");
+      draw();
+    });
+  }
+  draw();
 }
 
 function renderFAQ() {
@@ -765,21 +901,67 @@ function renderFAQ() {
 function renderUnduhan() {
   const host = $("[data-unduhan]");
   if (!host) return;
-  host.innerHTML = UNDUHAN.map((u) => `<a class="download" href="${esc(tautanUnduhan(u))}" target="_blank" rel="noopener">
+  const bar = $("[data-unduhan-filter]");
+  const search = $("[data-unduhan-search]");
+  const count = $("[data-unduhan-count]");
+  const cats = ["Semua", ...Array.from(new Set(UNDUHAN.map((u) => u.jenis).filter(Boolean)))];
+  let active = "Semua";
+  let q = "";
+  const card = (u) => `<a class="download" href="${esc(tautanUnduhan(u))}" target="_blank" rel="noopener">
     <span class="download__icon">${icon(u.ikon, 20)}</span>
     <span class="download__body"><strong>${esc(u.judul)}</strong><span>${esc(u.ket)}</span><em>${esc(u.jenis)} · ${esc(u.ukuran)}</em></span>
     <span class="download__go">${icon("download", 18)}</span>
-  </a>`).join("");
+  </a>`;
+  const draw = () => {
+    const list = UNDUHAN.filter((u) => {
+      if (active !== "Semua" && u.jenis !== active) return false;
+      if (!q) return true;
+      return `${u.judul} ${u.ket} ${u.jenis} ${u.ukuran}`.toLowerCase().includes(q);
+    });
+    host.innerHTML = list.length
+      ? list.map(card).join("")
+      : `<div class="empty" style="grid-column:1/-1">${icon("search", 28)}<h3>Layanan tidak ditemukan</h3><p>Coba kata kunci atau jenis lain.</p></div>`;
+    if (count) count.textContent = `${list.length} layanan`;
+    if (bar) {
+      bar.querySelectorAll("[data-unduhan-jenis]").forEach((b) => {
+        const on = b.getAttribute("data-unduhan-jenis") === active;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+  };
+  if (bar) {
+    bar.innerHTML = cats.map((c) => `<button class="chip-btn${c === "Semua" ? " is-active" : ""}" type="button" data-unduhan-jenis="${esc(c)}" aria-pressed="${c === "Semua"}">${esc(c)}</button>`).join("");
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-unduhan-jenis]");
+      if (!b) return;
+      active = b.getAttribute("data-unduhan-jenis");
+      draw();
+    });
+  }
+  if (search) search.addEventListener("input", () => { q = search.value.trim().toLowerCase(); draw(); });
+  draw();
 }
 
 function renderTautan() {
   const host = $("[data-tautan]");
   if (!host) return;
-  host.innerHTML = TAUTAN.map((t) => `<a class="quick" href="${esc(link(t.link))}" target="_blank" rel="noopener">
+  const search = $("[data-tautan-search]");
+  const count = $("[data-tautan-count]");
+  let q = "";
+  const draw = () => {
+    const list = TAUTAN.filter((t) => !q || `${t.nama} ${t.ket}`.toLowerCase().includes(q));
+    host.innerHTML = list.length
+      ? list.map((t) => `<a class="quick" href="${esc(link(t.link))}" target="_blank" rel="noopener">
     <span class="quick__icon">${icon(t.ikon, 20)}</span>
     <span class="quick__t">${esc(t.nama)}</span>
     <span class="quick__s">${esc(t.ket)}</span>
-  </a>`).join("");
+  </a>`).join("")
+      : `<div class="empty" style="grid-column:1/-1">${icon("search", 28)}<h3>Tautan tidak ditemukan</h3><p>Coba kata kunci lain.</p></div>`;
+    if (count) count.textContent = `${list.length} tautan`;
+  };
+  if (search) search.addEventListener("input", () => { q = search.value.trim().toLowerCase(); draw(); });
+  draw();
 }
 
 function renderPengumuman() {
@@ -824,6 +1006,41 @@ function mediaButton(item) {
   </button>`;
 }
 
+function initGaleriFilter(jenis, items, grid) {
+  if (!grid) return;
+  const bar = $(`[data-galeri-filter="${jenis}"]`);
+  const count = $(`[data-galeri-count="${jenis}"]`);
+  const card = jenis === "video" ? videoCard : mediaButton;
+  const label = jenis === "video" ? "video" : "foto";
+  if (!bar) {
+    grid.innerHTML = items.map(card).join("");
+    return;
+  }
+  const albumOf = (m) => (m.ket || "Lainnya").trim() || "Lainnya";
+  const albums = ["Semua", ...Array.from(new Set(items.map(albumOf)))];
+  let active = "Semua";
+  const draw = () => {
+    const list = items.filter((m) => active === "Semua" || albumOf(m) === active);
+    grid.innerHTML = list.length
+      ? list.map(card).join("")
+      : `<div class="empty" style="grid-column:1/-1">${icon("image", 28)}<h3>Belum ada ${label}</h3><p>Pilih album lain.</p></div>`;
+    if (count) count.textContent = `${list.length} ${label}`;
+    bar.querySelectorAll("[data-galeri-album]").forEach((b) => {
+      const on = b.getAttribute("data-galeri-album") === active;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  };
+  bar.innerHTML = albums.map((a) => `<button class="chip-btn${a === "Semua" ? " is-active" : ""}" type="button" data-galeri-album="${esc(a)}" aria-pressed="${a === "Semua"}">${esc(a)}</button>`).join("");
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-galeri-album]");
+    if (!b) return;
+    active = b.getAttribute("data-galeri-album");
+    draw();
+  });
+  draw();
+}
+
 function renderMedia() {
   const foto = SITE_CONFIG.media.filter((m) => m.jenis === "foto");
   const video = SITE_CONFIG.media.filter((m) => m.jenis === "video");
@@ -834,11 +1051,8 @@ function renderMedia() {
   const homeVideos = $("[data-home-videos]");
   if (homeVideos) homeVideos.innerHTML = video.slice(0, 3).map((v) => `<div class="carousel__cell">${videoCard(v)}</div>`).join("");
 
-  const photoGrid = $("[data-photo-grid]");
-  if (photoGrid) photoGrid.innerHTML = foto.map(mediaButton).join("");
-
-  const videoGrid = $("[data-video-grid]");
-  if (videoGrid) videoGrid.innerHTML = video.map(videoCard).join("");
+  initGaleriFilter("foto", foto, $("[data-photo-grid]"));
+  initGaleriFilter("video", video, $("[data-video-grid]"));
 
   const allGallery = $("[data-gallery-all]");
   if (allGallery) allGallery.innerHTML = SITE_CONFIG.media.map(mediaButton).join("");

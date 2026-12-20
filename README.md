@@ -17,9 +17,9 @@ Tidak perlu build tool, framework, atau database. Cukup unggah ke GitHub Pages.
 | `berita.html` | Daftar berita dengan filter kategori & pencarian. Detail artikel: `berita.html?slug=...` |
 | `profil.html` | Identitas sekolah, visi & misi, tujuan, struktur organisasi, data siswa, sarana, komite |
 | `guru-pegawai.html` | Jumlah kepala sekolah, guru, dan pegawai |
-| `akademik.html` | Program unggulan, agenda + kalender pendidikan, prestasi, ekstrakurikuler |
-| `galeri.html` | Tab galeri foto & video, kanal resmi |
-| `informasi.html` | Pengumuman, unduhan/aplikasi, FAQ, mading online, buku tamu, pengaduan, tautan penting |
+| `akademik.html` | Program unggulan, agenda + kalender pendidikan (filter status & otomatis Akan datang/Selesai), prestasi (tab + pencarian), ekstrakurikuler (filter kategori) |
+| `galeri.html` | Tab galeri foto & video dengan filter album, kanal resmi |
+| `informasi.html` | Pengumuman, unduhan/aplikasi (filter jenis + pencarian), FAQ, mading online, buku tamu, pengaduan, tautan penting (pencarian) |
 | `kontak.html` | Alamat, telepon/WhatsApp, email, jam layanan, formulir kontak, peta lokasi, media sosial |
 | `privacy.html` | Kebijakan privasi dan penjelasan layanan pihak ketiga |
 | `404.html` | Halaman tidak ditemukan |
@@ -179,7 +179,7 @@ Selain **Berita & Pengumuman**, semua menu berikut tersedia di sidebar
 | Menu di Pages CMS | Isi yang diubah | File di repo | Tampil di |
 |---|---|---|---|
 | **Pengumuman Berjalan (Ticker)** | Teks pengumuman yang berjalan di atas | `assets/data/pengumuman.json` | Bagian atas `index.html` |
-| **Agenda Sekolah** | Nama kegiatan, kategori, tanggal mulai/selesai, lokasi, keterangan | `assets/data/agenda.json` | `akademik.html#agenda` (diurutkan otomatis dari tanggal mulai) |
+| **Agenda Sekolah** | Nama kegiatan, kategori, tanggal mulai/selesai, lokasi, keterangan | `assets/data/agenda.json` | `akademik.html#agenda` (diurutkan otomatis; status Akan datang/Berlangsung/Selesai mengikuti tanggal hari ini, dapat disaring) |
 | **FAQ (Pertanyaan Umum)** | Pertanyaan & jawaban | `assets/data/faq.json` | `informasi.html#faq` |
 | **Visi, Misi & Tujuan** | Visi (1 kotak teks), Misi (daftar), Tujuan (daftar) | `assets/data/visi-misi.json` | `profil.html#visi` |
 | **Prestasi Sekolah** | Prestasi sekolah/siswa/guru, tingkat, tahun, peraih, foto | `assets/data/prestasi.json` | Beranda & `akademik.html#prestasi` (tab Sekolah/Siswa/Guru) |
