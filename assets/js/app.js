@@ -345,6 +345,13 @@ function applyConfig() {
     const val = cfgGet(el.getAttribute("data-cfg"));
     if (val !== undefined && val !== "") el.textContent = val;
   });
+  const isiDaftar = (sel, list) => {
+    const el = $(sel);
+    if (!el || !Array.isArray(list) || !list.length) return;
+    el.innerHTML = list.map((item) => `<li>${esc(item)}</li>`).join("");
+  };
+  isiDaftar("[data-misi]", SITE_CONFIG.sekolah.misi);
+  isiDaftar("[data-tujuan]", SITE_CONFIG.sekolah.tujuan);
   $$("[data-img]").forEach((el) => {
     const val = cfgGet(el.getAttribute("data-img"));
     if (val) el.setAttribute("src", val);
@@ -535,7 +542,9 @@ function renderSpotlight() {
 function renderTicker() {
   const host = $("[data-ticker]");
   if (!host) return;
-  const items = TICKER.map((t) => `<span class="ticker__item">${icon("megaphone", 15)} ${esc(t)}</span>`).join("");
+  const daftar = Array.isArray(PENGUMUMAN) && PENGUMUMAN.length ? PENGUMUMAN : TICKER.map((teks) => ({ teks }));
+  const items = daftar.filter((p) => p && (typeof p === "string" ? p.trim() : p.teks && p.teks.trim()))
+    .map((p) => { const teks = typeof p === "string" ? p : p.teks; return `<span class="ticker__item">${icon("megaphone", 15)} ${esc(teks)}</span>`; }).join("");
   host.innerHTML = `<div class="ticker__label">${icon("megaphone", 16)} Pengumuman</div>
     <div class="ticker__viewport"><div class="ticker__track">${items}${items}</div></div>`;
 }
@@ -686,7 +695,8 @@ function renderKomite() {
 function renderAgenda() {
   const host = $("[data-agenda]");
   if (!host) return;
-  host.innerHTML = AGENDA.map((a) => `<article class="agenda-item">
+  const daftar = AGENDA.slice().sort((a, b) => String(a.mulai || "").localeCompare(String(b.mulai || "")));
+  host.innerHTML = daftar.map((a) => `<article class="agenda-item">
     <div class="agenda-item__date"><strong>${dayNum(a.mulai)}</strong><span>${monthShort(a.mulai)}</span></div>
     <div class="agenda-item__body">
       <span class="badge">${esc(a.tag)}</span>
@@ -1326,21 +1336,40 @@ function initAnalytics() {
   document.head.appendChild(s);
 }
 
-/* ---------- Muat berita dari sumber utama (JSON) ---------- */
-async function muatBerita() {
+/* ---------- Muat konten dari sumber utama (JSON yang dapat diedit lewat Pages CMS) ---------- */
+async function ambilJson(path) {
   try {
-    const res = await fetch("assets/data/berita.json", { cache: "no-cache" });
+    const res = await fetch(path, { cache: "no-cache" });
     if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    if (Array.isArray(data) && data.length) BERITA = data;
+    return await res.json();
   } catch (e) {
-    console.warn("Gagal memuat assets/data/berita.json, memakai data cadangan:", e);
+    console.warn(`Gagal memuat ${path}, memakai data cadangan di assets/js/data.js:`, e);
+    return null;
+  }
+}
+
+async function muatData() {
+  const [berita, pengumuman, agenda, faq, visiMisi] = await Promise.all([
+    ambilJson("assets/data/berita.json"),
+    ambilJson("assets/data/pengumuman.json"),
+    ambilJson("assets/data/agenda.json"),
+    ambilJson("assets/data/faq.json"),
+    ambilJson("assets/data/visi-misi.json"),
+  ]);
+  if (Array.isArray(berita) && berita.length) BERITA = berita;
+  if (Array.isArray(pengumuman) && pengumuman.length) PENGUMUMAN = pengumuman;
+  if (Array.isArray(agenda) && agenda.length) AGENDA = agenda;
+  if (Array.isArray(faq) && faq.length) FAQ = faq;
+  if (visiMisi && typeof visiMisi === "object") {
+    if (typeof visiMisi.visi === "string" && visiMisi.visi.trim()) SITE_CONFIG.sekolah.visi = visiMisi.visi;
+    if (Array.isArray(visiMisi.misi) && visiMisi.misi.length) SITE_CONFIG.sekolah.misi = visiMisi.misi;
+    if (Array.isArray(visiMisi.tujuan) && visiMisi.tujuan.length) SITE_CONFIG.sekolah.tujuan = visiMisi.tujuan;
   }
 }
 
 /* ---------- Jalankan ---------- */
 async function mulai() {
-  await muatBerita();
+  await muatData();
   mountLayout();
   applyConfig();
   renderTicker();

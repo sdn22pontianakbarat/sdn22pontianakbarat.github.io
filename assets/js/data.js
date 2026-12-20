@@ -420,7 +420,8 @@ const KOMITE = [
 /* =========================================================
    AGENDA
    ========================================================= */
-const AGENDA = [
+/* Sumber utama: assets/data/agenda.json (Pages CMS). Daftar ini cadangan offline. */
+let AGENDA = [
   { mulai: "2026-11-28", selesai: "2026-11-29", judul: "Persami Pramuka", tag: "Ekstrakurikuler", lokasi: "Lingkungan sekolah", ket: "Kegiatan perkemahan Sabtu–Minggu bagi peserta didik penggalang." },
   { mulai: "2026-12-01", selesai: "2026-12-05", judul: "Penilaian Sumatif Akhir Semester", tag: "Akademik", lokasi: "Ruang kelas", ket: "Penilaian sumatif semester ganjil tahun pelajaran 2026/2027." },
   { mulai: "2026-12-12", selesai: "2026-12-12", judul: "Rapat Orang Tua/Wali Siswa", tag: "Kemitraan", lokasi: "Aula sekolah", ket: "Koordinasi perkembangan belajar dan persiapan pembagian rapor." },
@@ -431,7 +432,8 @@ const AGENDA = [
 /* =========================================================
    FAQ
    ========================================================= */
-const FAQ = [
+/* Sumber utama: assets/data/faq.json (Pages CMS). Daftar ini cadangan offline. */
+let FAQ = [
   { t: "Kapan pendaftaran SPMB dibuka?", j: "Jadwal SPMB mengikuti ketetapan Dinas Pendidikan Kota Pontianak. Pantau halaman Pengumuman dan portal resmi SPMB untuk informasi terbaru." },
   { t: "Apakah pendaftaran di sekolah dikenakan biaya?", j: "Tidak. Pendaftaran SPMB tidak dipungut biaya. Waspadai pihak yang menawarkan bantuan dengan imbalan tertentu." },
   { t: "Bagaimana cara menghubungi sekolah?", j: "Sekolah dapat dihubungi melalui WhatsApp 0812-5414-9295 atau email sdn22pontianakbarat@gmail.com pada jam layanan Senin–Jumat, 07.00–15.30 WIB." },
@@ -468,9 +470,12 @@ const TAUTAN = [
 /* Mading online — kosongkan bila belum ada karya. */
 const MADING = [];
 
-/* Pengumuman berjalan (ticker). */
+/* Pengumuman berjalan (ticker).
+   Sumber utama: assets/data/pengumuman.json (Pages CMS).
+   Daftar TICKER di bawah ini cadangan offline. */
 const TICKER = [
   "Penilaian Sumatif Akhir Semester Ganjil: 1–5 Desember 2026",
   "Pembagian rapor semester ganjil: 19 Desember 2026",
   "Persami Pramuka: 28–29 November 2026",
 ];
+let PENGUMUMAN = TICKER.map((teks) => ({ teks }));

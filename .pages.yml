@@ -84,3 +84,90 @@ content:
         label: Tag
         type: string
         list: true
+
+  - name: pengumuman
+    label: Pengumuman Berjalan (Ticker)
+    type: file
+    path: assets/data/pengumuman.json
+    list: true
+    fields:
+      - name: teks
+        label: Teks Pengumuman
+        type: string
+        required: true
+        description: "Teks singkat yang berjalan di bagian atas beranda. Satu baris = satu pengumuman."
+
+  - name: agenda
+    label: Agenda Sekolah
+    type: file
+    path: assets/data/agenda.json
+    list: true
+    fields:
+      - name: judul
+        label: Nama Kegiatan
+        type: string
+        required: true
+      - name: tag
+        label: Kategori
+        type: select
+        required: true
+        options:
+          values:
+            - Akademik
+            - Ekstrakurikuler
+            - Kemitraan
+            - Kalender
+            - Kegiatan Sekolah
+      - name: mulai
+        label: Tanggal Mulai
+        type: date
+        required: true
+      - name: selesai
+        label: Tanggal Selesai
+        type: date
+        description: "Boleh sama dengan tanggal mulai untuk kegiatan sehari."
+      - name: lokasi
+        label: Lokasi
+        type: string
+        default: "Lingkungan sekolah"
+      - name: ket
+        label: Keterangan
+        type: text
+        required: true
+
+  - name: faq
+    label: FAQ (Pertanyaan Umum)
+    type: file
+    path: assets/data/faq.json
+    list: true
+    fields:
+      - name: t
+        label: Pertanyaan
+        type: string
+        required: true
+      - name: j
+        label: Jawaban
+        type: text
+        required: true
+
+  - name: visi-misi
+    label: Visi, Misi & Tujuan
+    type: file
+    path: assets/data/visi-misi.json
+    fields:
+      - name: visi
+        label: Visi Sekolah
+        type: text
+        required: true
+      - name: misi
+        label: Misi Sekolah
+        type: text
+        list:
+          min: 1
+        required: true
+        description: "Satu kotak = satu butir misi."
+      - name: tujuan
+        label: Tujuan Sekolah
+        type: text
+        list: true
+        description: "Satu kotak = satu butir tujuan. Boleh dikosongkan bila belum diperlukan."

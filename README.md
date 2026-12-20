@@ -44,7 +44,7 @@ Tidak perlu build tool, framework, atau database. Cukup unggah ke GitHub Pages.
 ├─ live-tv.html
 ├─ robots.txt
 ├─ sitemap.xml
-├─ .pages.yml                Konfigurasi Pages CMS (editor berita)
+├─ .pages.yml                Konfigurasi Pages CMS (berita, pengumuman, agenda, FAQ, visi-misi)
 ├─ .nojekyll                  Wajib untuk GitHub Pages
 ├─ README.md
 ├─ SECURITY.md
@@ -52,8 +52,12 @@ Tidak perlu build tool, framework, atau database. Cukup unggah ke GitHub Pages.
    ├─ css/style.css           Seluruh tampilan, responsif, dan gaya cetak
    ├─ css/fonts.css           @font-face font lokal
    ├─ fonts/*.woff2           Font Plus Jakarta Sans (self-host)
-   ├─ data/berita.json        SUMBER UTAMA berita & pengumuman (Pages CMS)
-   ├─ js/data.js              Konfigurasi situs + cadangan berita
+   ├─ data/berita.json        SUMBER UTAMA berita & pengumuman artikel (Pages CMS)
+   ├─ data/pengumuman.json    SUMBER UTAMA teks ticker pengumuman beranda (Pages CMS)
+   ├─ data/agenda.json        SUMBER UTAMA agenda sekolah (Pages CMS)
+   ├─ data/faq.json           SUMBER UTAMA FAQ (Pages CMS)
+   ├─ data/visi-misi.json     SUMBER UTAMA visi, misi, tujuan (Pages CMS)
+   ├─ js/data.js              Konfigurasi situs + cadangan offline semua data
    ├─ js/app.js               Header/footer, renderer, dan interaksi
    └─ img/
       ├─ foto/*.webp          Foto dokumentasi sekolah
@@ -89,9 +93,13 @@ Semua konten ada di `assets/js/data.js`.
 | `SITE_CONFIG.embeds` | Peta lokasi dan kalender pendidikan/sekolah |
 | `SITE_CONFIG.links` | SPMB, Dapodik, E-Rapor, PMM, BOS, KIP, media sosial, dan tautan resmi lain |
 | `SITE_CONFIG.media` | Daftar foto & video galeri |
-| `BERITA` | Artikel berita & pengumuman |
-| `PRESTASI`, `EKSKUL`, `PROGRAM`, `SARANA`, `MITRA`, `KOMITE`, `AGENDA` | Konten halaman akademik & profil |
-| `FAQ`, `UNDUHAN`, `TAUTAN`, `MADING`, `TICKER` | Konten halaman informasi & ticker beranda |
+| `BERITA` | Cadangan offline artikel; sumber utama `assets/data/berita.json` |
+| `PENGUMUMAN` / `TICKER` | Cadangan offline ticker; sumber utama `assets/data/pengumuman.json` |
+| `AGENDA` | Cadangan offline agenda; sumber utama `assets/data/agenda.json` |
+| `FAQ` | Cadangan offline FAQ; sumber utama `assets/data/faq.json` |
+| `SITE_CONFIG.sekolah.visi/misi/tujuan` | Cadangan offline; sumber utama `assets/data/visi-misi.json` |
+| `PRESTASI`, `EKSKUL`, `PROGRAM`, `SARANA`, `MITRA`, `KOMITE` | Konten halaman akademik & profil |
+| `UNDUHAN`, `TAUTAN`, `MADING` | Konten halaman informasi |
 
 ### Menambah berita (lewat Pages CMS — tanpa menyentuh kode)
 
@@ -139,8 +147,26 @@ permintaan ke layanan pihak ketiga.
 }
 ```
 
-Berita berkategori **Pengumuman** otomatis muncul di beranda (ticker) dan
-halaman `informasi.html`.
+Berita berkategori **Pengumuman** otomatis muncul di halaman `informasi.html`,
+daftar berita, dan kartu sorotan beranda. Untuk teks berjalan (ticker) di bagian
+atas beranda, gunakan menu **Pengumuman Berjalan (Ticker)** di Pages CMS.
+
+### Menyunting Pengumuman Berjalan, Agenda, FAQ, dan Visi–Misi lewat Pages CMS
+
+Selain **Berita & Pengumuman**, menu berikut tersedia di sidebar
+[Pages CMS](https://app.pagescms.org) tanpa perlu akun atau langkah tambahan:
+
+| Menu di Pages CMS | Isi yang diubah | File di repo | Tampil di |
+|---|---|---|---|
+| **Pengumuman Berjalan (Ticker)** | Teks pengumuman yang berjalan di atas | `assets/data/pengumuman.json` | Bagian atas `index.html` |
+| **Agenda Sekolah** | Nama kegiatan, kategori, tanggal mulai/selesai, lokasi, keterangan | `assets/data/agenda.json` | `akademik.html` (diurutkan otomatis dari tanggal mulai) |
+| **FAQ (Pertanyaan Umum)** | Pertanyaan & jawaban | `assets/data/faq.json` | `informasi.html#faq` |
+| **Visi, Misi & Tujuan** | Visi (1 kotak teks), Misi (daftar), Tujuan (daftar) | `assets/data/visi-misi.json` | `profil.html#visi` |
+
+Cara pakai: pilih menu → ubah isi atau **Add entry** untuk menambah → **Save**.
+Perubahan diterbitkan otomatis ke GitHub Pages dalam 1–2 menit. Untuk menghapus
+satu baris (mis. agenda yang sudah lewat), buka entri tersebut lalu klik ikon
+tempat sampah. Semua file JSON tersebut juga bisa disunting langsung di GitHub.
 
 ### Menambah foto/video galeri
 
