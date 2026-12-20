@@ -120,7 +120,10 @@ def check_pages_have_shell() -> None:
         text = page.read_text(encoding="utf-8")
         for marker in ("data-site-header", "data-site-footer"):
             if marker not in text:
-                warnings.append(f"{rel(page)}: tidak memakai {marker}")
+                errors.append(f"{rel(page)}: tidak memakai {marker}")
+        for tag in ("</head>", "</body>", "</html>"):
+            if tag not in text:
+                errors.append(f"{rel(page)}: struktur HTML rusak, {tag} tidak ditemukan")
 
 
 def main() -> int:
