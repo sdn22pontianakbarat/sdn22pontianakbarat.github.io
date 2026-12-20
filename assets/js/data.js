@@ -428,11 +428,11 @@ let KOMITE = [
 /* Sumber utama: assets/data/agenda.json (Pages CMS). Daftar ini cadangan offline. */
 let AGENDA = [
   { mulai: "2026-11-28", selesai: "2026-11-29", judul: "Persami Pramuka", tag: "Ekstrakurikuler", lokasi: "Lingkungan sekolah", ket: "Kegiatan perkemahan Sabtu–Minggu bagi peserta didik penggalang." },
-  { mulai: "2026-12-01", selesai: "2026-12-05", judul: "Penilaian Sumatif Akhir Semester", tag: "Akademik", lokasi: "Ruang kelas", ket: "Penilaian sumatif semester ganjil tahun pelajaran 2026/2027." },
-  { mulai: "2026-12-12", selesai: "2026-12-12", judul: "Rapat Orang Tua/Wali Siswa", tag: "Kemitraan", lokasi: "Aula sekolah", ket: "Koordinasi perkembangan belajar dan persiapan pembagian rapor." },
-  { mulai: "2026-12-19", selesai: "2026-12-19", judul: "Pembagian Rapor Semester Ganjil", tag: "Akademik", lokasi: "Ruang kelas", ket: "Orang tua/wali peserta didik diharapkan hadir sesuai jadwal kelas." },
-  { mulai: "2026-12-21", selesai: "2027-01-03", judul: "Libur Semester Ganjil", tag: "Kalender", lokasi: "—", ket: "Libur semester ganjil sesuai kalender pendidikan Kota Pontianak." },
-  { mulai: "2027-01-04", selesai: "2027-01-04", judul: "Awal Kegiatan Belajar Semester Genap", tag: "Kalender", lokasi: "Sekolah", ket: "Hari pertama kegiatan belajar semester genap tahun pelajaran 2026/2027." },
+  { mulai: "2026-12-08", selesai: "2026-12-12", judul: "Penilaian Sumatif Akhir Semester", tag: "Akademik", lokasi: "Ruang kelas", ket: "Penilaian sumatif semester ganjil tahun pelajaran 2026/2027." },
+  { mulai: "2026-12-15", selesai: "2026-12-15", judul: "Rapat Orang Tua/Wali Siswa", tag: "Kemitraan", lokasi: "Aula sekolah", ket: "Koordinasi perkembangan belajar dan persiapan pembagian rapor." },
+  { mulai: "2026-12-23", selesai: "2026-12-23", judul: "Pembagian Rapor Semester Ganjil", tag: "Akademik", lokasi: "Ruang kelas", ket: "Orang tua/wali peserta didik diharapkan hadir sesuai jadwal kelas." },
+  { mulai: "2026-12-24", selesai: "2027-01-05", judul: "Libur Semester Ganjil", tag: "Kalender", lokasi: "—", ket: "Libur semester ganjil sesuai kalender pendidikan Kota Pontianak." },
+  { mulai: "2027-01-06", selesai: "2027-01-06", judul: "Awal Kegiatan Belajar Semester Genap", tag: "Kalender", lokasi: "Sekolah", ket: "Hari pertama kegiatan belajar semester genap tahun pelajaran 2026/2027." },
 ];
 
 /* =========================================================
@@ -509,8 +509,8 @@ let CATATAN_SARANA = [
    Sumber utama: assets/data/pengumuman.json (Pages CMS).
    Daftar TICKER di bawah ini cadangan offline. */
 const TICKER = [
-  "Libur Semester Ganjil: 21 Desember 2026 – 3 Januari 2027",
-  "Hari pertama semester genap: Senin, 4 Januari 2027",
+  "Libur Semester Ganjil: 24 Desember 2026 – 5 Januari 2027",
+  "Hari pertama semester genap: Senin, 6 Januari 2027",
   "Informasi SPMB Kota Pontianak 2027: spmb.pontianak.go.id",
 ];
 let PENGUMUMAN = TICKER.map((teks) => ({ teks }));
