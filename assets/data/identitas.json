@@ -1,0 +1,22 @@
+{
+  "nama": "SD Negeri 22 Pontianak Barat",
+  "namaPendek": "SDN 22 Pontianak Barat",
+  "motto": "Cerdas, Berkarakter, Berbudaya",
+  "alamat": "Jl. H. Rais A. Rahman, Gg. Selamat III, Sungai Jawi Dalam, Kec. Pontianak Barat, Kota Pontianak, Kalimantan Barat 78244",
+  "kecamatan": "Pontianak Barat",
+  "kota": "Pontianak",
+  "provinsi": "Kalimantan Barat",
+  "kodePos": "78244",
+  "telepon": "0812-5414-9295",
+  "whatsapp": "6281254149295",
+  "email": "sdn22pontianakbarat@gmail.com",
+  "akreditasi": "B",
+  "jamLayanan": "Senin – Jumat, 07.00 – 15.30 WIB",
+  "tahunPelajaran": "2026/2027",
+  "logo": "/assets/img/logo.webp",
+  "hero": "/assets/img/foto/hero-sekolah.webp",
+  "sejarah": [
+    "SD Negeri 22 Pontianak Barat adalah sekolah dasar negeri di Kecamatan Pontianak Barat, Kota Pontianak, Kalimantan Barat. Sekolah menyelenggarakan pendidikan dasar enam tahun dengan menekankan pembentukan karakter, literasi, numerasi, dan pembiasaan keagamaan.",
+    "Seiring berjalannya waktu, sekolah terus menata layanan akademik dan administrasi, termasuk digitalisasi presensi, publikasi kegiatan, serta keterbukaan informasi kepada orang tua dan masyarakat."
+  ]
+}

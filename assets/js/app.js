@@ -374,6 +374,10 @@ function applyConfig() {
   };
   isiDaftar("[data-misi]", SITE_CONFIG.sekolah.misi);
   isiDaftar("[data-tujuan]", SITE_CONFIG.sekolah.tujuan);
+  const sejarahEl = $("[data-sejarah]");
+  if (sejarahEl && Array.isArray(SITE_CONFIG.sekolah.sejarah)) {
+    sejarahEl.innerHTML = SITE_CONFIG.sekolah.sejarah.map((p) => `<p class="muted">${esc(p)}</p>`).join("");
+  }
   $$("[data-img]").forEach((el) => {
     const val = cfgGet(el.getAttribute("data-img"));
     if (val) el.setAttribute("src", val);
@@ -711,6 +715,26 @@ function renderKomite() {
     <p>${esc(k.tugas)}</p>
     <span class="committee__period">Periode 2026/2027</span>
   </article>`).join("");
+}
+
+function renderStruktur() {
+  const host = $("[data-struktur]");
+  if (!host) return;
+  host.innerHTML = STRUKTUR.map((s) => `<article class="card reveal"><div class="card__body">
+    <span class="badge">${esc(s.badge)}</span>
+    <h3 style="margin-top:10px;font-size:1rem">${esc(s.judul)}</h3>
+    <p class="small muted" style="margin:0">${esc(s.ket)}</p>
+  </div></article>`).join("");
+}
+
+function renderCatatanSarana() {
+  const host = $("[data-catatan-sarana]");
+  if (!host) return;
+  host.innerHTML = CATATAN_SARANA.map((c) => `<article class="card card--hover reveal"><div class="card__body">
+    <div class="quick__icon" style="margin-bottom:12px">${icon(c.ikon, 20)}</div>
+    <h3>${esc(c.judul)}</h3>
+    <p class="muted small" style="margin:0">${esc(c.ket)}</p>
+  </div></article>`).join("");
 }
 
 /* ---------- Agenda / FAQ / unduhan / tautan ---------- */
@@ -1371,7 +1395,8 @@ async function ambilJson(path) {
 }
 
 async function muatData() {
-  const [berita, pengumuman, agenda, faq, visiMisi, prestasi, ekskul, program, sarana, mitra, komite, galeri, unduhan] = await Promise.all([
+  const [berita, pengumuman, agenda, faq, visiMisi, prestasi, ekskul, program, sarana, mitra, komite, galeri, unduhan,
+    identitas, sambutan, statistik, tautan, embed, tautanPenting, mading, struktur, catatanSarana] = await Promise.all([
     ambilJson("assets/data/berita.json"),
     ambilJson("assets/data/pengumuman.json"),
     ambilJson("assets/data/agenda.json"),
@@ -1385,6 +1410,15 @@ async function muatData() {
     ambilJson("assets/data/komite.json"),
     ambilJson("assets/data/galeri.json"),
     ambilJson("assets/data/unduhan.json"),
+    ambilJson("assets/data/identitas.json"),
+    ambilJson("assets/data/sambutan.json"),
+    ambilJson("assets/data/statistik.json"),
+    ambilJson("assets/data/tautan.json"),
+    ambilJson("assets/data/embed.json"),
+    ambilJson("assets/data/tautan-penting.json"),
+    ambilJson("assets/data/mading.json"),
+    ambilJson("assets/data/struktur.json"),
+    ambilJson("assets/data/catatan-sarana.json"),
   ]);
   if (Array.isArray(berita) && berita.length) BERITA = berita;
   if (Array.isArray(pengumuman) && pengumuman.length) PENGUMUMAN = pengumuman;
@@ -1406,6 +1440,41 @@ async function muatData() {
     if (bersih.length) SITE_CONFIG.media = bersih;
   }
   if (Array.isArray(unduhan) && unduhan.length) UNDUHAN = unduhan;
+  if (identitas && typeof identitas === "object") {
+    ["nama", "namaPendek", "motto", "alamat", "kecamatan", "kota", "provinsi", "kodePos", "telepon", "whatsapp", "email", "akreditasi", "jamLayanan", "tahunPelajaran", "logo", "hero"].forEach((k) => {
+      if (typeof identitas[k] === "string" && identitas[k].trim()) SITE_CONFIG.sekolah[k] = identitas[k].trim();
+    });
+    if (Array.isArray(identitas.sejarah) && identitas.sejarah.length) {
+      SITE_CONFIG.sekolah.sejarah = identitas.sejarah.filter((p) => typeof p === "string" && p.trim());
+    }
+    const wa = String(SITE_CONFIG.sekolah.whatsapp || "").replace(/\D/g, "");
+    if (wa) SITE_CONFIG.sekolah.whatsapp = wa.startsWith("0") ? "62" + wa.slice(1) : wa;
+  }
+  if (sambutan && typeof sambutan === "object") {
+    ["kutipan", "paragraf", "nama", "jabatan"].forEach((k) => {
+      if (typeof sambutan[k] === "string" && sambutan[k].trim()) SITE_CONFIG.sekolah.sambutan[k] = sambutan[k].trim();
+    });
+  }
+  if (statistik && typeof statistik === "object") {
+    ["siswa", "laki", "perempuan", "rombel", "kepalaSekolah", "guru", "pegawai", "totalPersonil", "tingkat"].forEach((k) => {
+      const n = Number(statistik[k]);
+      if (statistik[k] !== "" && statistik[k] != null && Number.isFinite(n)) SITE_CONFIG.statistik[k] = n;
+    });
+  }
+  if (tautan && typeof tautan === "object") {
+    Object.keys(SITE_CONFIG.links).forEach((k) => {
+      if (typeof tautan[k] === "string" && tautan[k].trim()) SITE_CONFIG.links[k] = tautan[k].trim();
+    });
+  }
+  if (embed && typeof embed === "object") {
+    Object.keys(SITE_CONFIG.embeds).forEach((k) => {
+      if (typeof embed[k] === "string" && embed[k].trim()) SITE_CONFIG.embeds[k] = embed[k].trim();
+    });
+  }
+  if (Array.isArray(tautanPenting) && tautanPenting.length) TAUTAN = tautanPenting;
+  if (Array.isArray(mading)) MADING = mading;
+  if (Array.isArray(struktur) && struktur.length) STRUKTUR = struktur;
+  if (Array.isArray(catatanSarana) && catatanSarana.length) CATATAN_SARANA = catatanSarana;
 }
 
 /* ---------- Jalankan ---------- */
@@ -1424,6 +1493,8 @@ async function mulai() {
   renderSarana();
   renderMitra();
   renderKomite();
+  renderStruktur();
+  renderCatatanSarana();
   renderAgenda();
   renderFAQ();
   renderPengumuman();

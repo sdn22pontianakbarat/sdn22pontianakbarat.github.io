@@ -1,0 +1,50 @@
+[
+  {
+    "nama": "Kemendikdasmen",
+    "ket": "Kementerian Pendidikan Dasar dan Menengah",
+    "link": "kemdikdasmen",
+    "ikon": "building"
+  },
+  {
+    "nama": "Dapodik",
+    "ket": "Data Pokok Pendidikan",
+    "link": "dapodik",
+    "ikon": "database"
+  },
+  {
+    "nama": "SPMB Pontianak",
+    "ket": "Penerimaan peserta didik baru",
+    "link": "spmb",
+    "ikon": "users"
+  },
+  {
+    "nama": "E-Rapor SD",
+    "ket": "Aplikasi rapor resmi",
+    "link": "erapor",
+    "ikon": "file"
+  },
+  {
+    "nama": "PMM",
+    "ket": "Platform Merdeka Mengajar",
+    "link": "pmm",
+    "ikon": "graduation"
+  },
+  {
+    "nama": "Rapor Pendidikan",
+    "ket": "Evaluasi mutu pendidikan",
+    "link": "raporPendidikan",
+    "ikon": "chart"
+  },
+  {
+    "nama": "BOS",
+    "ket": "Bantuan Operasional Sekolah",
+    "link": "bos",
+    "ikon": "wallet"
+  },
+  {
+    "nama": "KIP",
+    "ket": "Kartu Indonesia Pintar",
+    "link": "kip",
+    "ikon": "card"
+  }
+]

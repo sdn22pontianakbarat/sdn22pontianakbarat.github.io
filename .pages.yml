@@ -15,6 +15,14 @@ media:
     extensions: [webp, jpg, jpeg, png]
     rename: safe
     maxsize: 3MB
+  - name: logo
+    label: Logo Sekolah
+    input: assets/img
+    output: /assets/img
+    categories: [image]
+    extensions: [webp, png, jpg, jpeg]
+    rename: safe
+    maxsize: 2MB
 
 content:
   - name: berita
@@ -508,3 +516,376 @@ content:
             - { value: book, label: Buku }
             - { value: card, label: Kartu / layanan }
             - { value: wallet, label: Keuangan }
+
+  - name: identitas
+    label: Identitas Sekolah
+    type: file
+    path: assets/data/identitas.json
+    fields:
+      - name: nama
+        label: Nama Sekolah (Lengkap)
+        type: string
+        required: true
+      - name: namaPendek
+        label: Nama Pendek
+        type: string
+        required: true
+        description: "Dipakai di judul halaman dan footer. Contoh: SDN 22 Pontianak Barat"
+      - name: motto
+        label: Motto Sekolah
+        type: string
+      - name: alamat
+        label: Alamat Lengkap
+        type: text
+        required: true
+      - name: kecamatan
+        label: Kecamatan
+        type: string
+        required: true
+      - name: kota
+        label: Kota
+        type: string
+        required: true
+      - name: provinsi
+        label: Provinsi
+        type: string
+        required: true
+      - name: kodePos
+        label: Kode Pos
+        type: string
+        required: true
+      - name: telepon
+        label: Nomor Telepon / WhatsApp (Tampilan)
+        type: string
+        required: true
+        description: "Contoh: 0812-5414-9295"
+      - name: whatsapp
+        label: Nomor WhatsApp (Format Internasional)
+        type: string
+        required: true
+        description: "Hanya angka dan diawali 62, tanpa tanda + atau spasi. Contoh: 6281254149295"
+      - name: email
+        label: Email Sekolah
+        type: string
+        required: true
+      - name: akreditasi
+        label: Peringkat Akreditasi
+        type: select
+        required: true
+        options:
+          values: [A, B, C]
+      - name: jamLayanan
+        label: Jam Layanan
+        type: string
+        required: true
+        description: "Contoh: Senin – Jumat, 07.00 – 15.30 WIB"
+      - name: tahunPelajaran
+        label: Tahun Pelajaran
+        type: string
+        required: true
+        pattern:
+          regex: "^[0-9]{4}/[0-9]{4}$"
+          message: "Gunakan format 2026/2027"
+      - name: logo
+        label: Logo Sekolah
+        type: image
+        required: true
+        options:
+          media: logo
+        description: "Unggah logo WebP/PNG/JPG (maks. 2 MB). Disarankan PNG atau WebP transparan."
+      - name: hero
+        label: Foto Hero Beranda
+        type: image
+        required: true
+        options:
+          media: foto
+        description: "Foto latar bagian atas beranda (WebP/JPG/PNG, maks. 3 MB)."
+      - name: sejarah
+        label: Paragraf Profil / Sejarah Sekolah
+        type: text
+        list:
+          min: 1
+        description: "Satu kotak = satu paragraf. Tampil di bagian Identitas Sekolah halaman Profil."
+
+  - name: sambutan
+    label: Sambutan Kepala Sekolah
+    type: file
+    path: assets/data/sambutan.json
+    fields:
+      - name: kutipan
+        label: Kutipan Pembuka
+        type: text
+        required: true
+        description: "Tampil di dalam tanda kutip besar pada beranda."
+      - name: paragraf
+        label: Paragraf Pendukung
+        type: text
+        required: true
+      - name: nama
+        label: Nama / Jabatan Penanda Tangan
+        type: string
+        required: true
+        description: "Contoh: Kepala Sekolah"
+      - name: jabatan
+        label: Keterangan Jabatan
+        type: string
+        required: true
+        description: "Contoh: Kepala SD Negeri 22 Pontianak Barat"
+
+  - name: statistik
+    label: Statistik Sekolah
+    type: file
+    path: assets/data/statistik.json
+    fields:
+      - name: siswa
+        label: Jumlah Peserta Didik
+        type: number
+        required: true
+      - name: laki
+        label: Peserta Didik Laki-laki
+        type: number
+        required: true
+      - name: perempuan
+        label: Peserta Didik Perempuan
+        type: number
+        required: true
+      - name: rombel
+        label: Rombongan Belajar
+        type: number
+        required: true
+      - name: kepalaSekolah
+        label: Kepala Sekolah
+        type: number
+        required: true
+      - name: guru
+        label: Guru
+        type: number
+        required: true
+      - name: pegawai
+        label: Pegawai
+        type: number
+        required: true
+      - name: totalPersonil
+        label: Total Personil
+        type: number
+        required: true
+        description: "Jumlah kepala sekolah + guru + pegawai."
+      - name: tingkat
+        label: Jumlah Tingkat / Kelas (I–VI)
+        type: number
+        required: true
+        description: "Contoh: 6"
+
+  - name: tautan
+    label: Tautan Resmi & Media Sosial
+    type: file
+    path: assets/data/tautan.json
+    fields:
+      - name: spmb
+        label: Portal SPMB Kota Pontianak
+        type: string
+        required: true
+        description: "Tautan resmi pendaftaran. **Jangan diubah** kecuali ada ketentuan baru dari dinas."
+      - name: spmbToken
+        label: Portal Login SPMB (Siswa)
+        type: string
+        description: "Tautan pendukung SPMB. Boleh dikosongkan bila tidak dipakai."
+      - name: erapor
+        label: E-Rapor SD
+        type: string
+        required: true
+      - name: pmm
+        label: Platform Merdeka Mengajar
+        type: string
+        required: true
+      - name: dapodik
+        label: Dapodik
+        type: string
+        required: true
+      - name: kalenderPendidikan
+        label: Kalender Pendidikan (Tautan)
+        type: string
+        required: true
+      - name: raporPendidikan
+        label: Rapor Pendidikan
+        type: string
+        required: true
+      - name: bos
+        label: BOS
+        type: string
+        required: true
+      - name: kip
+        label: KIP
+        type: string
+        required: true
+      - name: kemdikdasmen
+        label: Kemendikdasmen
+        type: string
+        required: true
+      - name: pontianak
+        label: Portal Kota Pontianak
+        type: string
+        required: true
+      - name: youtube
+        label: YouTube Sekolah
+        type: string
+        required: true
+      - name: instagram
+        label: Instagram Sekolah
+        type: string
+        required: true
+      - name: facebook
+        label: Facebook Sekolah
+        type: string
+        required: true
+      - name: facebookPage
+        label: Halaman Facebook Sekolah
+        type: string
+        description: "Tautan halaman Facebook resmi sekolah."
+      - name: tiktok
+        label: TikTok Sekolah
+        type: string
+        required: true
+        description: "Tempel alamat lengkap yang diawali `https://`."
+
+  - name: embed
+    label: Peta & Kalender Tersemat
+    type: file
+    path: assets/data/embed.json
+    fields:
+      - name: maps
+        label: URL Peta Lokasi (Google Maps Embed)
+        type: text
+        required: true
+        description: "Alamat peta berakhiran `&output=embed` untuk halaman Kontak. Jangan tempel kode HTML."
+      - name: kalenderPendidikan
+        label: URL Kalender Pendidikan
+        type: text
+        required: true
+        description: "Alamat halaman kalender yang ditampilkan di halaman Akademik (bukan kode HTML)."
+      - name: kalenderSekolah
+        label: URL Kalender Sekolah (Cadangan)
+        type: text
+        description: "Opsional. Alamat kalender sekolah bila diperlukan."
+
+  - name: tautan-penting
+    label: Tautan Penting (Portal)
+    type: file
+    path: assets/data/tautan-penting.json
+    list: true
+    fields:
+      - name: nama
+        label: Nama Tautan
+        type: string
+        required: true
+      - name: ket
+        label: Keterangan Singkat
+        type: string
+        required: true
+      - name: link
+        label: Tujuan Tautan
+        type: select
+        required: true
+        options:
+          values:
+            - { value: kemdikdasmen, label: Kemendikdasmen }
+            - { value: dapodik, label: Dapodik }
+            - { value: spmb, label: Portal SPMB Kota Pontianak }
+            - { value: erapor, label: E-Rapor SD }
+            - { value: pmm, label: Platform Merdeka Mengajar }
+            - { value: raporPendidikan, label: Rapor Pendidikan }
+            - { value: bos, label: BOS }
+            - { value: kip, label: KIP }
+            - { value: kalenderPendidikan, label: Kalender Pendidikan }
+            - { value: pontianak, label: Portal Kota Pontianak }
+        description: "Alamat tujuan diambil dari menu **Tautan Resmi & Media Sosial**."
+      - name: ikon
+        label: Ikon
+        type: select
+        required: true
+        options:
+          values:
+            - { value: building, label: Gedung / institusi }
+            - { value: database, label: Data / Dapodik }
+            - { value: users, label: Orang / layanan }
+            - { value: file, label: Dokumen }
+            - { value: graduation, label: Pendidikan }
+            - { value: chart, label: Data / statistik }
+            - { value: wallet, label: Keuangan }
+            - { value: card, label: Kartu / layanan }
+            - { value: link, label: Tautan umum }
+            - { value: book, label: Buku }
+            - { value: calendar, label: Kalender }
+            - { value: shield, label: Keamanan }
+
+  - name: mading
+    label: Mading Online
+    type: file
+    path: assets/data/mading.json
+    list: true
+    fields:
+      - name: judul
+        label: Judul Karya
+        type: string
+        required: true
+      - name: isi
+        label: Isi Karya
+        type: text
+        required: true
+        description: "Puisi, cerpen singkat, atau deskripsi karya. Jangan mencantumkan data pribadi peserta didik."
+      - name: penulis
+        label: Nama Pena / Inisial
+        type: string
+        description: "Opsional. Gunakan inisial atau nama pena bila perlu menjaga privasi siswa."
+
+  - name: struktur
+    label: Struktur Organisasi
+    type: file
+    path: assets/data/struktur.json
+    list: true
+    fields:
+      - name: badge
+        label: Label Kecil
+        type: string
+        required: true
+        description: "Contoh: Pimpinan, Pembinaan, Pembelajaran, Layanan"
+      - name: judul
+        label: Nama Peran / Bagian
+        type: string
+        required: true
+      - name: ket
+        label: Keterangan
+        type: string
+        required: true
+        description: "Contoh: 1 orang, atau uraian singkat tugas bagian."
+
+  - name: catatan-sarana
+    label: Catatan Sarana
+    type: file
+    path: assets/data/catatan-sarana.json
+    list: true
+    fields:
+      - name: judul
+        label: Judul Catatan
+        type: string
+        required: true
+      - name: ket
+        label: Keterangan
+        type: text
+        required: true
+      - name: ikon
+        label: Ikon
+        type: select
+        required: true
+        options:
+          values:
+            - { value: book, label: Buku / pojok baca }
+            - { value: classroom, label: Ruang kelas / digital }
+            - { value: pin, label: Lokasi / lingkungan }
+            - { value: health, label: Kesehatan }
+            - { value: library, label: Perpustakaan }
+            - { value: laptop, label: Komputer }
+            - { value: leaf, label: Lingkungan }
+            - { value: shield, label: Keamanan }
+            - { value: users, label: Orang / siswa }
+            - { value: sparkle, label: Bintang / unggulan }

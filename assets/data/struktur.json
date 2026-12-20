@@ -1,0 +1,22 @@
+[
+  {
+    "badge": "Pimpinan",
+    "judul": "Kepala Sekolah",
+    "ket": "1 orang"
+  },
+  {
+    "badge": "Pembinaan",
+    "judul": "Guru Kelas & Wali Kelas",
+    "ket": "Pembinaan peserta didik per rombongan belajar"
+  },
+  {
+    "badge": "Pembelajaran",
+    "judul": "Guru Mata Pelajaran",
+    "ket": "PJOK, PAI, dan muatan pembelajaran lain"
+  },
+  {
+    "badge": "Layanan",
+    "judul": "Tata Usaha & Operator",
+    "ket": "Administrasi, Dapodik, dan layanan digital"
+  }
+]

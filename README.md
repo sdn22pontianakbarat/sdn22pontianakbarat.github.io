@@ -65,6 +65,15 @@ Tidak perlu build tool, framework, atau database. Cukup unggah ke GitHub Pages.
    ├─ data/komite.json        SUMBER UTAMA struktur komite sekolah (Pages CMS)
    ├─ data/galeri.json        SUMBER UTAMA galeri foto & video (Pages CMS)
    ├─ data/unduhan.json       SUMBER UTAMA unduhan & aplikasi (Pages CMS)
+   ├─ data/identitas.json     SUMBER UTAMA identitas sekolah + paragraf profil (Pages CMS)
+   ├─ data/sambutan.json      SUMBER UTAMA sambutan kepala sekolah (Pages CMS)
+   ├─ data/statistik.json     SUMBER UTAMA statistik siswa & personil (Pages CMS)
+   ├─ data/tautan.json        SUMBER UTAMA tautan resmi & media sosial (Pages CMS)
+   ├─ data/embed.json         SUMBER UTAMA peta & kalender tersemat (Pages CMS)
+   ├─ data/tautan-penting.json SUMBER UTAMA kartu tautan penting (Pages CMS)
+   ├─ data/mading.json        SUMBER UTAMA mading online (Pages CMS)
+   ├─ data/struktur.json      SUMBER UTAMA kartu struktur organisasi (Pages CMS)
+   ├─ data/catatan-sarana.json SUMBER UTAMA catatan sarana profil (Pages CMS)
    ├─ js/data.js              Konfigurasi situs + cadangan offline semua data
    ├─ js/app.js               Header/footer, renderer, dan interaksi
    └─ img/
@@ -95,11 +104,11 @@ Semua konten ada di `assets/js/data.js`.
 
 | Variabel | Isi |
 |---|---|
-| `SITE_CONFIG.sekolah` | Nama, motto, alamat, telepon, WhatsApp, email, akreditasi, jam layanan, tahun pelajaran, logo, hero, visi, misi, tujuan, sambutan, sejarah |
-| `SITE_CONFIG.statistik` | Jumlah siswa (L/P), rombel, kepala sekolah, guru, pegawai, tingkat |
-| `SITE_CONFIG.rekap` | Rekap absensi agregat per bulan, dikelompokkan per tahun |
-| `SITE_CONFIG.embeds` | Peta lokasi dan kalender pendidikan/sekolah |
-| `SITE_CONFIG.links` | SPMB, Dapodik, E-Rapor, PMM, BOS, KIP, media sosial, dan tautan resmi lain |
+| `SITE_CONFIG.sekolah` | Cadangan offline; sumber utama `assets/data/identitas.json` (identitas + profil) dan `sambutan.json` (sambutan) |
+| `SITE_CONFIG.statistik` | Cadangan offline; sumber utama `assets/data/statistik.json` |
+| `SITE_CONFIG.rekap` | Rekap absensi agregat per bulan, dikelompokkan per tahun (diatur di `assets/js/data.js`) |
+| `SITE_CONFIG.embeds` | Cadangan offline; sumber utama `assets/data/embed.json` |
+| `SITE_CONFIG.links` | Cadangan offline; sumber utama `assets/data/tautan.json` |
 | `SITE_CONFIG.media` | Cadangan offline galeri; sumber utama `assets/data/galeri.json` |
 | `BERITA` | Cadangan offline artikel; sumber utama `assets/data/berita.json` |
 | `PENGUMUMAN` / `TICKER` | Cadangan offline ticker; sumber utama `assets/data/pengumuman.json` |
@@ -108,7 +117,9 @@ Semua konten ada di `assets/js/data.js`.
 | `SITE_CONFIG.sekolah.visi/misi/tujuan` | Cadangan offline; sumber utama `assets/data/visi-misi.json` |
 | `PRESTASI`, `EKSKUL`, `PROGRAM`, `SARANA`, `MITRA`, `KOMITE` | Cadangan offline; sumber utama `assets/data/prestasi.json`, `ekskul.json`, `program.json`, `sarana.json`, `mitra.json`, `komite.json` |
 | `UNDUHAN` | Cadangan offline; sumber utama `assets/data/unduhan.json` |
-| `TAUTAN`, `MADING` | Konten halaman informasi (diatur di `assets/js/data.js`) |
+| `TAUTAN` | Cadangan offline; sumber utama `assets/data/tautan-penting.json` |
+| `MADING` | Cadangan offline; sumber utama `assets/data/mading.json` |
+| `STRUKTUR`, `CATATAN_SARANA` | Cadangan offline; sumber utama `assets/data/struktur.json`, `assets/data/catatan-sarana.json` |
 
 ### Menambah berita (lewat Pages CMS — tanpa menyentuh kode)
 
@@ -179,6 +190,15 @@ Selain **Berita & Pengumuman**, semua menu berikut tersedia di sidebar
 | **Komite Sekolah** | Jabatan/bidang, uraian tugas, ikon | `assets/data/komite.json` | Beranda & `profil.html#komite` |
 | **Galeri Foto & Video** | Jenis media (foto/video YouTube), judul, keterangan, gambar, ID/tautan YouTube | `assets/data/galeri.json` | Beranda & `galeri.html` |
 | **Unduhan & Aplikasi** | Nama, jenis, keterangan, label ukuran, tujuan tautan, ikon | `assets/data/unduhan.json` | Beranda & `informasi.html#unduhan` |
+| **Identitas Sekolah** | Nama, nama pendek, motto, alamat, kontak, akreditasi, jam layanan, tahun pelajaran, logo, foto hero, paragraf profil/sejarah | `assets/data/identitas.json` | Semua halaman (header/footer/profil/kontak) & beranda |
+| **Sambutan Kepala Sekolah** | Kutipan pembuka, paragraf pendukung, nama & jabatan penanda tangan | `assets/data/sambutan.json` | Beranda (bagian Sambutan Kepala Sekolah) |
+| **Statistik Sekolah** | Jumlah siswa (L/P), rombel, kepala sekolah, guru, pegawai, total personil, tingkat | `assets/data/statistik.json` | Beranda, `profil.html#siswa`, `guru-pegawai.html` |
+| **Tautan Resmi & Media Sosial** | URL SPMB, E-Rapor, PMM, Dapodik, BOS, KIP, kalender, media sosial, dll. | `assets/data/tautan.json` | Kontak, footer, tombol SPMB, unduhan & tautan penting |
+| **Peta & Kalender Tersemat** | URL peta Google Maps & kalender pendidikan | `assets/data/embed.json` | `kontak.html#lokasi` & `akademik.html` |
+| **Tautan Penting (Portal)** | Kartu portal: nama, keterangan, tujuan tautan, ikon | `assets/data/tautan-penting.json` | `informasi.html#tautan` |
+| **Mading Online** | Karya warga sekolah: judul, isi, nama pena/inisial | `assets/data/mading.json` | `informasi.html#mading` |
+| **Struktur Organisasi** | Label, nama peran/bagian, keterangan | `assets/data/struktur.json` | `profil.html#struktur` |
+| **Catatan Sarana** | Judul catatan, keterangan, ikon | `assets/data/catatan-sarana.json` | `profil.html#sarana` |
 
 Cara pakai: pilih menu → ubah isi atau **Add entry** untuk menambah → **Save**.
 Perubahan diterbitkan otomatis ke GitHub Pages dalam 1–2 menit. Untuk menghapus
@@ -194,6 +214,16 @@ Catatan khusus:
   lain, isi **Tautan Langsung (opsional)** dengan alamat lengkap `https://...`.
 - **Prestasi**: pilihan **Kelompok Prestasi** menentukan tab tempat entri tampil
   (Prestasi Sekolah, Prestasi Siswa, atau Prestasi Guru).
+- **Identitas Sekolah**: nomor WhatsApp diisi angka saja dengan awalan `62`
+  (contoh `6281254149295`); bila diawali `0`, situs otomatis mengubahnya menjadi
+  `62`. Logo disimpan di `assets/img/` lewat pustaka media **Logo Sekolah**.
+- **Tautan Resmi & Media Sosial**: tautan SPMB (`https://spmb.pontianak.go.id/`)
+  harus tetap diisi dan hanya diubah bila ada ketentuan baru dari dinas. Semua
+  tautan harus alamat lengkap yang diawali `https://`.
+- **Peta & Kalender Tersemat**: isi dengan alamat URL (bukan kode HTML
+  `<iframe>`). Peta & kalender baru dimuat setelah pengunjung menekan tombol.
+- **Mading Online**: jangan mencantumkan data pribadi peserta didik; gunakan
+  inisial atau nama pena bila perlu.
 - Foto yang diunggah lewat Pages CMS otomatis tersimpan di `assets/img/foto/`
   (WebP/JPG/PNG, maks. 3 MB) tanpa CDN pihak ketiga.
 

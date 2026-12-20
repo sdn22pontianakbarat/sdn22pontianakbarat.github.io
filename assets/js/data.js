@@ -8,6 +8,11 @@
 /* Semua gambar disimpan lokal di assets/img agar tidak ada permintaan ke
    layanan pihak ketiga saat halaman dibuka. */
 
+/* =========================================================
+   IDENTITAS SEKOLAH
+   Sumber utama: assets/data/identitas.json (Pages CMS).
+   Nilai di bawah ini cadangan offline.
+   ========================================================= */
 const SITE_CONFIG = {
   sekolah: {
     nama: "SD Negeri 22 Pontianak Barat",
@@ -56,17 +61,23 @@ const SITE_CONFIG = {
       "Dalam 2–3 tahun ke depan, 90% lulusan menunjukkan sikap tanggung jawab, kepedulian, dan kerja sama berdasarkan penilaian sikap di rapor pendidikan.",
       "Dalam 2–3 tahun ke depan, 90% lulusan menunjukkan ketercapaian 8 dimensi Profil Pelajar Pancasila sesuai asesmen guru dan rapor pendidikan.",
     ],
-    sambutan: [
-      "Assalamu’alaikum warahmatullahi wabarakatuh. Selamat datang di website resmi SD Negeri 22 Pontianak Barat.",
-      "Website ini kami hadirkan sebagai jendela informasi sekolah sekaligus sarana komunikasi antara sekolah, orang tua, dan masyarakat. Melalui halaman ini, Anda dapat mengikuti berita kegiatan, mengenal para pendidik, melihat dokumentasi, serta mengakses layanan digital sekolah.",
-      "Kami berkomitmen menghadirkan pembelajaran yang menyenangkan, aman, dan bermakna, dengan dukungan guru-guru yang terus belajar. Semoga kehadiran layanan digital ini memudahkan seluruh warga sekolah.",
-    ],
+    /* Sumber utama: assets/data/sambutan.json (Pages CMS). */
+    sambutan: {
+      kutipan:
+        "Selamat datang di website resmi SD Negeri 22 Pontianak Barat. Semoga website ini menjadi jembatan informasi yang lebih terbuka, tertata, dan bermanfaat bagi seluruh warga sekolah.",
+      paragraf:
+        "Kami berkomitmen menghadirkan pembelajaran yang menyenangkan, aman, dan bermakna, dengan dukungan guru-guru yang terus belajar. Semoga kehadiran layanan digital ini memudahkan seluruh warga sekolah.",
+      nama: "Kepala Sekolah",
+      jabatan: "Kepala SD Negeri 22 Pontianak Barat",
+    },
+    /* Sumber utama: bagian sejarah pada assets/data/identitas.json (Pages CMS). */
     sejarah: [
-      "SD Negeri 22 Pontianak Barat berdiri dan berkembang sebagai sekolah dasar negeri di Kecamatan Pontianak Barat, Kota Pontianak. Sekolah menyelenggarakan pendidikan dasar enam tahun dengan menekankan pembentukan karakter, literasi, numerasi, dan pembiasaan keagamaan.",
+      "SD Negeri 22 Pontianak Barat adalah sekolah dasar negeri di Kecamatan Pontianak Barat, Kota Pontianak, Kalimantan Barat. Sekolah menyelenggarakan pendidikan dasar enam tahun dengan menekankan pembentukan karakter, literasi, numerasi, dan pembiasaan keagamaan.",
       "Seiring berjalannya waktu, sekolah terus menata layanan akademik dan administrasi, termasuk digitalisasi presensi, publikasi kegiatan, serta keterbukaan informasi kepada orang tua dan masyarakat.",
     ],
   },
 
+  /* Sumber utama: assets/data/statistik.json (Pages CMS). */
   statistik: {
     siswa: 392,
     laki: 206,
@@ -102,6 +113,7 @@ const SITE_CONFIG = {
     ],
   },
 
+  /* Sumber utama: assets/data/embed.json (Pages CMS). */
   embeds: {
     maps: "https://www.google.com/maps?q=SDN%2022%20Pontianak%20Barat&output=embed",
     kalenderPendidikan:
@@ -110,6 +122,7 @@ const SITE_CONFIG = {
       "https://script.google.com/macros/s/AKfycbyWmZ3a3KKgdbVXB1X582k3jYhOC5c0mElSMKKn_9oRzSossNw8DM-8_mQLLtd82vQs/exec",
   },
 
+  /* Sumber utama: assets/data/tautan.json (Pages CMS). */
   links: {
     spmb: "https://spmb.pontianak.go.id/",
     spmbToken: "https://siswa.spmb.id/pontianak/login",
@@ -472,8 +485,10 @@ let UNDUHAN = [
 
 /* =========================================================
    TAUTAN PENTING
+   Sumber utama: assets/data/tautan-penting.json (Pages CMS).
+   Daftar ini cadangan offline.
    ========================================================= */
-const TAUTAN = [
+let TAUTAN = [
   { nama: "Kemendikdasmen", ket: "Kementerian Pendidikan Dasar dan Menengah", link: "kemdikdasmen", ikon: "building" },
   { nama: "Dapodik", ket: "Data Pokok Pendidikan", link: "dapodik", ikon: "database" },
   { nama: "SPMB Pontianak", ket: "Penerimaan peserta didik baru", link: "spmb", ikon: "users" },
@@ -484,8 +499,33 @@ const TAUTAN = [
   { nama: "KIP", ket: "Kartu Indonesia Pintar", link: "kip", ikon: "card" },
 ];
 
-/* Mading online — kosongkan bila belum ada karya. */
-const MADING = [];
+/* Mading online.
+   Sumber utama: assets/data/mading.json (Pages CMS).
+   Daftar ini cadangan offline — kosong bila belum ada karya. */
+let MADING = [];
+
+/* =========================================================
+   STRUKTUR ORGANISASI SEKOLAH
+   Sumber utama: assets/data/struktur.json (Pages CMS).
+   Daftar ini cadangan offline.
+   ========================================================= */
+let STRUKTUR = [
+  { badge: "Pimpinan", judul: "Kepala Sekolah", ket: "1 orang" },
+  { badge: "Pembinaan", judul: "Guru Kelas & Wali Kelas", ket: "Pembinaan peserta didik per rombongan belajar" },
+  { badge: "Pembelajaran", judul: "Guru Mata Pelajaran", ket: "PJOK, PAI, dan muatan pembelajaran lain" },
+  { badge: "Layanan", judul: "Tata Usaha & Operator", ket: "Administrasi, Dapodik, dan layanan digital" },
+];
+
+/* =========================================================
+   CATATAN SARANA
+   Sumber utama: assets/data/catatan-sarana.json (Pages CMS).
+   Daftar ini cadangan offline.
+   ========================================================= */
+let CATATAN_SARANA = [
+  { judul: "Pojok baca kelas", ket: "Setiap kelas memiliki pojok baca untuk mendekatkan buku kepada siswa.", ikon: "book" },
+  { judul: "Sarana pembelajaran digital", ket: "Perangkat pendukung untuk pembelajaran dan layanan administrasi sekolah.", ikon: "classroom" },
+  { judul: "Lingkungan ramah anak", ket: "Penataan lingkungan yang bersih, aman, dan nyaman untuk belajar.", ikon: "pin" },
+];
 
 /* Pengumuman berjalan (ticker).
    Sumber utama: assets/data/pengumuman.json (Pages CMS).
