@@ -287,7 +287,7 @@ function footerHtml() {
           </ul>
         </div>
         <div>
-          <h4>Profil</h4>
+          <h2>Profil</h2>
           <ul class="footer__list">
             <li><a href="profil.html">Profil Sekolah</a></li>
             <li><a href="profil.html#visi">Visi &amp; Misi</a></li>
@@ -297,7 +297,7 @@ function footerHtml() {
           </ul>
         </div>
         <div>
-          <h4>Akademik</h4>
+          <h2>Akademik</h2>
           <ul class="footer__list">
             <li><a href="akademik.html#program">Program Unggulan</a></li>
             <li><a href="akademik.html#agenda">Agenda Akademik</a></li>
@@ -307,7 +307,7 @@ function footerHtml() {
           </ul>
         </div>
         <div>
-          <h4>Informasi</h4>
+          <h2>Informasi</h2>
           <ul class="footer__list">
             <li><a href="berita.html">Berita</a></li>
             <li><a href="galeri.html">Galeri</a></li>
@@ -1179,84 +1179,6 @@ function renderNewsPage() {
   draw();
 }
 
-/* ---------- Rekap absensi ---------- */
-function renderRekap() {
-  const groups = $$("[data-rekap-stats]");
-  if (!groups.length) return;
-  const now = new Date().getFullYear();
-  const years = { now, prev: now - 1 };
-  const fmtAvg = (n) => (Number(n) || 0).toFixed(1).replace(".", ",");
-  const rentang = (list) => {
-    if (!list.length) return "";
-    const out = [];
-    let start = list[0], prev = list[0];
-    for (let i = 1; i <= list.length; i++) {
-      const cur = list[i];
-      if (cur === prev + 1) { prev = cur; continue; }
-      out.push(start === prev ? BULAN[start] : `${BULAN[start]}–${BULAN[prev]}`);
-      start = cur; prev = cur;
-    }
-    return out.join(", ");
-  };
-
-  Object.entries(years).forEach(([suffix, year]) => {
-    const rows = (SITE_CONFIG.rekap[year] || []).slice();
-    const statsEl = $(`[data-rekap-stats="${suffix}"]`);
-    const bodyEl = $(`[data-rekap-body="${suffix}"]`);
-    const footEl = $(`[data-rekap-foot="${suffix}"]`);
-    const noteEl = $(`[data-rekap-note="${suffix}"]`);
-    if (!statsEl || !bodyEl) return;
-
-    if (!rows.length) {
-      statsEl.innerHTML = ["Bulan Tercatat", "Total Kehadiran", "Rata-rata per Hari", "Hari Tercatat"]
-        .map((lbl) => `<div class="stat"><div class="stat__num">—</div><div class="stat__lbl">${lbl}</div></div>`).join("");
-      bodyEl.innerHTML = `<tr><td colspan="5" class="muted">Belum ada rekap untuk tahun ${year}.</td></tr>`;
-      if (footEl) footEl.innerHTML = "";
-      if (noteEl) noteEl.textContent = `Rekap tahun ${year} belum tersedia. Data akan ditampilkan setelah operator sekolah memperbaruinya.`;
-      return;
-    }
-
-    const totalHari = rows.reduce((a, r) => a + Number(r.hari || 0), 0);
-    const totalHadir = rows.reduce((a, r) => a + Number(r.hadir || 0), 0);
-    const pegawaiMaks = rows.reduce((a, r) => Math.max(a, Number(r.pegawai || 0)), 0);
-    const rata = totalHari ? totalHadir / totalHari : 0;
-
-    statsEl.innerHTML = [
-      { num: fmtNum(rows.length), lbl: "Bulan Tercatat" },
-      { num: fmtNum(totalHadir), lbl: "Total Kehadiran" },
-      { num: fmtAvg(rata), lbl: "Rata-rata per Hari" },
-      { num: fmtNum(totalHari), lbl: "Hari Tercatat" },
-    ].map((s) => `<div class="stat"><div class="stat__num">${s.num}</div><div class="stat__lbl">${s.lbl}</div></div>`).join("");
-
-    bodyEl.innerHTML = rows.map((r) => `<tr>
-      <td>${esc(r.bulan)}</td>
-      <td>${fmtNum(r.hari)}</td>
-      <td>${fmtNum(r.pegawai)}</td>
-      <td>${fmtNum(r.hadir)}</td>
-      <td>${fmtAvg(Number(r.hari) ? Number(r.hadir) / Number(r.hari) : 0)}</td>
-    </tr>`).join("");
-
-    if (footEl) footEl.innerHTML = `<tr>
-      <td>Total ${fmtNum(rows.length)} bulan</td>
-      <td>${fmtNum(totalHari)}</td>
-      <td>${fmtNum(pegawaiMaks)} <small class="muted">maks.</small></td>
-      <td>${fmtNum(totalHadir)}</td>
-      <td>${fmtAvg(rata)}</td>
-    </tr>`;
-
-    if (noteEl) {
-      const tersedia = rows.map((r) => BULAN.indexOf(r.bulan)).filter((i) => i >= 0).sort((a, b) => a - b);
-      const belum = BULAN.map((_, i) => i).filter((i) => !tersedia.includes(i));
-      noteEl.textContent = `Data tersedia: ${rentang(tersedia)} ${year} (${rows.length} bulan).` +
-        (belum.length ? ` Belum tersedia: ${rentang(belum)} ${year}.` : "");
-    }
-  });
-
-  $$("[data-rekap-meta]").forEach((el) => {
-    el.textContent = `Sumber: ${SITE_CONFIG.rekap.sumber}${SITE_CONFIG.rekap.diperbarui ? ` · Diperbarui ${SITE_CONFIG.rekap.diperbarui}` : ""}.`;
-  });
-}
-
 /* ---------- Statistik pengunjung (perangkat ini) ---------- */
 function renderVisitorStats() {
   const host = $("[data-visitor-stats]");
@@ -1716,8 +1638,8 @@ async function mulai() {
   renderTautan();
   renderMading();
   renderMedia();
-  renderRekap();
   renderVisitorStats();
+  document.documentElement.classList.remove("is-loading");
 
   initEmbeds();
   initNav();

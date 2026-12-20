@@ -90,29 +90,6 @@ const SITE_CONFIG = {
     tingkat: 6,
   },
 
-  rekap: {
-    sumber: "Rekap fingerprint SDN 22 Pontianak Barat",
-    diperbarui: "November 2026",
-    2026: [
-      { bulan: "Januari", hari: 20, pegawai: 24, hadir: 480 },
-      { bulan: "Februari", hari: 18, pegawai: 23, hadir: 414 },
-      { bulan: "Maret", hari: 17, pegawai: 22, hadir: 374 },
-      { bulan: "April", hari: 21, pegawai: 22, hadir: 462 },
-      { bulan: "Mei", hari: 16, pegawai: 23, hadir: 365 },
-      { bulan: "Juni", hari: 20, pegawai: 23, hadir: 426 },
-      { bulan: "Juli", hari: 23, pegawai: 23, hadir: 500 },
-      { bulan: "Agustus", hari: 19, pegawai: 23, hadir: 436 },
-      { bulan: "September", hari: 22, pegawai: 23, hadir: 506 },
-      { bulan: "Oktober", hari: 22, pegawai: 22, hadir: 484 },
-    ],
-    2025: [
-      { bulan: "September", hari: 21, pegawai: 22, hadir: 462 },
-      { bulan: "Oktober", hari: 23, pegawai: 23, hadir: 520 },
-      { bulan: "November", hari: 20, pegawai: 23, hadir: 460 },
-      { bulan: "Desember", hari: 21, pegawai: 23, hadir: 380 },
-    ],
-  },
-
   /* Sumber utama: assets/data/embed.json (Pages CMS). */
   embeds: {
     maps: "https://www.google.com/maps?q=SDN%2022%20Pontianak%20Barat&output=embed",

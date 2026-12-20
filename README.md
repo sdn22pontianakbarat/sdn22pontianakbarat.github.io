@@ -108,7 +108,6 @@ Semua konten ada di `assets/js/data.js`.
 |---|---|
 | `SITE_CONFIG.sekolah` | Cadangan offline; sumber utama `assets/data/identitas.json` (identitas + profil) dan `sambutan.json` (sambutan) |
 | `SITE_CONFIG.statistik` | Cadangan offline; sumber utama `assets/data/statistik.json` |
-| `SITE_CONFIG.rekap` | Rekap absensi agregat per bulan, dikelompokkan per tahun (diatur di `assets/js/data.js`) |
 | `SITE_CONFIG.embeds` | Cadangan offline; sumber utama `assets/data/embed.json` |
 | `SITE_CONFIG.links` | Cadangan offline; sumber utama `assets/data/tautan.json` |
 | `SITE_CONFIG.media` | Cadangan offline galeri; sumber utama `assets/data/galeri.json` |
@@ -249,25 +248,6 @@ atau `SITE_CONFIG.media` di `assets/js/data.js` (cadangan offline):
 - `gambar` menerima file lokal di `assets/img/foto/`.
 - Semua gambar disajikan dari server sendiri agar tidak ada permintaan ke
   layanan pihak ketiga.
-
-### Memperbarui rekap absensi
-
-Edit `SITE_CONFIG.rekap`. Kunci tahun mengikuti tahun berjalan:
-
-```js
-rekap: {
-  sumber: "Rekap kehadiran pegawai",
-  diperbarui: "November 2026",
-  2026: [
-    { bulan: "Januari", hari: 20, pegawai: 24, hadir: 480 },
-    // ...
-  ],
-},
-```
-
-`hari` = jumlah hari efektif, `pegawai` = jumlah pegawai tercatat,
-`hadir` = total kehadiran dalam bulan tersebut. Rekap ini hanya ditampilkan
-sebagai data agregat; data per orang tidak dipublikasikan.
 
 ### Mengubah jumlah personil
 

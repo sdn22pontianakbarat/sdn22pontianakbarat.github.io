@@ -25,7 +25,7 @@
 <link rel="icon" href="assets/img/gedung.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="assets/css/fonts.css" />
 <link rel="stylesheet" href="assets/css/style.css" />
-<script>document.documentElement.classList.add("js");</script>
+<script>document.documentElement.classList.add("js", "is-loading");</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -68,7 +68,7 @@
 
 <!-- ================= HERO ================= -->
 <section class="hero">
-  <div class="hero__bg"><img src="assets/img/gedung.svg" data-hero-img alt="Suasana SD Negeri 22 Pontianak Barat" /></div>
+  <div class="hero__bg"><img src="assets/img/foto/hero-sekolah.webp" data-hero-img fetchpriority="high" decoding="async" alt="Suasana SD Negeri 22 Pontianak Barat" /></div>
   <div class="hero__veil"></div>
   <div class="container">
     <div class="hero__in">
@@ -469,7 +469,7 @@
 
 <div data-site-footer></div>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
 </body>
 </html>

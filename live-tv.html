@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Live TV Informasi — SD Negeri 22 Pontianak Barat</title>
+  <meta name="description" content="Papan informasi digital dan media pembelajaran SD Negeri 22 Pontianak Barat untuk layar TV sekolah." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="assets/img/gedung.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="assets/css/fonts.css" />
   <style>
     :root {
@@ -307,16 +310,35 @@
     }
 
     .c-dot {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+      transition: width 0.25s ease;
+    }
+
+    .c-dot::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
       width: 7px;
       height: 7px;
+      transform: translate(-50%, -50%);
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.22);
-      border: none;
-      cursor: pointer;
       transition: all 0.25s ease;
     }
 
     .c-dot.active {
+      width: 32px;
+    }
+
+    .c-dot.active::before {
       width: 18px;
       background: var(--primary-bright);
     }
@@ -553,7 +575,7 @@
 
     .illus-tag {
       display: inline-block;
-      background: var(--primary-bright);
+      background: var(--primary);
       color: #fff;
       font-size: 0.66rem;
       font-weight: 800;
@@ -604,7 +626,7 @@
       pointer-events: none;
     }
 
-    .media-caption h4 {
+    .media-caption h3 {
       font-size: 0.92rem;
       font-weight: 800;
       color: #fff;
@@ -834,7 +856,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .jadwal-info h4 {
+    .jadwal-info h3 {
       font-size: 0.8rem;
       font-weight: 700;
       color: #fff;
@@ -900,7 +922,7 @@
       font-weight: 700;
     }
 
-    .info-spotlight h4 {
+    .info-spotlight h3 {
       font-size: 0.86rem;
       font-weight: 800;
       color: #fff;
@@ -939,7 +961,7 @@
       background: rgba(193, 18, 31, 0.14);
     }
 
-    .info-mini-item h5 {
+    .info-mini-item h4 {
       font-size: 0.75rem;
       font-weight: 700;
       color: #f8fafc;
@@ -1092,7 +1114,7 @@
       <!-- Panel Data Jumlah Siswa & GTK -->
       <div class="panel">
         <div class="panel-header">
-          <div class="panel-title">Statistik Sekolah</div>
+          <h2 class="panel-title">Statistik Sekolah</h2>
           <span class="badge-tag">LIVE SHEET</span>
         </div>
 
@@ -1142,7 +1164,7 @@
       <div class="panel" style="flex:1" id="vmPanel">
         <div class="swipe-progress" id="vmProgress"></div>
         <div class="panel-header">
-          <div class="panel-title">Visi, Misi & Motto</div>
+          <h2 class="panel-title">Visi, Misi & Motto</h2>
           <div class="carousel-dots" id="vmDots"></div>
         </div>
         <div class="visimisi-stage" id="vmContainer"></div>
@@ -1155,7 +1177,7 @@
       <div class="panel media-panel" id="mediaPanel">
         <div class="swipe-progress" id="mediaProgress"></div>
         <div class="panel-header">
-          <div class="panel-title">Galeri Kegiatan & Video Sekolah</div>
+          <h2 class="panel-title">Galeri Kegiatan & Video Sekolah</h2>
           <div style="display:flex;align-items:center;gap:10px">
             <div class="carousel-dots" id="mediaDots"></div>
             <span class="badge-tag" id="mediaCounter">1 / 5</span>
@@ -1171,7 +1193,7 @@
       <div class="panel chart-panel" id="chartPanel">
         <div class="swipe-progress" id="chartProgress"></div>
         <div class="panel-header">
-          <div class="panel-title" id="chartHeading">Rekap Kehadiran GTK Bulanan</div>
+          <h2 class="panel-title" id="chartHeading">Rekap Kehadiran GTK Bulanan</h2>
           <div class="chart-tabs" id="chartTabs">
             <button class="chart-tab active" onclick="setChartSlide(0)">Absensi GTK</button>
             <button class="chart-tab" onclick="setChartSlide(1)">Siswa/Kelas</button>
@@ -1187,7 +1209,7 @@
       <!-- Panel Jadwal Harian & Guru Piket -->
       <div class="panel">
         <div class="panel-header">
-          <div class="panel-title">Jadwal & Layanan Harian</div>
+          <h2 class="panel-title">Jadwal & Layanan Harian</h2>
           <span class="badge-tag" id="jadwalBadge">WIB</span>
         </div>
 
@@ -1207,7 +1229,7 @@
       <div class="panel pengumuman-panel" id="infoPanel">
         <div class="swipe-progress" id="infoProgress"></div>
         <div class="panel-header">
-          <div class="panel-title">Papan Pengumuman</div>
+          <h2 class="panel-title">Papan Pengumuman</h2>
           <div class="carousel-dots" id="infoDots"></div>
         </div>
 
@@ -1216,7 +1238,7 @@
 
         <!-- QR Code Layanan Orang Tua -->
         <div class="qr-footer-box">
-          <div class="qr-box" aria-label="QR Layanan Sekolah">
+          <div class="qr-box" role="img" aria-label="QR Layanan Sekolah">
             <!-- Ilustrasi QR Code Portal & Layanan WA -->
             <svg viewBox="0 0 36 36" width="100%" height="100%" fill="#090b10">
               <rect x="2" y="2" width="10" height="10" rx="1.5" fill="none" stroke="#090b10" stroke-width="2.5"/>
@@ -1507,7 +1529,7 @@
         div.innerHTML = `
           <div class="jadwal-time">${item.mulai}–${item.selesai}</div>
           <div class="jadwal-info">
-            <h4>${item.kegiatan}</h4>
+            <h3>${item.kegiatan}</h3>
             <span>${item.keterangan}</span>
           </div>
           <div>${isAktif ? '<span class="badge-now">LIVE</span>' : ''}</div>
@@ -1578,7 +1600,7 @@
           <div class="media-overlay">
             <div class="media-caption">
               <span class="badge-tag" style="margin-bottom:4px;display:inline-block">${item.kategori || 'VIDEO SEKOLAH'}</span>
-              <h4>${item.judul}</h4>
+              <h3>${item.judul}</h3>
               <p>${item.deskripsi || ''}</p>
             </div>
           </div>
@@ -1590,7 +1612,7 @@
           <div class="media-overlay">
             <div class="media-caption">
               <span class="badge-tag" style="margin-bottom:4px;display:inline-block">${item.kategori || 'VIDEO KEGIATAN'}</span>
-              <h4>${item.judul}</h4>
+              <h3>${item.judul}</h3>
               <p>${item.deskripsi || ''}</p>
             </div>
           </div>
@@ -1610,7 +1632,7 @@
           <div class="media-overlay">
             <div class="media-caption">
               <span class="badge-tag" style="margin-bottom:4px;display:inline-block">${item.kategori || 'GALERI FOTO'}</span>
-              <h4>${item.judul}</h4>
+              <h3>${item.judul}</h3>
               <p>${item.deskripsi || ''}</p>
             </div>
           </div>
@@ -1747,14 +1769,14 @@
             <span class="info-cat ${katClass}">${featured.kategori}</span>
             <span class="info-date">${featured.tanggal}</span>
           </div>
-          <h4>${featured.judul}</h4>
+          <h3>${featured.judul}</h3>
           <p>${featured.isi}</p>
         </div>
       `;
 
       document.getElementById("infoMiniList").innerHTML = list.map((item, idx) => `
         <div class="info-mini-item ${idx === infoIndex ? 'active' : ''}" onclick="infoIndex=${idx};renderPengumumanSlide()">
-          <h5>${item.judul}</h5>
+          <h4>${item.judul}</h4>
           <span class="info-date">${item.tanggal}</span>
         </div>
       `).join("");
