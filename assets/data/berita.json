@@ -5,7 +5,8 @@
     "kategori": "Kegiatan Siswa",
     "tanggal": "2026-11-20",
     "penulis": "Tim Literasi Sekolah",
-    "gambar": "assets/img/foto/literasi.webp",
+    "gambar": "/assets/img/foto/literasi.webp",
+    "gambarUtuh": false,
     "ringkas": "Pembiasaan membaca 15 menit sebelum pembelajaran diisi dengan diskusi singkat dan pencatatan karya bacaan siswa.",
     "isi": [
       "SD Negeri 22 Pontianak Barat menggelar Gerakan Literasi Pagi setiap hari Selasa hingga Kamis. Selama 15 menit sebelum pembelajaran dimulai, seluruh peserta didik membaca buku pilihan mereka, lalu menuliskan satu hal menarik yang ditemukan dalam bacaan.",
@@ -24,7 +25,7 @@
     "kategori": "Akademik",
     "tanggal": "2026-11-18",
     "penulis": "Koordinator Kurikulum",
-    "gambar": "assets/img/foto/projek.webp",
+    "gambar": "/assets/img/foto/projek.webp",
     "gambarUtuh": true,
     "ringkas": "Siswa kelas tinggi belajar melalui projek lintas mata pelajaran, mulai dari meneliti, berdiskusi, hingga mempresentasikan hasil karya.",
     "isi": [
@@ -44,7 +45,8 @@
     "kategori": "Kegiatan Siswa",
     "tanggal": "2026-11-16",
     "penulis": "Tim Publikasi",
-    "gambar": "assets/img/foto/projek.webp",
+    "gambar": "/assets/img/foto/projek.webp",
+    "gambarUtuh": false,
     "ringkas": "Karya tulis, poster, dan produk daur ulang siswa dipamerkan di aula sekolah sebagai bentuk apresiasi proses belajar.",
     "isi": [
       "Aula sekolah berubah menjadi ruang pameran pada pekan lalu. Berbagai karya peserta didik dipajang, mulai dari poster literasi, buku catatan projek, hingga produk kerajinan dari bahan bekas.",
@@ -63,7 +65,8 @@
     "kategori": "Layanan Sekolah",
     "tanggal": "2026-11-14",
     "penulis": "Pengelola Perpustakaan",
-    "gambar": "assets/img/foto/literasi.webp",
+    "gambar": "/assets/img/foto/literasi.webp",
+    "gambarUtuh": false,
     "ringkas": "Penataan ulang perpustakaan menghadirkan area baca yang nyaman, koleksi buku baru, dan pojok referensi untuk tugas siswa.",
     "isi": [
       "Perpustakaan sekolah ditata ulang agar lebih nyaman dan ramah anak. Rak buku disusun berdasarkan jenjang kelas, sementara area baca dilengkapi meja rendah dan karpet untuk membaca bersama.",
@@ -82,7 +85,8 @@
     "kategori": "Berita Sekolah",
     "tanggal": "2026-11-12",
     "penulis": "Komunitas Belajar Sekolah",
-    "gambar": "assets/img/foto/hero-sekolah.webp",
+    "gambar": "/assets/img/foto/hero-sekolah.webp",
+    "gambarUtuh": false,
     "ringkas": "Guru menguatkan pemahaman tentang asesmen formatif, umpan balik, dan pemanfaatan hasil belajar untuk perbaikan pembelajaran.",
     "isi": [
       "Komunitas belajar sekolah mengadakan workshop asesmen yang diikuti seluruh guru. Kegiatan membahas perbedaan asesmen formatif dan sumatif serta cara memberi umpan balik yang membantu siswa berkembang.",
@@ -101,7 +105,8 @@
     "kategori": "Ekstrakurikuler",
     "tanggal": "2026-11-08",
     "penulis": "Pembina Pramuka",
-    "gambar": "assets/img/foto/pramuka.webp",
+    "gambar": "/assets/img/foto/pramuka.webp",
+    "gambarUtuh": false,
     "ringkas": "Kegiatan Persari diikuti siswa penggalang dengan permainan kepramukaan, jelajah, dan aktivitas kerja sama kelompok.",
     "isi": [
       "Persari Pramuka tahun ini berlangsung meriah. Peserta mengikuti kegiatan jelajah, permainan ketangkasan, dan tantangan kerja sama kelompok di lingkungan sekolah.",
@@ -120,7 +125,8 @@
     "kategori": "Keagamaan",
     "tanggal": "2026-11-05",
     "penulis": "Koordinator Keagamaan",
-    "gambar": "assets/img/foto/seni-tari.webp",
+    "gambar": "/assets/img/foto/seni-tari.webp",
+    "gambarUtuh": false,
     "ringkas": "Kegiatan keagamaan sekolah menghadirkan tausiyah, pembacaan selawat, dan penampilan siswa dalam suasana khidmat.",
     "isi": [
       "Peringatan Isra Mi'raj dilaksanakan di tempat ibadah sekolah. Kegiatan diawali dengan pembacaan ayat suci Al-Qur'an, selawat bersama, dan tausiyah yang disampaikan oleh narasumber.",
@@ -139,7 +145,8 @@
     "kategori": "Layanan Sekolah",
     "tanggal": "2026-10-30",
     "penulis": "Tim Usaha Kesehatan Sekolah",
-    "gambar": "assets/img/foto/hero-sekolah.webp",
+    "gambar": "/assets/img/foto/hero-sekolah.webp",
+    "gambarUtuh": false,
     "ringkas": "Program kantin sehat dan kerja bakti Jumat pagi melibatkan siswa, guru, dan pengelola kantin untuk lingkungan yang lebih bersih.",
     "isi": [
       "Setiap Jumat pagi, siswa dan guru melaksanakan kerja bakti membersihkan kelas, halaman, dan area sekitar sekolah. Kegiatan dibagi per kelas dengan pendampingan wali kelas.",
@@ -158,7 +165,8 @@
     "kategori": "Pengumuman",
     "tanggal": "2026-11-22",
     "penulis": "Wakil Kepala Sekolah",
-    "gambar": "assets/img/foto/literasi.webp",
+    "gambar": "/assets/img/foto/literasi.webp",
+    "gambarUtuh": false,
     "ringkas": "Penilaian sumatif akhir semester ganjil dilaksanakan 1–5 Desember 2026. Siswa diimbau menyiapkan diri dan membawa perlengkapan belajar.",
     "isi": [
       "Diberitahukan kepada seluruh peserta didik bahwa Penilaian Sumatif Akhir Semester Ganjil Tahun Pelajaran 2026/2027 dilaksanakan pada 1–5 Desember 2026.",
@@ -177,10 +185,11 @@
     "kategori": "Pengumuman",
     "tanggal": "2026-11-21",
     "penulis": "Tata Usaha",
-    "gambar": "assets/img/foto/projek.webp",
-    "ringkas": "Pembagian rapor semester ganjil dijadwalkan pada 19 Desember 2026 dan dihadiri orang tua/wali peserta didik.",
+    "gambar": "/assets/img/foto/projek.webp",
+    "gambarUtuh": false,
+    "ringkas": "Pembagian rapor semester ganjil dijadwalkan pada 23 Desember 2026 dan dihadiri orang tua/wali peserta didik.",
     "isi": [
-      "Pembagian rapor hasil belajar semester ganjil akan dilaksanakan pada Jumat, 19 Desember 2026. Orang tua/wali peserta didik diharapkan hadir sesuai jadwal kelas.",
+      "Pembagian rapor hasil belajar semester ganjil akan dilaksanakan pada Jumat, 23 Desember 2026. Orang tua/wali peserta didik diharapkan hadir sesuai jadwal kelas.",
       "Pada kesempatan tersebut, wali kelas akan menyampaikan perkembangan belajar siswa serta catatan tindak lanjut untuk semester berikutnya.",
       "Mohon membawa kartu identitas dan hadir tepat waktu. Terima kasih atas perhatian dan kerja sama orang tua/wali."
     ],
@@ -196,7 +205,8 @@
     "kategori": "Pengumuman",
     "tanggal": "2026-11-19",
     "penulis": "Panitia SPMB Sekolah",
-    "gambar": "assets/img/foto/hero-sekolah.webp",
+    "gambar": "/assets/img/foto/hero-sekolah.webp",
+    "gambarUtuh": false,
     "ringkas": "Calon peserta didik baru dapat menyiapkan dokumen sejak dini. Pendaftaran dilakukan melalui portal resmi SPMB Kota Pontianak.",
     "isi": [
       "Menjelang penerimaan peserta didik baru, sekolah mengimbau orang tua untuk menyiapkan dokumen seperti akta kelahiran, kartu keluarga, dan pas foto.",
