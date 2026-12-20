@@ -135,7 +135,7 @@ const SITE_CONFIG = {
      contoh: "https://sdn22.goatcounter.com/count".
      Jika diisi, perbarui juga penjelasan di privacy.html. */
   analitik: {
-    goatcounter: "",
+    goatcounter: "https://sdn22.goatcounter.com/count",
   },
 
   media: [
