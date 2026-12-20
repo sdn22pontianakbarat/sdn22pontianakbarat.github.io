@@ -1,49 +1,49 @@
 [
   {
-    "mulai": "2026-11-28",
-    "selesai": "2026-11-29",
     "judul": "Persami Pramuka",
     "tag": "Ekstrakurikuler",
+    "mulai": "2026-11-28",
+    "selesai": "2026-11-29",
     "lokasi": "Lingkungan sekolah",
     "ket": "Kegiatan perkemahan Sabtu–Minggu bagi peserta didik penggalang."
   },
   {
-    "mulai": "2026-12-01",
-    "selesai": "2026-12-05",
     "judul": "Penilaian Sumatif Akhir Semester",
     "tag": "Akademik",
+    "mulai": "2026-12-08",
+    "selesai": "2026-12-12",
     "lokasi": "Ruang kelas",
     "ket": "Penilaian sumatif semester ganjil tahun pelajaran 2026/2027."
   },
   {
-    "mulai": "2026-12-12",
-    "selesai": "2026-12-12",
     "judul": "Rapat Orang Tua/Wali Siswa",
     "tag": "Kemitraan",
+    "mulai": "2026-12-15",
+    "selesai": "2026-12-15",
     "lokasi": "Aula sekolah",
     "ket": "Koordinasi perkembangan belajar dan persiapan pembagian rapor."
   },
   {
-    "mulai": "2026-12-19",
-    "selesai": "2026-12-19",
     "judul": "Pembagian Rapor Semester Ganjil",
     "tag": "Akademik",
+    "mulai": "2026-12-23",
+    "selesai": "2026-12-23",
     "lokasi": "Ruang kelas",
     "ket": "Orang tua/wali peserta didik diharapkan hadir sesuai jadwal kelas."
   },
   {
-    "mulai": "2026-12-21",
-    "selesai": "2027-01-03",
     "judul": "Libur Semester Ganjil",
     "tag": "Kalender",
+    "mulai": "2026-12-24",
+    "selesai": "2027-01-05",
     "lokasi": "—",
     "ket": "Libur semester ganjil sesuai kalender pendidikan Kota Pontianak."
   },
   {
-    "mulai": "2027-01-04",
-    "selesai": "2027-01-04",
     "judul": "Awal Kegiatan Belajar Semester Genap",
     "tag": "Kalender",
+    "mulai": "2027-01-06",
+    "selesai": "2027-01-06",
     "lokasi": "Sekolah",
     "ket": "Hari pertama kegiatan belajar semester genap tahun pelajaran 2026/2027."
   }
