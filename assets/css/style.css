@@ -206,7 +206,7 @@ html.is-loading [data-faq]:empty, html.is-loading [data-tautan]:empty, html.is-l
 .hero__badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22); color: #ffe9eb; padding: 6px 14px; border-radius: 999px; font-size: .72rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .hero__badge span { width: 7px; height: 7px; border-radius: 50%; background: #ffd166; box-shadow: 0 0 0 4px rgba(255, 209, 102, .2); }
 .hero__title { margin-top: 18px; color: #fff; }
-.hero__title em { font-style: normal; color: #ffc2c7; position: relative; white-space: nowrap; }
+.hero__title em { font-style: normal; color: #ffc2c7; position: relative; display: block; }
 .hero__title em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: .1em; background: rgba(255, 194, 199, .35); border-radius: 99px; z-index: -1; }
 .hero__desc { font-size: 1.04rem; color: rgba(255, 255, 255, .82); max-width: 54ch; margin-top: 14px; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
@@ -746,7 +746,6 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
   .topbar { display: none; }
   .hero { padding-bottom: 72px; }
   .hero__in { padding: 40px 0 40px; }
-  .hero__title em { white-space: normal; }
   .hero__stats { grid-template-columns: 1fr 1fr; }
   .hero-stat { border-bottom: 1px solid var(--line); }
   .hero-stat:nth-child(2n) { border-right: 0; }
